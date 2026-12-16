@@ -57,7 +57,7 @@ export function VoiceNoteCard({
           <Icon name="play" className="ml-0.5 h-4 w-4 fill-white text-white" />
         </span>
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-gray-900">{title}</p>
+          <p className="text-sm font-semibold leading-snug text-gray-900">{title}</p>
           <p className="truncate text-xs text-gray-400">{meta}</p>
         </div>
       </div>

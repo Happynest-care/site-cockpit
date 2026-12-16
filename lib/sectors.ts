@@ -1,7 +1,6 @@
 // ============================================================
 // SECTORS.TS — Contenu des pages par type de structure.
-// Chaque secteur alimente : l'onglet de la page d'accueil
-// (sélecteur) et sa page dédiée (/aide-a-domicile, etc.).
+// Chaque secteur alimente sa page dédiée (/aide-a-domicile, etc.).
 // ============================================================
 
 export type SectorKey = "saad" | "ssiad" | "lieux-de-vie";
@@ -13,8 +12,6 @@ export interface Sector {
   acronym: string;
   icon: "home" | "stethoscope" | "building";
   seo: { title: string; description: string };
-  // Onglet page d'accueil
-  tab: { title: string; desc: string; bullets: string[] };
   hero: { eyebrow: string; headline: string; highlight: string; subheadline: string };
   pains: { eyebrow: string; headline: string; items: { title: string; desc: string }[]; conclusion: string };
   benefits: { eyebrow: string; headline: string; items: { icon: string; title: string; desc: string }[]; conclusion: string };
@@ -47,15 +44,6 @@ export const sectors: Record<SectorKey, Sector> = {
       title: "Cockpit pour l'aide à domicile (SAAD)",
       description:
         "Le carnet de liaison vocal des SAAD : comptes rendus dictés au domicile, appels et e-mails rattachés à la fiche du bénéficiaire, familles informées, preuves HAS classées.",
-    },
-    tab: {
-      title: "Ce qui se dit au domicile, enfin tracé.",
-      desc: "Vos auxiliaires voient tout, mais n'ont ni le temps ni l'outil pour l'écrire. Cockpit capte leurs retours, vos appels et vos e-mails dans la fiche du bénéficiaire.",
-      bullets: [
-        "CR vocal en moins d'une minute au domicile",
-        "Appels, SMS et e-mails rattachés au bon bénéficiaire",
-        "Preuves HAS classées au fil de l'eau",
-      ],
     },
     hero: {
       eyebrow: "AIDE À DOMICILE · SAAD · SAD",
@@ -148,15 +136,6 @@ export const sectors: Record<SectorKey, Sector> = {
       title: "Cockpit pour les soins à domicile (SSIAD, SAD)",
       description:
         "Le cahier de liaison vocal des SSIAD et services autonomie à domicile : un compte rendu dicté à chaque passage, les points de vigilance suivis jusqu'à leur clôture, les familles informées, la preuve prête pour l'évaluation HAS.",
-    },
-    tab: {
-      title: "Le cahier de liaison vocal, boosté à l'IA.",
-      desc: "Chaque intervenant parle, Cockpit transmet à l'équipe, aux proches et aux soignants. Chute, fatigue, refus de soins : le responsable est alerté tout de suite.",
-      bullets: [
-        "Un compte rendu dicté à chaque passage, sans ressaisie",
-        "Points de vigilance suivis jusqu'à leur clôture",
-        "La preuve prête pour l'évaluation HAS",
-      ],
     },
     hero: {
       eyebrow: "SOINS À DOMICILE · SSIAD · SAD",
@@ -251,15 +230,6 @@ export const sectors: Record<SectorKey, Sector> = {
       title: "Cockpit pour les résidences seniors et habitats inclusifs",
       description:
         "Le carnet de liaison vocal des lieux de vie : chaque résident suivi, chaque proche rassuré, les pannes signalées à la voix, la vie partagée valorisée.",
-    },
-    tab: {
-      title: "Chaque résident suivi. Chaque proche rassuré.",
-      desc: "Équipe de la résidence, intervenants extérieurs et familles sur le même fil. Et les pannes du logement signalées à la voix, suivies jusqu'à la résolution.",
-      bullets: [
-        "Dialogue tracé avec les intervenants extérieurs",
-        "Vie partagée et animations visibles par les familles",
-        "Gestion technique par QR code, logement par logement",
-      ],
     },
     hero: {
       eyebrow: "RÉSIDENCES SENIORS · HABITATS INCLUSIFS",

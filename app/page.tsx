@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import TrustedBy from "@/components/TrustedBy";
-import SectorPicker from "@/components/SectorPicker";
+import PourQui from "@/components/home/PourQui";
 import VocalDemo from "@/components/VocalDemo";
 import VideoSection from "@/components/VideoSection";
 import Traceability from "@/components/Traceability";
@@ -23,7 +23,7 @@ export default function Home() {
       <Hero />
       <TrustedBy />
       {/* Pour qui : SAAD, SSIAD, lieux de vie */}
-      <SectorPicker />
+      <PourQui />
       {/* Le cœur : le CR vocal */}
       <VocalDemo />
       <VideoSection />

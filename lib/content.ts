@@ -120,15 +120,107 @@ export const video = {
   media: { label: "Vidéo de présentation Cockpit", hint: "Disponible prochainement" },
 };
 
-// ─── SÉLECTEUR DE SECTEUR ────────────────────────────────────
-// Les onglets reprennent lib/sectors.ts (titre, constats, intervenants).
-export const sectorPicker = {
+// ─── POUR QUI (4 onglets) ────────────────────────────────────
+// Chaque onglet a son ancre : les puces du haut de page l'ouvrent.
+export const pourQui = {
+  id: "pour-qui",
   eyebrow: "POUR QUI",
   headline: "Une même façon de transmettre,",
   highlight: "adaptée à votre structure.",
   subheadline:
-    "Domicile, soins ou lieu de vie : autour de chaque personne, beaucoup de monde à coordonner. Cockpit relie tout ce monde, sans imposer un logiciel à chacun.",
-};
+    "À domicile, en résidence ou en établissement : autour de chaque personne, beaucoup de monde à coordonner. Cockpit relie tout ce monde, sans imposer un logiciel à chacun.",
+  tabs: [
+    {
+      id: "pour-qui-domicile",
+      label: "Domicile",
+      sub: "SAD (aide et soins)",
+      icon: "home",
+      photo: "pourqui-domicile",
+      title: "Ce qui se dit au domicile, enfin partagé.",
+      text: "Vos intervenants voient tout, mais n'ont ni le temps ni l'outil pour l'écrire. Cockpit recueille leurs transmissions, vos appels et vos e-mails dans le suivi de chaque personne.",
+      bullets: [
+        "Une transmission vocale en moins d'une minute, sur place",
+        "Appels, SMS et e-mails rattachés à la bonne personne",
+        "Les éléments utiles à l'évaluation HAS rangés au fil de l'eau",
+      ],
+      metiers: ["Aides à domicile", "Aides-soignants", "Infirmiers", "Responsables de secteur", "Coordination", "Kinés", "Médecins"],
+      card: {
+        author: "Sophie, aide à domicile",
+        time: "aujourd'hui, 9 h 12",
+        text: "Jeanne a pris son petit-déjeuner en partie. Vertiges au lever, à surveiller. Elle a le moral : sa fille vient dimanche.",
+        tags: ["Repas · En partie", "Vigilance · Vertiges", "Moral · Bon"],
+      },
+      cta: { label: "Cockpit pour le domicile", href: "/aide-a-domicile" },
+      secondary: { label: "Soins à domicile", href: "/soins-a-domicile" },
+    },
+    {
+      id: "pour-qui-residences",
+      label: "Résidences seniors",
+      sub: "Habitat inclusif",
+      icon: "building",
+      photo: "pourqui-residence",
+      title: "Chaque habitant suivi, chaque proche rassuré.",
+      text: "Équipe de la résidence, intervenants extérieurs et familles partagent le même fil. Les envies, les habitudes, les petits signaux et les pannes du logement remontent à la voix et sont suivis jusqu'au bout.",
+      bullets: [
+        "Le lien avec les intervenants extérieurs, sans application ni compte",
+        "La vie sociale et les animations partagées avec les familles, avec l'accord de la personne",
+        "La gestion technique par QR code, logement par logement",
+      ],
+      metiers: ["Accueil", "Animation", "Coordination", "Animateurs de vie sociale et partagée", "Intervenants extérieurs"],
+      card: {
+        author: "Claire, animatrice",
+        time: "aujourd'hui, 16 h 30",
+        text: "Belle journée pour Simone. Elle a participé à l'atelier cuisine et a beaucoup ri avec ses voisines. Elle aimerait refaire une tarte la semaine prochaine.",
+        tags: ["Vie sociale · Atelier cuisine", "Moral · Au beau fixe", "Envie · Refaire une tarte"],
+      },
+      cta: { label: "Cockpit pour les lieux de vie", href: "/lieux-de-vie" },
+    },
+    {
+      id: "pour-qui-grand-age",
+      label: "Établissements grand âge",
+      sub: "EHPAD, résidences autonomie",
+      icon: "heart",
+      photo: "pourqui-grand-age",
+      title: "Du matin à la nuit, rien ne se perd entre les équipes.",
+      text: "Aides-soignants, animation, veilleurs de nuit, intervenants extérieurs : chacun dépose ce qu'il a vu, à la voix. L'équipe suivante sait ce qui compte pour le résident, pas seulement ce qui a été fait.",
+      bullets: [
+        "Des transmissions entre équipes de jour et de nuit, sans ressaisie",
+        "Les intervenants extérieurs dans la boucle, sans compte à créer",
+        "Les familles informées de la vie de leur proche, avec son accord",
+      ],
+      metiers: ["Aides-soignants", "Infirmiers", "Animation", "Veilleurs de nuit", "Agents de service", "Kinés", "Médecins coordonnateurs"],
+      card: {
+        author: "Nadia, aide-soignante de nuit",
+        time: "3 h 10",
+        text: "M. Lefèvre a mal dormi et a demandé sa fille. Il s'est rendormi après une tisane. À rassurer ce matin : il aime qu'on lui parle de son jardin.",
+        tags: ["Sommeil · Agité", "Moral · À surveiller", "Habitude · Parler de son jardin"],
+      },
+      cta: null,
+    },
+    {
+      id: "pour-qui-handicap",
+      label: "Handicap",
+      sub: "MAS, FAM, foyers, SAVS, SAMSAH",
+      icon: "users",
+      photo: "pourqui-handicap",
+      title: "Les progrès de chacun, vus par toute l'équipe.",
+      text: "Éducateurs, AES, moniteurs-éducateurs, veilleurs, familles et représentants légaux : chacun partage ce qu'il observe, à la voix. Le projet personnalisé s'appuie sur la vie réelle de la personne.",
+      bullets: [
+        "Les observations du quotidien regroupées dans le suivi de la personne",
+        "Un historique utile pour préparer le bilan du projet personnalisé",
+        "Familles et représentants légaux informés, dans le respect de ce que la personne accepte de partager",
+      ],
+      metiers: ["Éducateurs spécialisés", "AES", "Moniteurs-éducateurs", "Veilleurs de nuit", "Chefs de service", "Familles et représentants légaux"],
+      card: {
+        author: "Thomas, éducateur",
+        time: "aujourd'hui, 11 h 05",
+        text: "Karim est allé seul à la boulangerie ce matin, pour la première fois. Il était très fier. À valoriser au prochain point sur son projet.",
+        tags: ["Autonomie · Progrès", "Moral · Très bon", "Projet personnalisé · À noter"],
+      },
+      cta: null,
+    },
+  ],
+} as const;
 
 // ─── CR VOCAL (démo pas à pas) ───────────────────────────────
 export const vocal = {
