@@ -2,14 +2,13 @@
 // npm run images — Prépare les photos du site.
 //
 // 1. Déposez les originaux dans images-src/ (ignoré par git), nommés
-//    comme dans data/images-catalogue.json : hero-quotidien.jpg, etc.
+//    comme dans data/images-catalogue.json : pourqui-domicile.jpg, etc.
 //    Formats acceptés : jpg, jpeg, png, webp.
 // 2. Le script recadre au ratio du catalogue (recadrage centré sur la
-//    zone d'intérêt, à vérifier à l'œil), produit deux WebP qualité 80
-//    (800 et 1600 px de large) dans public/images/home/, vérifie le
+//    zone d'intérêt, à vérifier à l'œil), produit deux WebP (800 et 1600 px de large)
+//    dans public/images/home/ en qualité 80, abaissée par paliers jusqu'à 50
+//    si besoin pour tenir le poids, vérifie le
 //    poids maximum, et écrit data/images-dispo.json.
-// 3. Depuis hero-quotidien, il produit aussi public/og-cockpit.jpg
-//    (1200 × 630) pour l'og:image.
 //
 // Le script échoue (code 1) si un fichier dépasse son poids maximum.
 // ============================================================
@@ -24,7 +23,8 @@ const dossierSrc = path.join(racine, "images-src");
 const dossierSortie = path.join(racine, "public", "images", "home");
 const catalogue = JSON.parse(fs.readFileSync(path.join(racine, "data", "images-catalogue.json"), "utf8"));
 const LARGEURS = [800, 1600];
-const QUALITE = 80;
+// Qualité WebP : 80 au départ, abaissée par paliers si le fichier dépasse son poids maximum
+const QUALITES = [80, 72, 64, 56, 50];
 const EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"];
 
 fs.mkdirSync(dossierSortie, { recursive: true });
@@ -56,28 +56,23 @@ for (const [nom, spec] of Object.entries(catalogue)) {
     const w = Math.min(largeur, meta.width ?? largeur);
     const h = Math.round((w * rh) / rw);
     const sortie = path.join(dossierSortie, `${nom}-${largeur}.webp`);
-    await sharp(original)
-      .rotate()
-      .resize(w, h, { fit: "cover", position: sharp.strategy.attention })
-      .webp({ quality: QUALITE })
-      .toFile(sortie);
-    const ko = fs.statSync(sortie).size / 1024;
+    let ko = 0;
+    let qualite = QUALITES[0];
+    for (qualite of QUALITES) {
+      await sharp(original)
+        .rotate()
+        .resize(w, h, { fit: "cover", position: sharp.strategy.attention })
+        .webp({ quality: qualite })
+        .toFile(sortie);
+      ko = fs.statSync(sortie).size / 1024;
+      if (ko <= spec.maxKo) break;
+    }
     if (ko > spec.maxKo) tropLourdes.push(`${nom}-${largeur}.webp : ${ko.toFixed(0)} Ko (max ${spec.maxKo} Ko)`);
     entree[`w${largeur}`] = w;
     entree[`h${largeur}`] = h;
-    console.log(`✓ ${nom}-${largeur}.webp  ${w}×${h}  ${ko.toFixed(0)} Ko`);
+    console.log(`✓ ${nom}-${largeur}.webp  ${w}×${h}  ${ko.toFixed(0)} Ko  (qualité ${qualite})`);
   }
   dispo[nom] = entree;
-
-  if (nom === "hero-quotidien") {
-    const og = path.join(racine, "public", "og-cockpit.jpg");
-    await sharp(original)
-      .rotate()
-      .resize(1200, 630, { fit: "cover", position: sharp.strategy.attention })
-      .jpeg({ quality: 82, mozjpeg: true })
-      .toFile(og);
-    console.log(`✓ og-cockpit.jpg  1200×630  ${(fs.statSync(og).size / 1024).toFixed(0)} Ko`);
-  }
 }
 
 fs.writeFileSync(path.join(racine, "data", "images-dispo.json"), JSON.stringify(dispo, null, 2) + "\n");

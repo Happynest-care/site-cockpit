@@ -1,9 +1,4 @@
 {
-  "hero-quotidien": {
-    "ratio": "3:2",
-    "alt": "Une professionnelle et une dame âgée épluchent des pommes ensemble dans une cuisine, en riant.",
-    "maxKo": 250
-  },
   "pourqui-domicile": {
     "ratio": "4:3",
     "alt": "Le matin, chez elle, une aide à domicile écoute une dame âgée devant son petit-déjeuner.",
@@ -22,7 +17,7 @@
   "pourqui-handicap": {
     "ratio": "4:3",
     "alt": "Un jeune homme sort fièrement d'une boulangerie, une baguette à la main ; son éducateur l'attend sur le trottoir.",
-    "maxKo": 150
+    "maxKo": 200
   },
   "module-famille": {
     "ratio": "4:5",

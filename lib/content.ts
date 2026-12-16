@@ -13,7 +13,7 @@ export const siteConfig = {
   description:
     "Résidences seniors, grand âge, lieux handicap : un message vocal devient une transmission partagée, ventilée dans votre DUI, en correspondance HAS.",
   url: "https://cockpit-care.com",
-  // Recadrage 1200 × 630 de hero-quotidien, produit par npm run images
+  // Image de partage 1200 × 630 : première image de la vidéo du haut de page
   ogImage: "/og-cockpit.jpg",
   twitter: "@sahanest",
 };
