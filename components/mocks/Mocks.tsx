@@ -36,7 +36,7 @@ function tagStyle(t: string) {
   return "bg-brand-50 text-brand-700";
 }
 
-// Carte « CR vocal » avec lecteur et étiquettes
+// Carte « Transmission vocale » avec lecteur et étiquettes
 export function VoiceNoteCard({
   title,
   meta,
@@ -81,7 +81,7 @@ export function VoiceNoteCard({
 // ─── Proches : fil « Des nouvelles de Marianne » ──────────────
 export function FamilyMock() {
   const items = [
-    { day: "VENDREDI · 11 h 15", who: "Sylviane · auxiliaire", lines: ["Repas pris avec appétit.", "Un moment de discussion agréable."], color: "bg-violet-50" },
+    { day: "VENDREDI · 11 h 15", who: "Sylviane · aide à domicile", lines: ["Repas pris avec appétit.", "Un moment de discussion agréable."], color: "bg-violet-50" },
     { day: "JEUDI · 17 h 08", who: "Karim · infirmier", lines: ["Pansement refait, la plaie cicatrise bien.", "Tension contrôlée : normale."], color: "bg-brand-50" },
     { day: "MERCREDI · 15 h 26", who: "Animation · Atelier mémoire", lines: ["Marianne a participé et a beaucoup ri."], color: "bg-amber-50" },
   ];
@@ -153,7 +153,7 @@ export function SynthesisMock() {
         <div className="p-5">
           <p className="text-[10px] font-bold uppercase tracking-wider text-brand-600">Points d&apos;attention</p>
           <div className="mt-2 space-y-1.5">
-            {["2 points de vigilance ouverts depuis plus de 48 h", "1 bénéficiaire sans compte rendu depuis 5 jours"].map((t) => (
+            {["2 points de vigilance ouverts depuis plus de 48 h", "1 personne accompagnée sans transmission depuis 5 jours"].map((t) => (
               <div key={t} className="flex items-center gap-2 rounded-lg bg-brand-50 px-3 py-2 text-[11px] font-semibold text-gray-800">
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-700" />
                 {t}
@@ -162,7 +162,7 @@ export function SynthesisMock() {
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2">
             <div className="rounded-xl border border-gray-100 p-3">
-              <p className="text-[10px] text-gray-500">Comptes rendus déposés</p>
+              <p className="text-[10px] text-gray-500">Transmissions déposées</p>
               <MiniBars values={[40, 48, 44, 72, 92, 66]} strong={[3, 4, 5]} />
             </div>
             <div className="rounded-xl border border-gray-100 p-3">
@@ -190,7 +190,7 @@ export function VigilanceMock() {
   ];
   return (
     <div className="mx-auto w-full max-w-md space-y-3">
-      <VoiceNoteCard title="CR vocal · Mme Martin · 9 h 12" meta="« Mme Martin a fait une chute dans la cuisine, je reste avec elle. »" />
+      <VoiceNoteCard title="Transmission vocale · Mme Martin · 9 h 12" meta="« Mme Martin a fait une chute dans la cuisine, je reste avec elle. »" />
       <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-xl shadow-gray-900/[0.06]">
         <div className="flex items-center justify-between">
           <p className="font-display text-base font-bold text-gray-900">Points de vigilance</p>
@@ -230,7 +230,7 @@ export function ActionPlanMock() {
         <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">01 · Les signaux</p>
         <div className="mt-2 grid grid-cols-2 gap-2">
           <div className="rounded-lg bg-gray-50 p-2.5">
-            <span className="rounded-full bg-night px-2 py-0.5 text-[9px] font-semibold text-[#a8d660]">CR vocal</span>
+            <span className="rounded-full bg-night px-2 py-0.5 text-[9px] font-semibold text-[#a8d660]">Transmission</span>
             <p className="mt-1.5 text-[11px] font-medium text-gray-700">« Vertiges au lever, repas pris en partie. »</p>
           </div>
           <div className="rounded-lg bg-gray-50 p-2.5">
@@ -297,7 +297,7 @@ export function TechMock() {
       </WindowFrame>
       <VoiceNoteCard
         className="absolute -top-2 left-4 right-4 sm:-left-8 sm:right-auto sm:w-72"
-        title="CR vocal · Logt 4 · 9 h 42"
+        title="Transmission vocale · Logt 4 · 9 h 42"
         meta="« Fuite sous l'évier, à traiter aujourd'hui. »"
       />
     </div>

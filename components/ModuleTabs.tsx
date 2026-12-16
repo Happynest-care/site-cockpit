@@ -5,7 +5,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { modules } from "@/lib/content";
 import SectionHeading from "./ui/SectionHeading";
 import Icon, { type IconName } from "./ui/Icon";
-import { moduleMocks } from "./mocks/Mocks";
+import { moduleMocks, Notif } from "./mocks/Mocks";
+import Photo from "./ui/Photo";
+import type { ImageName } from "@/data/images";
 
 export default function ModuleTabs({
   only,
@@ -14,6 +16,9 @@ export default function ModuleTabs({
   highlight = modules.highlight,
   subheadline = modules.subheadline,
   showFor = true,
+  photos,
+  footnote,
+  bg = "bg-brand-50/60",
 }: {
   only?: string[];
   eyebrow?: string;
@@ -21,14 +26,21 @@ export default function ModuleTabs({
   highlight?: string;
   subheadline?: string;
   showFor?: boolean;
+  /** Photo à afficher à la place de la maquette, par clé d'onglet (accueil) */
+  photos?: Partial<Record<string, ImageName>>;
+  /** Ligne affichée sous les onglets */
+  footnote?: string;
+  /** Fond de la section */
+  bg?: string;
 }) {
   const tabs = only ? only.map((k) => modules.tabs.find((t) => t.key === k)!).filter(Boolean) : modules.tabs;
   const [active, setActive] = useState(tabs[0].key);
   const tab = tabs.find((t) => t.key === active)!;
   const Mock = moduleMocks[tab.key];
+  const photo = photos?.[tab.key];
 
   return (
-    <section id={modules.id} className="bg-brand-50/60 py-24">
+    <section id={modules.id} className={`scroll-mt-24 py-20 sm:py-24 ${bg}`}>
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading eyebrow={eyebrow} headline={headline} highlight={highlight} subheadline={subheadline} />
 
@@ -81,11 +93,26 @@ export default function ModuleTabs({
                 ))}
               </ul>
             </div>
-            <div className="rounded-2xl bg-gradient-to-br from-brand-100/70 to-brand-50 px-6 py-10 sm:px-10">
-              <Mock />
-            </div>
+            {photo ? (
+              // Photo + notification en débord, pour ne masquer aucun visage
+              <div className="relative mx-auto w-full max-w-sm pb-8">
+                <Photo name={photo} sizes="(min-width: 1024px) 384px, 100vw" />
+                <Notif className="-left-2 bottom-0 sm:-left-8" icon="chat" title="11 h 15 · Cockpit" sub="Des nouvelles de Jeanne" />
+              </div>
+            ) : (
+              <div className="rounded-2xl bg-gradient-to-br from-brand-100/70 to-brand-50 px-6 py-10 sm:px-10">
+                <Mock />
+              </div>
+            )}
           </motion.div>
         </AnimatePresence>
+
+        {footnote && (
+          <p className="mx-auto mt-6 max-w-4xl text-center text-sm text-gray-600">
+            <Icon name="wrench" className="-mt-0.5 mr-2 inline h-4 w-4 text-brand-600" />
+            {footnote}
+          </p>
+        )}
       </div>
     </section>
   );

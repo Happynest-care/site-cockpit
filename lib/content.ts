@@ -283,10 +283,11 @@ export const tracability = {
 // ─── MODULES (onglets) ───────────────────────────────────────
 export const modules = {
   id: "modules",
-  eyebrow: "LES MODULES COCKPIT",
+  eyebrow: "LES MODULES",
   headline: "Une information captée,",
   highlight: "qui travaille pour vous.",
   subheadline: "Activez les modules utiles à votre structure. Ils partagent tous le même fil.",
+  footnote: "Aussi disponible : la gestion technique des logements, avec les pannes signalées à la voix et suivies jusqu'à la réparation.",
   tabs: [
     {
       key: "vigilance",
@@ -295,11 +296,11 @@ export const modules = {
       eyebrow: "MODULE POINTS DE VIGILANCE",
       title: "Un point d'attention signalé, suivi jusqu'à sa clôture.",
       description:
-        "L'intervenant dicte son compte rendu. L'IA repère ce qui mérite une attention : chute, fatigue, refus de soins… Le responsable est notifié tout de suite.",
+        "L'intervenant raconte ce qu'il a vu. Cockpit repère ce qui mérite une attention (chute, fatigue, refus de soins…) et prévient le responsable tout de suite.",
       bullets: [
-        "Repéré automatiquement dans le compte rendu",
-        "Responsable notifié, plan d'action suivi jusqu'à sa clôture",
-        "On ne découvre plus un problème trois semaines plus tard",
+        "Repéré automatiquement dans la transmission",
+        "Responsable prévenu, plan d'action suivi jusqu'à sa clôture",
+        "Les équipes cochent elles-mêmes les actions réalisées, le suivi se met à jour tout seul",
       ],
       for: "Tous secteurs",
     },
@@ -310,25 +311,25 @@ export const modules = {
       eyebrow: "MODULE FAMILLE",
       title: "Le travail de vos équipes, enfin visible par les proches.",
       description:
-        "Après chaque passage, les proches reçoivent les nouvelles, avec l'accord de la personne : « Repas pris avec appétit », « Un moment de discussion agréable ».",
+        "Après chaque moment passé avec la personne, ses proches reçoivent des nouvelles, avec son accord : « Repas pris avec appétit », « Un moment de discussion agréable ».",
       bullets: [
-        "Des nouvelles après chaque passage, sans appeler l'agence",
-        "Un résumé audio des dernières visites, même à distance",
+        "Des nouvelles après chaque échange, sans avoir à appeler la structure",
+        "Un résumé audio des derniers échanges, même à distance",
         "Ils réagissent depuis leur téléphone, l'échange reste tracé",
       ],
       for: "Tous secteurs",
     },
     {
       key: "synthese",
-      tab: "Synthèse direction",
+      tab: "Pilotage",
       icon: "chart",
-      eyebrow: "SYNTHÈSE POUR LA DIRECTION",
+      eyebrow: "MODULE PILOTAGE",
       title: "Ce que la direction reçoit, sans se connecter.",
       description:
-        "Cockpit analyse chaque compte rendu, repère les points d'attention et dégage les tendances : humeur, activité. Vos équipes se concentrent sur les bonnes personnes, au bon moment.",
+        "Cockpit analyse chaque transmission, repère les points d'attention et dégage les tendances : humeur, activité. Vos équipes se concentrent sur les bonnes personnes, au bon moment.",
       bullets: [
         "Par e-mail, au rythme choisi : quotidien, hebdomadaire ou mensuel",
-        "Vigilances ouvertes depuis plus de 48 h, bénéficiaires sans compte rendu",
+        "Vigilances ouvertes depuis plus de 48 h, personnes accompagnées sans transmission",
         "Un PDF joint, archivable et transmissible à un financeur",
       ],
       for: "Tous secteurs",

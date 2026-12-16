@@ -5,7 +5,6 @@ import PourQui from "@/components/home/PourQui";
 import Pourquoi from "@/components/home/Pourquoi";
 import CommentCaMarche from "@/components/home/CommentCaMarche";
 import ModuleTabs from "@/components/ModuleTabs";
-import Options from "@/components/Options";
 import KeyFacts from "@/components/KeyFacts";
 import Security from "@/components/Security";
 import Integrations from "@/components/Integrations";
@@ -13,6 +12,7 @@ import Onboarding from "@/components/Onboarding";
 import Faq from "@/components/Faq";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
+import { modules } from "@/lib/content";
 
 export default function Home() {
   return (
@@ -27,9 +27,14 @@ export default function Home() {
       <Pourquoi />
       {/* 4. Comment ça marche */}
       <CommentCaMarche />
+      {/* 5. Modules : Points de vigilance (plans d'action inclus), Famille, Pilotage */}
+      <ModuleTabs
+        only={["vigilance", "proches", "synthese"]}
+        photos={{ proches: "module-famille" }}
+        footnote={modules.footnote}
+        bg="bg-white"
+      />
       {/* Blocs encore à refondre */}
-      <ModuleTabs />
-      <Options />
       <KeyFacts />
       <Security />
       <Integrations />
