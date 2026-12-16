@@ -13,9 +13,9 @@ import { useMouvementReduit } from "./anim/useMouvementReduit";
 /**
  * Vidéo du haut de page : muette, en boucle, lue seulement quand elle est visible.
  * Mouvement réduit demandé : elle reste sur son image d'attente.
- * Cadre 3:2 déclaré : aucun saut de mise en page pendant le chargement.
+ * En cadre : ratio 3:2 déclaré, aucun saut de mise en page. En fond : couvre toute la section.
  */
-function VideoHero() {
+function VideoHero({ enFond = false }: { enFond?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const reduit = useMouvementReduit();
 
@@ -49,8 +49,12 @@ function VideoHero() {
       preload="auto"
       role="img"
       aria-label={hero.video.label}
-      style={{ aspectRatio: "3 / 2" }}
-      className="h-auto w-full rounded-3xl bg-brand-50 object-cover shadow-2xl shadow-gray-900/15"
+      style={enFond ? undefined : { aspectRatio: "3 / 2" }}
+      className={
+        enFond
+          ? "absolute inset-0 h-full w-full object-cover"
+          : "h-auto w-full rounded-3xl bg-brand-50 object-cover shadow-2xl shadow-gray-900/15"
+      }
     />
   );
 }
@@ -116,7 +120,7 @@ export function PhoneRecorder({ person = "Marianne" }: { person?: string }) {
 const v = hero.cards.voice;
 const DUREES_HERO = [dureeDictee(v.texte) + 900, 2200, 3200] as const;
 
-function CartesHero() {
+function CartesHero({ autourDuTelephone = false }: { autourDuTelephone?: boolean }) {
   const { ref, phase } = useBoucle<HTMLDivElement>(DUREES_HERO);
   const prete = phase >= 1;
   const partagee = phase === 2;
@@ -125,7 +129,7 @@ function CartesHero() {
       <motion.div
         animate={partagee ? { scale: [1, 1.08, 1] } : { scale: 1 }}
         transition={{ duration: 0.5 }}
-        className={`absolute -right-2 -top-5 flex items-center gap-2 rounded-2xl border bg-white px-3.5 py-2.5 shadow-xl shadow-gray-900/10 transition-colors duration-500 sm:-right-6 ${
+        className={`absolute flex items-center ${autourDuTelephone ? "-right-4 top-28 sm:-right-16" : "-right-2 -top-5 sm:-right-6"} gap-2 rounded-2xl border bg-white px-3.5 py-2.5 shadow-xl shadow-gray-900/10 transition-colors duration-500 ${
           partagee ? "border-[#8DC63F]" : "border-gray-100"
         }`}
       >
@@ -134,10 +138,10 @@ function CartesHero() {
         >
           <Icon name="check" className={`h-3.5 w-3.5 ${partagee ? "text-night" : "text-brand-600"}`} />
         </span>
-        <span className="text-xs font-semibold leading-tight text-gray-800">{hero.cards.shared}</span>
+        <span className={`text-xs font-semibold leading-tight text-gray-800 ${autourDuTelephone ? "max-w-[9.5rem]" : ""}`}>{hero.cards.shared}</span>
       </motion.div>
 
-      <div className="absolute -bottom-10 right-3 w-[18.5rem] rounded-2xl border border-gray-100 bg-white p-3.5 shadow-xl shadow-gray-900/10 sm:right-8">
+      <div className={`absolute w-[18.5rem] rounded-2xl ${autourDuTelephone ? "-bottom-10 -left-3 sm:-left-28" : "-bottom-10 right-3 sm:right-8"} border border-gray-100 bg-white p-3.5 shadow-xl shadow-gray-900/10`}>
         <div className="flex items-center gap-2.5">
           <span
             className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-500 ${prete ? "bg-[#8DC63F]" : "bg-red-500"}`}
@@ -184,7 +188,100 @@ function CartesHero() {
   );
 }
 
+// Texte du haut de page, sur fond clair ou sur la vidéo (fond sombre)
+function TexteHero({ sombre }: { sombre: boolean }) {
+  return (
+    <div>
+      <p className={`text-xs font-bold uppercase tracking-[0.14em] ${sombre ? "text-[#a8d660]" : "text-brand-700"}`}>{hero.eyebrow}</p>
+
+      {/* Pas d'animation d'apparition sur le titre (meilleur LCP) */}
+      <h1
+        className={`mt-5 text-balance font-display text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-[3.6rem] ${
+          sombre ? "text-white" : "text-gray-900"
+        }`}
+      >
+        {hero.headline}
+        <br />
+        <span className={sombre ? "text-[#8DC63F]" : "text-brand-600"}>{hero.highlight}</span>
+      </h1>
+
+      <p className={`mt-6 max-w-xl text-pretty text-lg leading-relaxed ${sombre ? "text-white/85" : "text-gray-600"}`}>{hero.subheadline}</p>
+
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <DemoButton withArrow className="px-7 py-3.5 text-base">
+          {hero.cta.primary}
+        </DemoButton>
+        <a
+          href="#contact"
+          className={`inline-flex items-center justify-center gap-2 rounded-full border px-7 py-3.5 text-base font-semibold transition-all ${
+            sombre
+              ? "border-white/30 bg-white/10 text-white backdrop-blur hover:bg-white/20"
+              : "border-gray-200 bg-white text-gray-700 hover:border-gray-300"
+          }`}
+        >
+          <Icon name="phone" className="h-4 w-4" />
+          {hero.cta.secondary}
+        </a>
+      </div>
+
+      <div className="mt-10">
+        <p className="sr-only">{hero.structuresLabel}</p>
+        <ul className="flex flex-wrap gap-2">
+          {hero.structures.map((a) => (
+            <li key={a.label}>
+              <a
+                href={a.href}
+                className={`group inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                  sombre
+                    ? "border-white/25 bg-white/10 text-white backdrop-blur hover:border-[#8DC63F] hover:bg-white/15"
+                    : "border-gray-200 bg-white text-gray-700 hover:border-[#8DC63F] hover:text-brand-700"
+                }`}
+              >
+                {a.label}
+                <Icon
+                  name="arrow"
+                  className={`h-3.5 w-3.5 transition-all group-hover:translate-x-0.5 group-hover:text-[#8DC63F] ${sombre ? "text-white/50" : "text-gray-300"}`}
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <ul className={`mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium ${sombre ? "text-white/75" : "text-gray-500"}`}>
+          {hero.confiance.map((t) => (
+            <li key={t} className="flex items-center gap-1.5">
+              <Icon name="check" className="h-3.5 w-3.5 text-[#8DC63F]" />
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 export default function Hero() {
+  // Disposition « fond » : vidéo sur toute la largeur, téléphone par-dessus
+  if (hero.disposition === "fond") {
+    return (
+      <section className="relative overflow-hidden bg-night pb-28 pt-32 lg:pb-32 lg:pt-36">
+        <VideoHero enFond />
+        {/* Voile : sombre à gauche pour lire le texte, plus léger à droite pour voir la scène */}
+        <div className="absolute inset-0 bg-gradient-to-r from-night/90 via-night/65 to-night/25" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-night/60 to-transparent" />
+
+        <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:px-8">
+          <TexteHero sombre />
+
+          {/* Le téléphone, la pastille « partagée » et la carte de dictée autour */}
+          <div className="relative mx-auto w-full max-w-[252px] pb-6">
+            <PhoneRecorder />
+            <CartesHero autourDuTelephone />
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="relative overflow-hidden pb-24 pt-32 lg:pb-28 lg:pt-36">
       <div className="absolute inset-0 bg-hero-grid bg-grid [mask-image:linear-gradient(to_bottom,black,transparent)]" />
@@ -192,66 +289,12 @@ export default function Hero() {
       <div className="absolute right-0 top-20 h-[460px] w-[520px] rounded-full bg-brand-100/60 blur-3xl" />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:px-8">
-        {/* Texte : pas d'animation d'apparition sur le titre (meilleur LCP) */}
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">{hero.eyebrow}</p>
-
-          <h1 className="mt-5 text-balance font-display text-[2.6rem] font-extrabold leading-[1.02] text-gray-900 sm:text-6xl lg:text-[3.6rem]">
-            {hero.headline}
-            <br />
-            <span className="text-brand-600">{hero.highlight}</span>
-          </h1>
-
-          <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-gray-600">{hero.subheadline}</p>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <DemoButton withArrow className="px-7 py-3.5 text-base">
-              {hero.cta.primary}
-            </DemoButton>
-            <a
-              href="#contact"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-gray-200 bg-white px-7 py-3.5 text-base font-semibold text-gray-700 transition-all hover:border-gray-300"
-            >
-              <Icon name="phone" className="h-4 w-4" />
-              {hero.cta.secondary}
-            </a>
-          </div>
-
-          <div className="mt-10">
-            <p className="sr-only">{hero.structuresLabel}</p>
-            <ul className="flex flex-wrap gap-2">
-              {hero.structures.map((a) => (
-                <li key={a.label}>
-                  <a
-                    href={a.href}
-                    className="group inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:border-[#8DC63F] hover:text-brand-700"
-                  >
-                    {a.label}
-                    <Icon
-                      name="arrow"
-                      className="h-3.5 w-3.5 text-gray-300 transition-all group-hover:translate-x-0.5 group-hover:text-[#8DC63F]"
-                    />
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium text-gray-500">
-              {hero.confiance.map((t) => (
-                <li key={t} className="flex items-center gap-1.5">
-                  <Icon name="check" className="h-3.5 w-3.5 text-[#8DC63F]" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <TexteHero sombre={false} />
 
         {/* Visuel : vidéo, deux cartes qui débordent sur les bords pour ne masquer aucun visage */}
         <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
           <div className="absolute inset-0 -z-10 scale-105 rounded-[3rem] bg-gradient-to-tr from-[#8DC63F]/25 to-brand-100 blur-3xl" />
           <VideoHero />
-
-
           <CartesHero />
         </div>
       </div>

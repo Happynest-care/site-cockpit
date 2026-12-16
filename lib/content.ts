@@ -105,6 +105,9 @@ export const hero = {
     { label: "Habitat inclusif", href: "#pour-qui-habitat-inclusif" },
     { label: "Domicile", href: "#pour-qui-domicile" },
   ],
+  // Disposition du haut de page (test) : "fond" = vidéo sur toute la largeur + téléphone ;
+  // "cadre" = vidéo encadrée à droite + cartes.
+  disposition: "fond" as "fond" | "cadre",
   // Garanties affichées sous les puces
   confiance: ["Hébergement certifié HDS", "Conforme RGPD", "Données en France"],
   // Vidéo du haut de page (16:9, recadrée en 3:2). Image d'attente : première image, recadrée.
