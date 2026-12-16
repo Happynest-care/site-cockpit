@@ -17,9 +17,12 @@ const sans = Inter({
   display: "swap",
 });
 
+// Titre complet : « Cockpit — Les transmissions à la voix, pour tous ceux qui accompagnent »
+const titreComplet = `${siteConfig.fullName} — ${siteConfig.tagline}`;
+
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.fullName} — ${siteConfig.tagline}`,
+    default: titreComplet,
     template: `%s | ${siteConfig.fullName}`,
   },
   description: siteConfig.description,
@@ -28,7 +31,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fr_FR",
     url: siteConfig.url,
-    title: siteConfig.fullName,
+    title: titreComplet,
     description: siteConfig.description,
     siteName: siteConfig.fullName,
     images: [
@@ -36,13 +39,13 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: siteConfig.fullName,
+        alt: "Une professionnelle et une dame âgée épluchent des pommes ensemble dans une cuisine, en riant.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.fullName,
+    title: titreComplet,
     description: siteConfig.description,
     images: [siteConfig.ogImage],
   },

@@ -9,11 +9,12 @@ export const siteConfig = {
   name: "Cockpit",
   brand: "SAHANEST",
   fullName: "Cockpit",
-  tagline: "Le carnet de liaison vocal, boosté à l'IA",
+  tagline: "Les transmissions à la voix, pour tous ceux qui accompagnent",
   description:
-    "Chaque intervenant raconte son passage à voix haute. Cockpit rédige le compte rendu, le trace dans le dossier de la personne et le partage à l'équipe et aux proches. Pour les SAAD, SSIAD, résidences seniors et habitats inclusifs. Hébergement HDS, données en France.",
+    "Un message vocal devient une transmission partagée avec l'équipe, les intervenants et les proches. Domicile, résidences, grand âge, handicap. HDS.",
   url: "https://cockpit-care.com",
-  ogImage: "/og-image.png",
+  // Recadrage 1200 × 630 de hero-quotidien, produit par npm run images
+  ogImage: "/og-cockpit.jpg",
   twitter: "@sahanest",
 };
 
@@ -32,6 +33,8 @@ export const nav = {
             { label: "Aide à domicile", href: "/aide-a-domicile", desc: "SAAD · SAD aide", icon: "home" },
             { label: "Soins à domicile", href: "/soins-a-domicile", desc: "SSIAD · SAD", icon: "stethoscope" },
             { label: "Lieux de vie", href: "/lieux-de-vie", desc: "Résidences seniors · Habitats inclusifs", icon: "building" },
+            { label: "Établissements grand âge", href: "/#pour-qui-grand-age", desc: "EHPAD · Résidences autonomie", icon: "heart" },
+            { label: "Handicap", href: "/#pour-qui-handicap", desc: "MAS · FAM · Foyers · SAVS · SAMSAH", icon: "users" },
           ],
         },
       ],
@@ -42,8 +45,8 @@ export const nav = {
         {
           title: "Le cœur",
           links: [
-            { label: "CR vocal", href: "/#cr-vocal", desc: "Un QR code, la voix fait le reste" },
-            { label: "Traçabilité du dialogue", href: "/#tracabilite", desc: "Un fil unique par personne" },
+            { label: "Comment ça marche", href: "/#comment-ca-marche", desc: "Un QR code, la voix fait le reste" },
+            { label: "Le fil de la personne", href: "/#comment-ca-marche", desc: "Un fil unique par personne" },
           ],
         },
         {
@@ -51,8 +54,8 @@ export const nav = {
           links: [
             { label: "Points de vigilance", href: "/#modules", desc: "Chute, fatigue, refus de soins" },
             { label: "Famille", href: "/#modules", desc: "Les proches rassurés" },
-            { label: "Synthèse direction", href: "/#modules", desc: "L'essentiel par e-mail" },
-            { label: "Preuve et évaluation", href: "/#evaluation", desc: "Prêt pour l'évaluation HAS" },
+            { label: "Pilotage", href: "/#modules", desc: "L'essentiel par e-mail" },
+            { label: "Évaluation HAS", href: "/#pourquoi", desc: "Le parcours déjà retracé" },
             { label: "Plans d'action", href: "/#modules", desc: "Du signal à la clôture" },
             { label: "Gestion technique", href: "/#modules", desc: "Les pannes suivies (lieux de vie)" },
           ],
@@ -65,8 +68,8 @@ export const nav = {
         {
           title: "Aller plus loin",
           links: [
-            { label: "Sécurité & conformité", href: "/#securite", desc: "HDS · RGPD · France" },
-            { label: "Déploiement", href: "/#deploiement", desc: "Opérationnel en deux heures" },
+            { label: "Sécurité & conformité", href: "/#confiance", desc: "HDS · RGPD · France" },
+            { label: "Déploiement", href: "/#confiance", desc: "Opérationnel en deux heures" },
             { label: "FAQ", href: "/faq", desc: "Vos questions, nos réponses" },
             { label: "Notre histoire", href: "/notre-histoire", desc: "Qui sommes-nous" },
             { label: "Contact", href: "/contact", desc: "Parler à l'équipe" },
@@ -636,7 +639,7 @@ export const finalCta = {
 
 // ─── FOOTER ──────────────────────────────────────────────────
 export const footer = {
-  tagline: "Le carnet de liaison vocal, boosté à l'IA.",
+  tagline: "Les transmissions à la voix, pour tous ceux qui accompagnent.",
   description:
     "Cockpit relie les équipes, les intervenants et les proches autour de chaque personne accompagnée.",
   columns: [
@@ -647,16 +650,18 @@ export const footer = {
         { label: "Soins à domicile (SSIAD · SAD)", href: "/soins-a-domicile" },
         { label: "Résidences seniors", href: "/lieux-de-vie" },
         { label: "Habitats inclusifs", href: "/lieux-de-vie" },
+        { label: "Établissements grand âge", href: "/#pour-qui-grand-age" },
+        { label: "Handicap", href: "/#pour-qui-handicap" },
       ],
     },
     {
       title: "Produit",
       links: [
-        { label: "CR vocal", href: "/#cr-vocal" },
-        { label: "Traçabilité du dialogue", href: "/#tracabilite" },
-        { label: "Points de vigilance", href: "/#modules" },
-        { label: "Preuve et évaluation", href: "/#evaluation" },
-        { label: "Sécurité & conformité", href: "/#securite" },
+        { label: "Pour qui", href: "/#pour-qui" },
+        { label: "Comment ça marche", href: "/#comment-ca-marche" },
+        { label: "Modules", href: "/#modules" },
+        { label: "Évaluation HAS", href: "/#pourquoi" },
+        { label: "Sécurité & conformité", href: "/#confiance" },
       ],
     },
     {

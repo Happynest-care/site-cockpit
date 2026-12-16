@@ -18,15 +18,28 @@ export default function PourQui() {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const t = tabs[active];
 
-  // L'onglet suit l'ancre de l'URL (#pour-qui-domicile…) : au chargement et à chaque clic sur une puce du haut de page.
+  // L'onglet suit l'ancre #pour-qui-… :
+  // - au chargement de la page ;
+  // - à chaque changement d'ancre (puces du haut de page, liens <a>) ;
+  // - à chaque clic sur un lien vers une de ces ancres, car les <Link> de Next (menu, pied de page)
+  //   changent l'URL par history.pushState, qui ne déclenche pas « hashchange ».
   useEffect(() => {
-    const sync = () => {
-      const i = tabs.findIndex((x) => x.id === window.location.hash.slice(1));
+    const ouvrir = (hash: string) => {
+      const i = tabs.findIndex((x) => x.id === hash.replace(/^#/, ""));
       if (i >= 0) setActive(i);
+    };
+    const sync = () => ouvrir(window.location.hash);
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href*='#pour-qui-']") as HTMLAnchorElement | null;
+      if (a && new URL(a.href).pathname === window.location.pathname) ouvrir(new URL(a.href).hash);
     };
     sync();
     window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      document.removeEventListener("click", onClick);
+    };
   }, []);
 
   const choisir = useCallback((i: number, focus = false) => {
