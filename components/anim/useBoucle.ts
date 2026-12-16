@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useMouvementReduit } from "./useMouvementReduit";
 
 /**
  * Fait avancer une séquence d'étapes en boucle, seulement quand le bloc est à l'écran.
@@ -12,7 +13,7 @@ import { useInView, useReducedMotion } from "framer-motion";
 export function useBoucle<T extends Element = HTMLDivElement>(durees: readonly number[], pauseApresClic = 12000) {
   const ref = useRef<T>(null);
   const visible = useInView(ref, { amount: 0.35 });
-  const reduit = !!useReducedMotion();
+  const reduit = useMouvementReduit();
   const [phase, setPhase] = useState(0);
   // Change à chaque étape : sert de clé pour relancer les barres de progression
   const [tour, setTour] = useState(0);

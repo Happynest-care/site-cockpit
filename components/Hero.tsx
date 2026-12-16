@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { hero } from "@/lib/content";
 import { useBoucle } from "./anim/useBoucle";
@@ -8,7 +8,52 @@ import Dictee, { dureeDictee } from "./anim/Dictee";
 import DemoButton from "./ui/DemoButton";
 import Icon from "./ui/Icon";
 import VoiceWaveform from "./ui/VoiceWaveform";
-import Photo from "./ui/Photo";
+import { useMouvementReduit } from "./anim/useMouvementReduit";
+
+/**
+ * Vidéo du haut de page : muette, en boucle, lue seulement quand elle est visible.
+ * Mouvement réduit demandé : elle reste sur son image d'attente.
+ * Cadre 3:2 déclaré : aucun saut de mise en page pendant le chargement.
+ */
+function VideoHero() {
+  const ref = useRef<HTMLVideoElement>(null);
+  const reduit = useMouvementReduit();
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = true; // indispensable à la lecture automatique (attribut parfois absent du HTML serveur)
+    if (reduit) {
+      v.pause();
+      return;
+    }
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [reduit]);
+
+  return (
+    <video
+      ref={ref}
+      src={hero.video.src}
+      poster={hero.video.poster}
+      width={1080}
+      height={720}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+      role="img"
+      aria-label={hero.video.label}
+      style={{ aspectRatio: "3 / 2" }}
+      className="h-auto w-full rounded-3xl bg-brand-50 object-cover shadow-2xl shadow-gray-900/15"
+    />
+  );
+}
 
 function useTimer() {
   const [s, setS] = useState(12);
@@ -193,10 +238,10 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Visuel : photo, deux cartes qui débordent sur les bords pour ne masquer aucun visage */}
+        {/* Visuel : vidéo, deux cartes qui débordent sur les bords pour ne masquer aucun visage */}
         <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
           <div className="absolute inset-0 -z-10 scale-105 rounded-[3rem] bg-gradient-to-tr from-[#8DC63F]/25 to-brand-100 blur-3xl" />
-          <Photo name="hero-quotidien" priority sizes="(min-width: 1024px) 560px, 100vw" className="shadow-2xl shadow-gray-900/15" />
+          <VideoHero />
 
 
           <CartesHero />

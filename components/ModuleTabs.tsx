@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import { modules } from "@/lib/content";
 import SectionHeading from "./ui/SectionHeading";
 import Icon, { type IconName } from "./ui/Icon";
 import { moduleMocks, Notif } from "./mocks/Mocks";
 import Photo from "./ui/Photo";
 import type { ImageName } from "@/data/images";
+import { useMouvementReduit } from "./anim/useMouvementReduit";
 
 export default function ModuleTabs({
   only,
@@ -45,7 +46,7 @@ export default function ModuleTabs({
   // Défilement automatique : seulement à l'écran, arrêté dès que le visiteur choisit un onglet
   const section = useRef<HTMLElement>(null);
   const visible = useInView(section, { amount: 0.4 });
-  const reduit = useReducedMotion();
+  const reduit = useMouvementReduit();
   const [manuel, setManuel] = useState(false);
   const auto = !!autoplay && !manuel && !reduit;
   const dureeOnglet = typeof autoplay === "number" ? autoplay : (autoplay?.[active] ?? 7000);

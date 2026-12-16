@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useMouvementReduit } from "./useMouvementReduit";
 
 const norme = (m: string) => m.toLowerCase().replace(/[.,;:!?«»"]/g, "");
 
@@ -29,7 +30,7 @@ export default function Dictee({
   className?: string;
 }) {
   const mots = useMemo(() => texte.split(" "), [texte]);
-  const reduit = useReducedMotion();
+  const reduit = useMouvementReduit();
   const ref = useRef<HTMLSpanElement>(null);
   const vu = useInView(ref, { once: true, amount: 0.6 });
   const [n, setN] = useState(etat === "plein" ? mots.length : 0);

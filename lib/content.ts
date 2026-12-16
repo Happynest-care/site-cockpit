@@ -106,6 +106,12 @@ export const hero = {
     { label: "Habitat inclusif", href: "#pour-qui-habitat-inclusif" },
     { label: "Domicile", href: "#pour-qui-domicile" },
   ],
+  // Vidéo du haut de page (16:9, recadrée en 3:2). Image d'attente : première image, recadrée.
+  video: {
+    src: "/video/header_ehpad.mp4",
+    poster: "/video/header_ehpad-poster.webp",
+    label: "Dans la chambre d'une résidente, une aide-soignante dicte sa transmission sur son téléphone.",
+  },
   cards: {
     // Carte animée : dictée en direct, transmission prête, puis partagée
     voice: {
