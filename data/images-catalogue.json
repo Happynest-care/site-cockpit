@@ -1,0 +1,74 @@
+{
+  "hero-quotidien": {
+    "ratio": "3:2",
+    "alt": "Une professionnelle et une dame âgée épluchent des pommes ensemble dans une cuisine, en riant.",
+    "maxKo": 250
+  },
+  "pourqui-domicile": {
+    "ratio": "4:3",
+    "alt": "Une aide à domicile partage le petit-déjeuner d'un monsieur âgé chez lui.",
+    "maxKo": 150
+  },
+  "pourqui-residence": {
+    "ratio": "4:3",
+    "alt": "Atelier pâtisserie dans la salle commune d'une résidence seniors.",
+    "maxKo": 150
+  },
+  "pourqui-grand-age": {
+    "ratio": "4:3",
+    "alt": "Un aide-soignant et un résident discutent sur un banc, dans le jardin de l'établissement.",
+    "maxKo": 150
+  },
+  "pourqui-handicap": {
+    "ratio": "4:3",
+    "alt": "Un jeune homme et une éducatrice plantent des tomates dans le potager du foyer.",
+    "maxKo": 150
+  },
+  "pourquoi-personne": {
+    "ratio": "4:5",
+    "alt": "Une dame âgée montre un album photo à un professionnel qui l'écoute.",
+    "maxKo": 150
+  },
+  "pourquoi-equipe": {
+    "ratio": "4:5",
+    "alt": "Deux collègues échangent au moment du changement d'équipe.",
+    "maxKo": 150
+  },
+  "module-famille": {
+    "ratio": "4:5",
+    "alt": "Une femme lit des nouvelles de sa mère sur son téléphone et sourit.",
+    "maxKo": 150
+  },
+  "pourquoi-direction": {
+    "ratio": "4:5",
+    "alt": "Une directrice salue une résidente dans la salle commune.",
+    "maxKo": 150
+  },
+  "comment-qr-porte": {
+    "ratio": "1:1",
+    "alt": "Un professionnel scanne le QR code posé à l'entrée du logement.",
+    "maxKo": 150
+  },
+  "comment-dictee": {
+    "ratio": "1:1",
+    "alt": "En quittant le logement, un intervenant raconte à voix haute ce qu'il vient de vivre avec la personne.",
+    "maxKo": 150
+  },
+  "comment-briefing": {
+    "ratio": "1:1",
+    "alt": "Avant de commencer, une professionnelle écoute le résumé audio des derniers échanges.",
+    "maxKo": 150
+  },
+  "equipe-arthur": {
+    "ratio": "1:1",
+    "alt": "Arthur Cesaro",
+    "maxKo": 150,
+    "reelle": true
+  },
+  "equipe-jean": {
+    "ratio": "1:1",
+    "alt": "Jean de Guerre",
+    "maxKo": 150,
+    "reelle": true
+  }
+}

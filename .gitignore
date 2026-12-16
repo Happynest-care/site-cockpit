@@ -34,3 +34,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# originaux des photos (voir scripts/images.mjs)
+/images-src/
