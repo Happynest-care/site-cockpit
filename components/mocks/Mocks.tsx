@@ -58,7 +58,7 @@ export function VoiceNoteCard({
         </span>
         <div className="min-w-0">
           <p className="text-sm font-semibold leading-snug text-gray-900">{title}</p>
-          <p className="truncate text-xs text-gray-400">{meta}</p>
+          <p className="truncate text-xs text-gray-500">{meta}</p>
         </div>
       </div>
       {text && <p className="mt-3 rounded-xl bg-gray-50 p-3 text-[13px] leading-relaxed text-gray-600">{text}</p>}
@@ -194,7 +194,7 @@ export function VigilanceMock() {
       <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-xl shadow-gray-900/[0.06]">
         <div className="flex items-center justify-between">
           <p className="font-display text-base font-bold text-gray-900">Points de vigilance</p>
-          <p className="text-xs text-gray-400">Cette semaine</p>
+          <p className="text-xs text-gray-500">Cette semaine</p>
         </div>
         <div className="mt-2 divide-y divide-gray-100">
           {rows.map((r, i) => (
@@ -282,7 +282,7 @@ export function TechMock() {
         <div className="p-5">
           <div className="flex items-center justify-between">
             <p className="font-display text-base font-bold text-gray-900">Demandes techniques</p>
-            <p className="text-xs text-gray-400">Cette semaine</p>
+            <p className="text-xs text-gray-500">Cette semaine</p>
           </div>
           <div className="mt-3 divide-y divide-gray-100">
             {rows.map((r) => (

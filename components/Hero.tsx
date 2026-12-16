@@ -74,7 +74,7 @@ export default function Hero() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:px-8">
         {/* Texte : pas d'animation d'apparition sur le titre (meilleur LCP) */}
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-600">{hero.eyebrow}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">{hero.eyebrow}</p>
 
           <h1 className="mt-5 text-balance font-display text-[2.6rem] font-extrabold leading-[1.02] text-gray-900 sm:text-6xl lg:text-[3.6rem]">
             {hero.headline}

@@ -17,7 +17,7 @@ export default function TrustedBy() {
     <section className="border-y border-gray-100 bg-white py-10">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 sm:px-6 md:flex-row lg:px-8">
         <div className="flex shrink-0 flex-col items-center gap-1.5 md:items-start">
-          <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-brand-600">{trustedBy.headline}</h2>
+          <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">{trustedBy.headline}</h2>
           {sansSource && <AFournir quoi="source des logos" />}
         </div>
         <div className="mask-fade-x relative w-full overflow-hidden">
