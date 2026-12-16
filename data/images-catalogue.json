@@ -58,17 +58,5 @@
     "ratio": "1:1",
     "alt": "Avant de commencer, une professionnelle écoute le résumé audio des derniers échanges.",
     "maxKo": 150
-  },
-  "equipe-arthur": {
-    "ratio": "1:1",
-    "alt": "Arthur Cesaro",
-    "maxKo": 150,
-    "reelle": true
-  },
-  "equipe-jean": {
-    "ratio": "1:1",
-    "alt": "Jean de Guerre",
-    "maxKo": 150,
-    "reelle": true
   }
 }

@@ -27,7 +27,6 @@ export interface Sector {
   subAudiences?: { title: string; desc: string; bullets: string[] }[];
   modules: string[]; // clés de content.modules.tabs
   faq: { q: string; a: string }[];
-  cta: { headline: string; highlight: string };
   onboardingNote?: string;
   showProof?: boolean; // affiche la frise « Le jour de l'évaluation, c'est déjà écrit »
 }
@@ -119,7 +118,6 @@ export const sectors: Record<SectorKey, Sector> = {
         a: "Oui. Le QR code au domicile est ouvert à tous les intervenants, sans compte à créer. Vous obtenez un parcours complet, pas seulement la partie aide.",
       },
     ],
-    cta: { headline: "Et si on testait Cockpit", highlight: "dans votre service d'aide à domicile ?" },
     onboardingNote: "S'ajoute à votre logiciel métier",
     showProof: true,
   },
@@ -215,7 +213,6 @@ export const sectors: Record<SectorKey, Sector> = {
         a: "Cockpit fonctionne sur abonnement mensuel, sans engagement de longue durée. Le tarif dépend du périmètre déployé et du nombre d'utilisateurs actifs. Demandez une démo : nous vous adressons une proposition adaptée à votre structure.",
       },
     ],
-    cta: { headline: "Et si on testait Cockpit", highlight: "dans votre service à domicile ?" },
     onboardingNote: "S'ajoute à votre logiciel métier",
     showProof: true,
   },
@@ -329,7 +326,6 @@ export const sectors: Record<SectorKey, Sector> = {
         a: "Oui, c'est ce que nous recommandons : un premier site opérationnel en deux heures, puis l'extension au reste de votre réseau.",
       },
     ],
-    cta: { headline: "Et si on testait Cockpit", highlight: "dans l'un de vos lieux de vie ?" },
   },
 };
 

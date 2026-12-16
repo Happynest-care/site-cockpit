@@ -82,11 +82,11 @@ export const nav = {
 
 // ─── HERO ────────────────────────────────────────────────────
 export const hero = {
-  eyebrow: "LES TRANSMISSIONS À LA VOIX, POUR TOUS CEUX QUI ACCOMPAGNENT",
+  eyebrow: "TRANSMISSIONS VOCALES",
   headline: "Moins d'écran.",
   highlight: "Plus de présence.",
   subheadline:
-    "Après chaque moment passé avec une personne, un message vocal suffit. Cockpit en fait une transmission claire et la partage avec l'équipe, les intervenants extérieurs et les proches.",
+    "Un message vocal suffit. Cockpit en fait une transmission claire, partagée avec l'équipe et les proches.",
   cta: { primary: "Demander une démo", secondary: "Être rappelé" },
   structuresLabel: "Pour les structures de l'accompagnement :",
   // Chaque puce ouvre l'onglet correspondant du bloc « Pour qui »
@@ -608,33 +608,19 @@ export const homeFaq = {
 
 // ─── FINAL CTA ───────────────────────────────────────────────
 export const finalCta = {
-  eyebrow: "DEMANDER UNE DÉMO",
-  headline: "30 minutes pour voir Cockpit",
-  highlight: "sur vos situations réelles.",
-  subheadline: "Une démo adaptée à votre structure, sur vos propres cas. Sans engagement.",
-  checklist: [
-    "Une démo sur vos cas d'usage",
-    "Prise en main immédiate, sans formation",
-    "S'ajoute à votre logiciel métier",
-    "Sans engagement",
-  ],
-  choices: {
-    slot: { title: "Je choisis un créneau", desc: "30 minutes, en visio ou par téléphone.", cta: "Voir les créneaux" },
-    callback: { title: "On me rappelle", desc: "Laissez vos coordonnées, on vous rappelle sous 24 h ouvrées." },
-  },
-  formTitle: "Être rappelé",
+  eyebrow: "ÊTRE RAPPELÉ",
+  headline: "Laissez votre numéro.",
+  highlight: "On vous rappelle sous 24 h ouvrées.",
+  subheadline: "Une démo sur vos situations réelles. Sans engagement.",
+  checklist: ["Aucune formation pour vos équipes", "S'ajoute à votre logiciel métier"],
   fields: {
     name: { label: "Votre nom", placeholder: "Marie Dupont" },
-    structure: { label: "Structure", placeholder: "SSIAD du Val, Résidence Les Tilleuls…" },
-    email: { label: "E-mail professionnel", placeholder: "marie@structure.fr" },
     phone: { label: "Téléphone", placeholder: "06 12 34 56 78" },
+    structure: { label: "Structure", placeholder: "Résidence Les Tilleuls…" },
+    email: { label: "E-mail professionnel", placeholder: "marie@structure.fr" },
   },
   submitLabel: "Être rappelé",
   successMessage: "Merci ! Nous vous rappelons sous 24 h ouvrées.",
-  contacts: [
-    { initials: "AC", name: "Arthur Cesaro", email: "arthur@sahanest.fr", phone: "06 21 09 47 20", photo: "equipe-arthur" },
-    { initials: "JG", name: "Jean de Guerre", email: "jean@sahanest.fr", phone: "06 15 43 96 88", photo: "equipe-jean" },
-  ],
 };
 
 // ─── FOOTER ──────────────────────────────────────────────────

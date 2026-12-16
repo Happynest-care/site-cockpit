@@ -304,7 +304,7 @@ export default function SectorPage({ sector: s }: { sector: Sector }) {
       <Security />
       <Onboarding note={s.onboardingNote} />
       <Faq items={s.faq} />
-      <FinalCTA headline={s.cta.headline} highlight={s.cta.highlight} />
+      <FinalCTA />
       <Footer />
     </main>
   );

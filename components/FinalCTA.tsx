@@ -4,10 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { finalCta } from "@/lib/content";
 import Icon from "./ui/Icon";
-import DemoButton from "./ui/DemoButton";
 import { Eyebrow } from "./ui/SectionHeading";
-import Photo from "./ui/Photo";
-import { imagesDispo, type ImageName } from "@/data/images";
 
 interface FormState {
   name: string;
@@ -16,13 +13,7 @@ interface FormState {
   phone: string;
 }
 
-export default function FinalCTA({
-  headline = finalCta.headline,
-  highlight = finalCta.highlight,
-}: {
-  headline?: string;
-  highlight?: string;
-}) {
+export default function FinalCTA() {
   const [form, setForm] = useState<FormState>({ name: "", structure: "", email: "", phone: "" });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
@@ -60,11 +51,11 @@ export default function FinalCTA({
       <div className="absolute inset-0 bg-night-grid bg-grid opacity-50" />
       <div className="absolute left-0 top-0 h-[400px] w-[500px] rounded-full bg-[#8DC63F]/12 blur-3xl" />
 
-      <div className="relative mx-auto grid max-w-6xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
         <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.6 }}>
           <Eyebrow dark>{finalCta.eyebrow}</Eyebrow>
           <h2 className="mt-5 text-balance font-display text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
-            {headline} <span className="text-[#a8d660]">{highlight}</span>
+            {finalCta.headline} <span className="text-[#a8d660]">{finalCta.highlight}</span>
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-white/60">{finalCta.subheadline}</p>
 
@@ -78,27 +69,6 @@ export default function FinalCTA({
               </li>
             ))}
           </ul>
-
-          <p className="mt-10 text-[11px] font-bold uppercase tracking-[0.14em] text-white/40">Vos contacts</p>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            {finalCta.contacts.map((c) => (
-              <div key={c.email} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-                {/* Photo réelle du fondateur ; initiales tant que le fichier manque */}
-                {imagesDispo[c.photo as ImageName] ? (
-                  <span className="block w-12 shrink-0">
-                    <Photo name={c.photo as ImageName} sizes="48px" rounded="rounded-full" />
-                  </span>
-                ) : (
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#8DC63F] text-sm font-bold text-night">{c.initials}</span>
-                )}
-                <div className="min-w-0">
-                  <p className="font-display font-bold">{c.name}</p>
-                  <a href={`mailto:${c.email}`} className="block truncate text-sm text-[#a8d660] hover:underline">{c.email}</a>
-                  <a href={`tel:${c.phone.replace(/\s/g, "")}`} className="text-sm text-white/60">{c.phone}</a>
-                </div>
-              </div>
-            ))}
-          </div>
         </motion.div>
 
         <motion.div
@@ -108,21 +78,7 @@ export default function FinalCTA({
           transition={{ duration: 0.6 }}
           className="space-y-4"
         >
-          {/* Choix 1 — créneau */}
-          <div className="flex flex-col gap-4 rounded-3xl bg-[#8DC63F] p-6 text-night sm:flex-row sm:items-center sm:p-7">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/40">
-              <Icon name="calendar" className="h-6 w-6" />
-            </span>
-            <div className="flex-1">
-              <p className="font-display text-lg font-extrabold">{finalCta.choices.slot.title}</p>
-              <p className="text-sm text-night/70">{finalCta.choices.slot.desc}</p>
-            </div>
-            <DemoButton variant="dark" withArrow>
-              {finalCta.choices.slot.cta}
-            </DemoButton>
-          </div>
-
-          {/* Choix 2 — rappel */}
+          {/* Formulaire de rappel (seul choix de cette section) */}
           <div className="rounded-3xl bg-white p-6 text-gray-900 shadow-2xl sm:p-8">
             {status === "success" ? (
               <div className="flex flex-col items-center py-8 text-center">
@@ -134,24 +90,15 @@ export default function FinalCTA({
               </div>
             ) : (
               <>
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50">
-                    <Icon name="phone" className="h-5 w-5 text-brand-600" />
-                  </span>
-                  <div>
-                    <p className="font-display text-lg font-extrabold">{finalCta.choices.callback.title}</p>
-                    <p className="text-sm text-gray-500">{finalCta.choices.callback.desc}</p>
-                  </div>
-                </div>
-                <form onSubmit={handleSubmit} className="mt-6 grid gap-4 sm:grid-cols-2">
-                  {(["name", "structure", "email", "phone"] as const).map((k) => (
+                <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
+                  {(["name", "phone", "structure", "email"] as const).map((k) => (
                     <div key={k}>
                       <label htmlFor={`cta-${k}`} className="mb-1.5 block text-sm font-medium text-gray-700">{f[k].label}</label>
                       <input
                         id={`cta-${k}`}
                         type={k === "email" ? "email" : k === "phone" ? "tel" : "text"}
                         name={k}
-                        required={k !== "phone"}
+                        required
                         value={form[k]}
                         onChange={handleChange}
                         placeholder={f[k].placeholder}
