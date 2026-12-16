@@ -11,7 +11,7 @@ export const siteConfig = {
   fullName: "Cockpit",
   tagline: "Moins d'écran, plus de présence",
   description:
-    "Résidences seniors, grand âge, lieux handicap : un message vocal devient une transmission partagée, ventilée dans votre DUI, en correspondance HAS.",
+    "Résidences seniors, EHPAD, lieux handicap : un message vocal devient une transmission partagée, ventilée dans votre DUI, en correspondance HAS.",
   url: "https://cockpit-care.com",
   // Image de partage 1200 × 630 : première image de la vidéo du haut de page
   ogImage: "/og-cockpit.jpg",
@@ -29,7 +29,7 @@ export const nav = {
         {
           title: "Lieux de vie",
           links: [
-            { label: "Résidences seniors et grand âge", href: "/#pour-qui-residences", desc: "Résidences services · Résidences autonomie · EHPAD", icon: "building" },
+            { label: "Résidences seniors et EHPAD", href: "/#pour-qui-residences", desc: "Résidences services · Résidences autonomie", icon: "building" },
             { label: "Lieux handicap", href: "/#pour-qui-handicap", desc: "MAS · FAM · Foyers · SAVS · SAMSAH", icon: "users" },
             { label: "Habitat inclusif", href: "/lieux-de-vie", desc: "Vie sociale et partagée", icon: "heart" },
           ],
@@ -99,7 +99,7 @@ export const hero = {
   structuresLabel: "Pour les structures de l'accompagnement :",
   // Chaque puce ouvre l'onglet correspondant du bloc « Pour qui ». Lieux de vie d'abord.
   structures: [
-    { label: "Résidences seniors et grand âge", href: "#pour-qui-residences" },
+    { label: "Résidences seniors et EHPAD", href: "#pour-qui-residences" },
     { label: "Lieux handicap", href: "#pour-qui-handicap" },
     { label: "Habitat inclusif", href: "#pour-qui-habitat-inclusif" },
     { label: "Domicile", href: "#pour-qui-domicile" },
@@ -163,8 +163,8 @@ export const pourQui = {
       id: "pour-qui-residences",
       // Ancienne ancre de l'onglet « Établissements grand âge » : elle ouvre toujours cet onglet
       alias: "pour-qui-grand-age",
-      label: "Résidences et grand âge",
-      sub: "Résidences seniors, EHPAD",
+      label: "Résidences seniors et EHPAD",
+      sub: "Résidences services, autonomie",
       icon: "building",
       photo: "pourqui-grand-age",
       title: "Jour et nuit, rien ne se perd entre les équipes.",
@@ -650,12 +650,12 @@ export const finalCta = {
 // ─── FOOTER ──────────────────────────────────────────────────
 export const footer = {
   tagline: "Moins d'écran, plus de présence.",
-  description: "Pour les résidences seniors, le grand âge, les lieux handicap et l'habitat inclusif.",
+  description: "Pour les résidences seniors, les EHPAD, les lieux handicap et l'habitat inclusif.",
   columns: [
     {
       title: "Solutions",
       links: [
-        { label: "Résidences seniors et grand âge", href: "/#pour-qui-residences" },
+        { label: "Résidences seniors et EHPAD", href: "/#pour-qui-residences" },
         { label: "Lieux handicap", href: "/#pour-qui-handicap" },
         { label: "Habitats inclusifs", href: "/lieux-de-vie" },
         { label: "Aide à domicile (SAAD)", href: "/aide-a-domicile" },

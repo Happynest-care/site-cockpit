@@ -194,8 +194,23 @@ function CartesHero({ mode = "cadre" }: { mode?: "cadre" | "telephone" | "ligne"
   );
 }
 
-// Texte du haut de page, sur fond clair ou sur la vidéo (fond sombre)
-function TexteHero({ sombre }: { sombre: boolean }) {
+// HDS · RGPD · Données en France
+function Garanties({ sombre, className = "" }: { sombre: boolean; className?: string }) {
+  return (
+    <ul className={`flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium ${sombre ? "text-white/75" : "text-gray-500"} ${className}`}>
+      {hero.confiance.map((t) => (
+        <li key={t} className="flex items-center gap-1.5">
+          <Icon name="check" className="h-3.5 w-3.5 text-[#8DC63F]" />
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Texte du haut de page, sur fond clair ou sur la vidéo (fond sombre).
+// mobileCompact : sous le grand écran, ni puces des lieux ni garanties (placées sous la carte).
+function TexteHero({ sombre, mobileCompact = false }: { sombre: boolean; mobileCompact?: boolean }) {
   return (
     <div className="min-w-0">
       {/* Pas d'animation d'apparition sur le titre (meilleur LCP) */}
@@ -228,7 +243,7 @@ function TexteHero({ sombre }: { sombre: boolean }) {
         </a>
       </div>
 
-      <div className="mt-8 sm:mt-10">
+      <div className={mobileCompact ? "mt-10 hidden lg:block" : "mt-8 sm:mt-10"}>
         <p className="sr-only">{hero.structuresLabel}</p>
         <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
           {hero.structures.map((a) => (
@@ -250,14 +265,7 @@ function TexteHero({ sombre }: { sombre: boolean }) {
             </li>
           ))}
         </ul>
-        <ul className={`mt-4 flex flex-wrap gap-x-5 sm:mt-5 gap-y-1.5 text-xs font-medium ${sombre ? "text-white/75" : "text-gray-500"}`}>
-          {hero.confiance.map((t) => (
-            <li key={t} className="flex items-center gap-1.5">
-              <Icon name="check" className="h-3.5 w-3.5 text-[#8DC63F]" />
-              {t}
-            </li>
-          ))}
-        </ul>
+        <Garanties sombre={sombre} className="mt-4 sm:mt-5" />
       </div>
     </div>
   );
@@ -274,7 +282,7 @@ export default function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-night/60 to-transparent" />
 
         <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:px-8">
-          <TexteHero sombre />
+          <TexteHero sombre mobileCompact />
 
           {/* Grand écran : le téléphone, la pastille « partagée » et la carte de dictée autour */}
           <div className="relative mx-auto hidden w-full max-w-[252px] pb-6 lg:block">
@@ -282,8 +290,9 @@ export default function Hero() {
             <CartesHero mode="telephone" />
           </div>
           {/* Mobile et tablette : la carte de dictée seule, sous le texte */}
-          <div className="-mt-6 w-full max-w-sm sm:-mt-4 lg:hidden">
+          <div className="-mt-8 w-full max-w-sm lg:hidden">
             <CartesHero mode="ligne" />
+            <Garanties sombre className="mt-4" />
           </div>
         </div>
       </section>
