@@ -2,9 +2,8 @@
 
 import { keyFacts } from "@/lib/content";
 import { chiffres, type Chiffre } from "@/data/chiffres";
-import { aUneSource, publiable } from "@/lib/publiable";
+import { publiable } from "@/lib/publiable";
 import { Reveal } from "./ui/Reveal";
-import AFournir from "./ui/AFournir";
 import ValeurAnimee from "./anim/ValeurAnimee";
 
 // Structure cliente associée au chiffre, quand elle est fournie (nom et photo réels)
@@ -22,8 +21,7 @@ function Structure({ c, dark = false }: { c: Chiffre; dark?: boolean }) {
 }
 
 /**
- * Chiffres clés, lus depuis data/chiffres.ts. Un chiffre sans source est masqué
- * en production (« À FOURNIR » en développement).
+ * Chiffres clés, lus depuis data/chiffres.ts. Un chiffre sans source est masqué en production.
  * - `headline={null}` : pas de titre (seulement le surtitre)
  * - `wrapper={false}` : la carte seule, sans section (pour l'intégrer à un autre bloc)
  */
@@ -63,7 +61,6 @@ export default function KeyFacts({
               </p>
               <p className="mt-2 text-base text-white/80">{featured.libelle}</p>
               <Structure c={featured} dark />
-              {!aUneSource(featured.source) && <AFournir quoi="source" className="mt-3 self-start" />}
             </div>
           </Reveal>
         )}
@@ -76,7 +73,6 @@ export default function KeyFacts({
                 </p>
                 <p className="mt-2 text-sm text-gray-700">{c.libelle}</p>
                 <Structure c={c} />
-                {!aUneSource(c.source) && <AFournir quoi="source" className="mt-3" />}
               </div>
             </Reveal>
           ))}

@@ -3,14 +3,12 @@
 import Image from "next/image";
 import { trustedBy } from "@/lib/content";
 import { clients } from "@/data/clients";
-import { aUneSource, publiable } from "@/lib/publiable";
-import AFournir from "./ui/AFournir";
+import { publiable } from "@/lib/publiable";
 
 export default function TrustedBy() {
-  // Seuls les logos avec une source s'affichent en production (data/clients.ts)
+  // En production, seuls les logos avec une source s'affichent (data/clients.ts)
   const visibles = clients.filter(publiable);
   if (visibles.length === 0) return null;
-  const sansSource = visibles.some((c) => !aUneSource(c.source));
   const logos = [...visibles, ...visibles, ...visibles];
 
   return (
@@ -18,7 +16,6 @@ export default function TrustedBy() {
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 sm:px-6 md:flex-row lg:px-8">
         <div className="flex shrink-0 flex-col items-center gap-1.5 md:items-start">
           <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-brand-700">{trustedBy.headline}</h2>
-          {sansSource && <AFournir quoi="source des logos" />}
         </div>
         <div className="mask-fade-x relative w-full overflow-hidden">
           <div className="pause-on-hover flex w-max animate-marquee items-center gap-14">

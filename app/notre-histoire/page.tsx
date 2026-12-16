@@ -61,14 +61,12 @@ export default function NotreHistoirePage() {
         </div>
       </section>
 
-      {/* Placeholder à compléter */}
+      {/* Invitation à échanger */}
       <section className="py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl border-2 border-dashed border-gray-200 bg-gray-50/60 p-10 text-center">
-            <p className="font-display text-lg font-bold text-gray-700">Le reste de notre histoire arrive bientôt.</p>
-            <p className="mt-2 text-sm text-gray-400">
-              Parcours de SAHANEST, équipe, jalons et vision — section à compléter.
-            </p>
+          <div className="rounded-3xl bg-brand-50/70 p-10 text-center ring-1 ring-brand-100">
+            <p className="font-display text-lg font-bold text-gray-900">Envie d’en savoir plus sur SAHANEST ?</p>
+            <p className="mt-2 text-sm text-gray-600">Parlons de votre structure et de ce que Cockpit peut y changer.</p>
             <Link
               href="/#contact"
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#8DC63F] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#8DC63F]/25 transition-colors hover:bg-[#6fa32e]"

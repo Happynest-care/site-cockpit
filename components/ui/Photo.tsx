@@ -4,7 +4,7 @@ import { DOSSIER_IMAGES, images, imagesDispo, ratioCss, type ImageName } from "@
  * Photo du site, servie en WebP 800 / 1600 px par srcset (voir scripts/images.mjs).
  * - `priority` : chargée en priorité (hero), sinon lazy loading.
  * - Largeur et hauteur toujours déclarées : aucun saut de mise en page.
- * - Fichier manquant : emplacement vert très clair portant le nom du fichier.
+ * - Fichier manquant : emplacement vert très clair, sans texte.
  */
 export default function Photo({
   name,
@@ -29,10 +29,8 @@ export default function Photo({
         role="img"
         aria-label={spec.alt}
         style={{ aspectRatio: ratio }}
-        className={`flex w-full flex-col items-center justify-center gap-1 overflow-hidden border-2 border-dashed border-brand-200 bg-brand-50 p-4 text-center ${rounded} ${className}`}
+        className={`w-full overflow-hidden bg-brand-50 ${rounded} ${className}`}
       >
-        <span className="font-mono text-xs font-semibold text-brand-700">{name}</span>
-        <span className="text-[11px] text-brand-800">Photo à fournir · {spec.ratio}</span>
       </div>
     );
   }

@@ -2,7 +2,7 @@
 // PUBLIABLE.TS — Règle des contenus de preuve (logos, chiffres,
 // témoignages) : tout élément vient d'un fichier de data/ avec
 // un champ `source`. Sans source (vide ou « À FOURNIR »), il est
-// masqué en production et signalé « À FOURNIR » en développement.
+// masqué en production ; en développement il reste affiché, sans mention.
 // ============================================================
 
 export const A_FOURNIR = "À FOURNIR";
