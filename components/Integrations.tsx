@@ -15,7 +15,7 @@ export default function Integrations() {
           highlight={integrations.highlight}
           subheadline={integrations.subheadline}
         />
-        <Reveal className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <Reveal className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
           {integrations.logos.map((l) => (
             <div key={l.name} className="flex h-20 items-center justify-center rounded-2xl bg-white p-4 ring-1 ring-gray-900/5">
               <div className="relative h-10 w-full opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0">

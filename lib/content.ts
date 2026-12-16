@@ -94,7 +94,7 @@ export const hero = {
   headline: "Moins d'écran.",
   highlight: "Plus de présence.",
   subheadline:
-    "Un message vocal suffit. Cockpit en fait une transmission claire, partagée avec l'équipe et les proches, et transmise à votre logiciel métier.",
+    "Un message vocal. Une transmission partagée avec l'équipe, les proches et votre logiciel métier.",
   cta: { primary: "Demander une démo", secondary: "Être rappelé" },
   structuresLabel: "Pour les structures de l'accompagnement :",
   // Chaque puce ouvre l'onglet correspondant du bloc « Pour qui ». Lieux de vie d'abord.
@@ -523,13 +523,15 @@ export const integrations = {
   highlight: "pas à leur place.",
   subheadline:
     "Vos plannings, votre facturation et votre télégestion restent là où ils sont. Cockpit capte ce qu'ils ne voient pas.",
+  // Logiciels réellement connectés : liste fournie par SAHANEST le 16/12/2026
   logos: [
     { name: "Ximi", src: "/logos/ximi.png" },
-    { name: "Arche", src: "/logos/arche.png" },
-    { name: "Ogust", src: "/logos/ogust-quadri-fond-blanc-100-e1648058063964.png" },
     { name: "Apologic", src: "/logos/apologic.png" },
-    { name: "Salesforce", src: "/logos/salesforce.png" },
-    { name: "HubSpot", src: "/logos/hubspot.png" },
+    { name: "NETSoins Teranga", src: "/logos/netsoins.png" },
+    { name: "E-institution", src: "/logos/e-institution.png" },
+    { name: "Google Workspace", src: "/logos/google-workspace.png" },
+    { name: "Outlook", src: "/logos/outlook.png" },
+    { name: "Aircall", src: "/logos/aircall.png" },
   ],
   channels: [
     { title: "Messagerie", items: ["Outlook", "Gmail"] },

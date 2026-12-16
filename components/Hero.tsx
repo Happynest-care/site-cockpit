@@ -243,7 +243,7 @@ function TexteHero({ sombre, mobileCompact = false }: { sombre: boolean; mobileC
         </a>
       </div>
 
-      <div className={mobileCompact ? "mt-10 hidden lg:block" : "mt-8 sm:mt-10"}>
+      <div className={mobileCompact ? "mt-20 hidden lg:block" : "mt-8 sm:mt-10"}>
         <p className="sr-only">{hero.structuresLabel}</p>
         <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
           {hero.structures.map((a) => (
@@ -265,7 +265,7 @@ function TexteHero({ sombre, mobileCompact = false }: { sombre: boolean; mobileC
             </li>
           ))}
         </ul>
-        <Garanties sombre={sombre} className="mt-4 sm:mt-5" />
+        <Garanties sombre={sombre} className="mt-6" />
       </div>
     </div>
   );
