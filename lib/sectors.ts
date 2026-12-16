@@ -227,14 +227,14 @@ export const sectors: Record<SectorKey, Sector> = {
     seo: {
       title: "Cockpit pour les résidences seniors et habitats inclusifs",
       description:
-        "Les transmissions à la voix des lieux de vie, ventilées dans votre DUI : chaque résident suivi, chaque proche rassuré, la vie partagée valorisée.",
+        "Les transmissions à la voix des lieux de vie : chaque résident suivi, chaque proche rassuré, la vie partagée valorisée. En résidence, ventilées dans votre DUI.",
     },
     hero: {
       eyebrow: "RÉSIDENCES SENIORS · HABITATS INCLUSIFS",
       headline: "Chaque résident suivi.",
       highlight: "Chaque proche rassuré.",
       subheadline:
-        "Chaque intervenant raconte à voix haute. L'information est ventilée dans votre DUI et partagée avec l'équipe et les proches.",
+        "Chaque intervenant raconte à voix haute. L'information est partagée avec l'équipe et les proches. En résidence, elle rejoint votre DUI.",
     },
     pains: {
       eyebrow: "VOTRE QUOTIDIEN",
@@ -254,7 +254,7 @@ export const sectors: Record<SectorKey, Sector> = {
         { icon: "heart", title: "Vie sociale et partagée", desc: "Chaque animation et chaque participation tracée, sans ressaisie." },
         { icon: "users", title: "Coordination des intervenants", desc: "Services d'aide, de soins et d'accompagnement sur le même fil." },
         { icon: "family", title: "Lien avec les proches", desc: "Les familles suivent la vie de leur proche, avec son accord." },
-        { icon: "doc", title: "Compatible DUI", desc: "Chaque observation ventilée dans le dossier, sans ressaisie." },
+        { icon: "doc", title: "Compatible DUI", desc: "En résidence, chaque observation ventilée dans le dossier, sans ressaisie." },
       ],
       conclusion: "Moins de temps à transmettre, plus de temps pour la vie partagée.",
     },
@@ -276,7 +276,7 @@ export const sectors: Record<SectorKey, Sector> = {
       eyebrow: "COMPATIBLE DUI",
       headline: "Une transmission vocale,",
       highlight: "ventilée dans votre DUI.",
-      subheadline: "Chaque information rejoint l'observation qui lui correspond. Personne ne ressaisit rien.",
+      subheadline: "En résidence, chaque information rejoint l'observation qui lui correspond. Personne ne ressaisit rien.",
       items: [
         { title: "L'intervenant scanne le QR code", desc: "Du logement ou de la chambre." },
         { title: "Il raconte à voix haute", desc: "Moins d'une minute, sans application ni compte." },
@@ -319,7 +319,7 @@ export const sectors: Record<SectorKey, Sector> = {
       },
       {
         q: "Cockpit est-il compatible avec notre DUI ?",
-        a: "Oui. Chaque transmission est ventilée dans les observations utiles de votre DUI. Personne ne ressaisit rien.",
+        a: "Oui, en résidence comme en établissement : chaque transmission est ventilée dans les observations utiles de votre DUI. Personne ne ressaisit rien.",
       },
       {
         q: "Peut-on démarrer sur une seule résidence ?",

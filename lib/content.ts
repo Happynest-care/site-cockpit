@@ -186,6 +186,7 @@ export const pourQui = {
       photo: "pourqui-handicap",
       title: "Les progrès de chacun, vus par toute l'équipe.",
       bullets: [
+        "Les transmissions ventilées dans votre DUI, sans ressaisie",
         "Un historique prêt pour le bilan du projet personnalisé",
         "En correspondance avec le référentiel HAS",
         "Familles et représentants légaux informés, avec accord",
@@ -208,7 +209,7 @@ export const pourQui = {
       bullets: [
         "L'animateur et les intervenants sur le même fil",
         "Les familles reçoivent des nouvelles, avec accord",
-        "Chaque observation ventilée dans votre DUI",
+        "Chaque animation tracée, pour raconter la vie partagée",
       ],
       card: {
         author: "Claire, animatrice",
