@@ -98,8 +98,8 @@ export default function Hero() {
           </div>
 
           <div className="mt-10">
-            <p className="text-xs font-semibold text-gray-500">{hero.structuresLabel}</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
+            <p className="sr-only">{hero.structuresLabel}</p>
+            <ul className="flex flex-wrap gap-2">
               {hero.structures.map((a) => (
                 <li key={a.label}>
                   <a
@@ -123,10 +123,6 @@ export default function Hero() {
           <div className="absolute inset-0 -z-10 scale-105 rounded-[3rem] bg-gradient-to-tr from-[#8DC63F]/25 to-brand-100 blur-3xl" />
           <Photo name="hero-quotidien" priority sizes="(min-width: 1024px) 560px, 100vw" className="shadow-2xl shadow-gray-900/15" />
 
-          {/* Option A : le téléphone reste, en petit, au premier plan, à partir de 1024 px */}
-          <div className="pointer-events-none absolute -bottom-24 -left-16 hidden origin-bottom-left scale-[0.5] lg:block" aria-hidden="true">
-            <PhoneRecorder />
-          </div>
 
           <motion.div
             animate={{ y: [0, -8, 0] }}
