@@ -12,6 +12,8 @@ import DemoButton from "../ui/DemoButton";
 import { VoiceNoteCard } from "../mocks/Mocks";
 
 const tabs = pourQui.tabs;
+// Ancre principale de l'onglet, plus une éventuelle ancienne ancre (alias) qui l'ouvre aussi
+const ancres = (x: (typeof tabs)[number]): string[] => ("alias" in x && x.alias ? [x.id, x.alias] : [x.id]);
 
 export default function PourQui() {
   const [active, setActive] = useState(0);
@@ -25,7 +27,7 @@ export default function PourQui() {
   //   changent l'URL par history.pushState, qui ne déclenche pas « hashchange ».
   useEffect(() => {
     const ouvrir = (hash: string) => {
-      const i = tabs.findIndex((x) => x.id === hash.replace(/^#/, ""));
+      const i = tabs.findIndex((x) => ancres(x).includes(hash.replace(/^#/, "")));
       if (i >= 0) setActive(i);
     };
     const sync = () => ouvrir(window.location.hash);
@@ -70,8 +72,8 @@ export default function PourQui() {
 
         {/* Ancres des onglets, toujours présentes pour que le navigateur puisse y défiler */}
         <div className="relative">
-          {tabs.map((x) => (
-            <span key={x.id} id={x.id} className="absolute -top-28" aria-hidden="true" />
+          {tabs.flatMap(ancres).map((a) => (
+            <span key={a} id={a} className="absolute -top-28" aria-hidden="true" />
           ))}
         </div>
 

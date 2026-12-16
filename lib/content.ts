@@ -9,9 +9,9 @@ export const siteConfig = {
   name: "Cockpit",
   brand: "SAHANEST",
   fullName: "Cockpit",
-  tagline: "La transmission vocale, envoyée dans votre logiciel métier",
+  tagline: "Moins d'écran, plus de présence",
   description:
-    "Résidences seniors, habitat inclusif, grand âge, handicap : un message vocal devient une transmission envoyée dans votre logiciel métier. Hébergement HDS.",
+    "Résidences seniors, habitat inclusif, grand âge, handicap : un message vocal devient une transmission, ventilée dans les observations de votre DUI. HDS.",
   url: "https://cockpit-care.com",
   // Recadrage 1200 × 630 de hero-quotidien, produit par npm run images
   ogImage: "/og-cockpit.jpg",
@@ -30,8 +30,8 @@ export const nav = {
         {
           title: "Lieux de vie",
           links: [
-            { label: "Résidences seniors et habitat inclusif", href: "/lieux-de-vie", desc: "Résidences services · Habitats inclusifs", icon: "building" },
-            { label: "Établissements grand âge", href: "/#pour-qui-grand-age", desc: "EHPAD · Résidences autonomie", icon: "heart" },
+            { label: "Résidences seniors et grand âge", href: "/#pour-qui-residences", desc: "Résidences services · Résidences autonomie · EHPAD", icon: "building" },
+            { label: "Habitat inclusif", href: "/lieux-de-vie", desc: "Vie sociale et partagée", icon: "heart" },
             { label: "Handicap", href: "/#pour-qui-handicap", desc: "MAS · FAM · Foyers · SAVS · SAMSAH", icon: "users" },
           ],
         },
@@ -50,8 +50,8 @@ export const nav = {
         {
           title: "Le cœur",
           links: [
-            { label: "Comment ça marche", href: "/#comment-ca-marche", desc: "Scanner, parler, c'est envoyé" },
-            { label: "Votre logiciel métier", href: "/#comment-ca-marche", desc: "Les transmissions arrivent dedans" },
+            { label: "Comment ça marche", href: "/#comment-ca-marche", desc: "Scanner, parler, c'est ventilé" },
+            { label: "Compatible DUI", href: "/#comment-ca-marche", desc: "Ventilé dans les bonnes observations" },
           ],
         },
         {
@@ -59,7 +59,6 @@ export const nav = {
           links: [
             { label: "Points de vigilance", href: "/#modules", desc: "Chute, fatigue, refus de soins" },
             { label: "Famille", href: "/#modules", desc: "Les proches rassurés" },
-            { label: "Gestion technique", href: "/#modules", desc: "Les pannes suivies" },
             { label: "Pilotage", href: "/#modules", desc: "L'essentiel par e-mail" },
           ],
         },
@@ -86,23 +85,24 @@ export const nav = {
 
 // ─── HERO ────────────────────────────────────────────────────
 export const hero = {
-  eyebrow: "POUR LES LIEUX DE VIE",
-  headline: "Dites-le une fois.",
-  highlight: "C'est dans votre logiciel.",
-  subheadline: "Un QR code, un message vocal. La transmission arrive rédigée dans votre logiciel métier.",
+  eyebrow: "TRANSMISSIONS VOCALES",
+  headline: "Moins d'écran.",
+  highlight: "Plus de présence.",
+  subheadline:
+    "Un message vocal suffit. Cockpit en fait une transmission claire, partagée avec l'équipe et les proches.",
   cta: { primary: "Demander une démo", secondary: "Être rappelé" },
-  structuresLabel: "Pour :",
+  structuresLabel: "Pour les structures de l'accompagnement :",
   // Chaque puce ouvre l'onglet correspondant du bloc « Pour qui ». Lieux de vie d'abord.
   structures: [
     { label: "Résidences seniors", href: "#pour-qui-residences" },
-    { label: "Habitat inclusif", href: "#pour-qui-residences" },
-    { label: "Établissements grand âge", href: "#pour-qui-grand-age" },
+    { label: "Établissements grand âge", href: "#pour-qui-residences" },
+    { label: "Habitat inclusif", href: "#pour-qui-habitat-inclusif" },
     { label: "Handicap", href: "#pour-qui-handicap" },
     { label: "Domicile", href: "#pour-qui-domicile" },
   ],
   cards: {
-    voice: { title: "Transmission vocale · Mme Martin", sub: "Rédigée automatiquement" },
-    shared: "Envoyée dans votre logiciel métier",
+    voice: { title: "Transmission vocale · Mme Martin", sub: "Partagée automatiquement" },
+    shared: "Partagée à l'équipe et aux proches",
   },
 };
 
@@ -138,15 +138,37 @@ export const pourQui = {
   tabs: [
     {
       id: "pour-qui-residences",
-      label: "Résidences seniors",
-      sub: "Habitat inclusif",
+      // Ancienne ancre de l'onglet « Établissements grand âge » : elle ouvre toujours cet onglet
+      alias: "pour-qui-grand-age",
+      label: "Résidences et grand âge",
+      sub: "Résidences seniors, EHPAD",
       icon: "building",
-      photo: "pourqui-residence",
+      photo: "pourqui-grand-age",
+      title: "Jour et nuit, rien ne se perd entre les équipes.",
+      bullets: [
+        "Les transmissions de nuit, prêtes pour l'équipe du matin",
+        "Les intervenants extérieurs transmettent, sans compte",
+        "Ventilées dans votre DUI, sans ressaisie",
+      ],
+      card: {
+        author: "Nadia, aide-soignante de nuit",
+        time: "3 h 10",
+        text: "M. Lefèvre a mal dormi. Rendormi après une tisane. Lui parler de son jardin ce matin.",
+        tags: ["Sommeil · Agité", "À surveiller"],
+      },
+      cta: { label: "Cockpit pour les lieux de vie", href: "/lieux-de-vie" },
+    },
+    {
+      id: "pour-qui-habitat-inclusif",
+      label: "Habitat inclusif",
+      sub: "Vie sociale et partagée",
+      icon: "heart",
+      photo: "pourqui-habitat-inclusif",
       title: "Chaque habitant suivi. Chaque famille rassurée.",
       bullets: [
-        "Les intervenants extérieurs transmettent, sans compte",
+        "L'animateur et les intervenants sur le même fil",
         "Les familles reçoivent des nouvelles, avec accord",
-        "Les pannes dites à la voix, suivies jusqu'au bout",
+        "Chaque observation ventilée dans votre DUI",
       ],
       card: {
         author: "Claire, animatrice",
@@ -155,26 +177,6 @@ export const pourQui = {
         tags: ["Vie sociale", "Moral · Très bon"],
       },
       cta: { label: "Cockpit pour les lieux de vie", href: "/lieux-de-vie" },
-    },
-    {
-      id: "pour-qui-grand-age",
-      label: "Établissements grand âge",
-      sub: "EHPAD, résidences autonomie",
-      icon: "heart",
-      photo: "pourqui-grand-age",
-      title: "Jour, nuit : rien ne se perd entre les équipes.",
-      bullets: [
-        "Les transmissions de nuit, prêtes pour l'équipe du matin",
-        "Envoyées dans votre logiciel métier, sans ressaisie",
-        "Les familles informées, avec l'accord du résident",
-      ],
-      card: {
-        author: "Nadia, aide-soignante de nuit",
-        time: "3 h 10",
-        text: "M. Lefèvre a mal dormi. Rendormi après une tisane. Lui parler de son jardin ce matin.",
-        tags: ["Sommeil · Agité", "À surveiller"],
-      },
-      cta: null,
     },
     {
       id: "pour-qui-handicap",
@@ -224,30 +226,32 @@ export const pourQui = {
 // ─── COMMENT ÇA MARCHE (3 étapes) ────────────────────────────
 export const comment = {
   id: "comment-ca-marche",
-  eyebrow: "COMMENT ÇA MARCHE",
-  headline: "Du vocal à votre logiciel métier.",
-  highlight: "Sans rien ressaisir.",
+  eyebrow: "COMPATIBLE DUI",
+  headline: "Une transmission vocale,",
+  highlight: "ventilée dans votre DUI.",
   steps: [
     { n: "01", icon: "qr", title: "Scanner", desc: "Le QR code de la chambre ou du logement." },
     { n: "02", icon: "mic", title: "Parler", desc: "Moins d'une minute. Aucune application, aucun compte." },
-    { n: "03", icon: "check", title: "C'est envoyé", desc: "Rédigé, classé et envoyé dans votre logiciel métier." },
+    { n: "03", icon: "check", title: "C'est ventilé", desc: "Chaque information rejoint la bonne observation de votre DUI." },
   ],
   partage: ["L'équipe", "Les intervenants extérieurs", "Les proches, avec accord"],
-  // Maquette : ce que montre le logiciel métier à l'arrivée
+  // Maquette (DuiMock) : un message vocal, réparti dans les observations du DUI
   maquette: {
     vocal: { qui: "Claire, animatrice", ou: "Logement 12", duree: "0:42" },
-    logiciel: "Votre logiciel métier",
+    pastille: "Cockpit ventile l'information",
+    logiciel: "Votre DUI",
     personne: "Mme Simone Bernard",
-    ligne: {
-      when: "Aujourd'hui, 16 h 32",
-      who: "Claire, animatrice",
-      text: "A participé à l'atelier cuisine. Très bon moral. Souhaite refaire une tarte la semaine prochaine.",
-      badge: "Reçu de Cockpit",
-    },
+    recu: "Reçu de Cockpit · 16 h 32",
+    observations: [
+      { type: "Vie sociale", text: "A participé à l'atelier cuisine." },
+      { type: "Moral", text: "Très bon moral, a beaucoup ri." },
+      { type: "Souhaits", text: "Aimerait refaire une tarte la semaine prochaine." },
+    ],
   },
   logosTitre: "Déjà connecté à",
   note: "Votre logiciel n'est pas dans la liste ? Parlons-en.",
 } as const;
+
 
 
 // ─── LE FIL DE LA PERSONNE (traçabilité du dialogue) ─────────
@@ -346,21 +350,6 @@ export const modules = {
         "Suivie jusqu'à sa clôture",
       ],
       for: "Tous secteurs",
-    },
-    {
-      key: "technique",
-      tab: "Gestion technique",
-      icon: "wrench",
-      eyebrow: "MODULE GESTION TECHNIQUE",
-      title: "Une panne dite. Une panne suivie.",
-      description:
-        "On scanne le QR code du logement et on décrit le problème. Cockpit crée la demande.",
-      bullets: [
-        "Fuite, éclairage, chauffage, ascenseur…",
-        "Demande attribuée, suivie jusqu'à la clôture",
-        "Un historique par logement",
-      ],
-      for: "Lieux de vie",
     },
   ],
 };
@@ -517,8 +506,8 @@ export const homeFaq = {
   highlight: "nos réponses.",
   items: [
     {
-      q: "Les transmissions arrivent-elles dans notre logiciel métier ?",
-      a: "Oui. Cockpit envoie chaque transmission dans votre logiciel métier, dans le dossier de la personne. Personne ne ressaisit rien.",
+      q: "Cockpit est-il compatible avec notre DUI ?",
+      a: "Oui. Chaque transmission est ventilée dans les observations utiles de votre DUI. Personne ne ressaisit rien.",
     },
     {
       q: "Nos équipes sont peu à l'aise avec le numérique. Comment font-elles ?",
@@ -564,15 +553,14 @@ export const finalCta = {
 
 // ─── FOOTER ──────────────────────────────────────────────────
 export const footer = {
-  tagline: "La transmission vocale, envoyée dans votre logiciel métier.",
+  tagline: "Moins d'écran, plus de présence.",
   description: "Pour les résidences seniors, l'habitat inclusif, les établissements grand âge et handicap.",
   columns: [
     {
       title: "Solutions",
       links: [
-        { label: "Résidences seniors", href: "/lieux-de-vie" },
+        { label: "Résidences seniors et grand âge", href: "/#pour-qui-residences" },
         { label: "Habitats inclusifs", href: "/lieux-de-vie" },
-        { label: "Établissements grand âge", href: "/#pour-qui-grand-age" },
         { label: "Handicap", href: "/#pour-qui-handicap" },
         { label: "Aide à domicile (SAAD)", href: "/aide-a-domicile" },
         { label: "Soins à domicile (SSIAD · SAD)", href: "/soins-a-domicile" },

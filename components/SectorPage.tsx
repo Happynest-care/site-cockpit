@@ -15,7 +15,7 @@ import Faq from "./Faq";
 import FinalCTA from "./FinalCTA";
 import Footer from "./Footer";
 import { PhoneRecorder } from "./Hero";
-import { TechMock, VigilanceMock, VoiceNoteCard, WindowFrame } from "./mocks/Mocks";
+import { DuiMock, VigilanceMock, VoiceNoteCard, WindowFrame } from "./mocks/Mocks";
 import ProofTimeline from "./ProofTimeline";
 import KeyFacts from "./KeyFacts";
 import SectionHeading from "./ui/SectionHeading";
@@ -61,10 +61,10 @@ function HasMock() {
 const focusMock: Record<Sector["key"], () => JSX.Element> = {
   saad: HasMock,
   ssiad: VigilanceMock,
-  "lieux-de-vie": TechMock,
+  "lieux-de-vie": DuiMock,
 };
 // Le module déjà présenté dans la section « focus » n'est pas répété dans les onglets.
-const focusModule: Record<Sector["key"], string> = { saad: "", ssiad: "vigilance", "lieux-de-vie": "technique" };
+const focusModule: Record<Sector["key"], string> = { saad: "", ssiad: "vigilance", "lieux-de-vie": "" };
 
 export default function SectorPage({ sector: s }: { sector: Sector }) {
   const FocusMock = focusMock[s.key];
@@ -78,7 +78,7 @@ export default function SectorPage({ sector: s }: { sector: Sector }) {
       <section className="relative overflow-hidden pb-20 pt-32 sm:pt-40 lg:pt-44">
         <div className="absolute inset-0 bg-hero-grid bg-grid [mask-image:linear-gradient(to_bottom,black,transparent)]" />
         <div className="absolute right-0 top-20 h-[460px] w-[520px] rounded-full bg-brand-100/60 blur-3xl" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
+        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <nav aria-label="Fil d'Ariane" className="flex items-center gap-1.5 text-xs text-gray-400">
               <Link href="/" className="hover:text-gray-700">Accueil</Link>
@@ -180,7 +180,7 @@ export default function SectorPage({ sector: s }: { sector: Sector }) {
 
       {/* ── Chacun parle (transmission vocale + intervenants) ── */}
       <section className="bg-brand-50/60 py-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
             <SectionHeading align="left" eyebrow="TRANSMISSION VOCALE" headline="Chacun parle." highlight="Tout le monde sait." />
             <ol className="mt-8 space-y-5">
@@ -244,7 +244,7 @@ export default function SectorPage({ sector: s }: { sector: Sector }) {
 
       {/* ── Focus secteur ── */}
       <section className="py-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
             <SectionHeading align="left" eyebrow={s.focus.eyebrow} headline={s.focus.headline} highlight={s.focus.highlight} subheadline={s.focus.subheadline} />
             <div className="mt-8 space-y-4">

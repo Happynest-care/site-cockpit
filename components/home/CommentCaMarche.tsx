@@ -2,62 +2,11 @@ import Image from "next/image";
 import { comment, integrations } from "@/lib/content";
 import SectionHeading from "../ui/SectionHeading";
 import Icon, { type IconName } from "../ui/Icon";
-import VoiceWaveform from "../ui/VoiceWaveform";
 import { Reveal } from "../ui/Reveal";
+import { DuiMock } from "../mocks/Mocks";
 
-// Bloc 2 : du message vocal au logiciel métier.
-// À gauche les 3 gestes, à droite ce qui arrive dans le logiciel de la structure.
-function Maquette() {
-  const m = comment.maquette;
-  return (
-    <div className="relative mx-auto w-full max-w-lg" aria-hidden="true">
-      {/* Le message vocal */}
-      <div className="relative z-10 mx-6 flex items-center gap-4 rounded-2xl bg-night p-4 text-white shadow-xl sm:mx-10">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#8DC63F]">
-          <Icon name="mic" className="h-5 w-5 text-night" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-bold">
-            {m.vocal.qui} · {m.vocal.ou}
-          </p>
-          <VoiceWaveform bars={26} height={22} className="mt-1 justify-start" />
-        </div>
-        <span className="text-xs font-semibold text-white/70">{m.vocal.duree}</span>
-      </div>
-
-      {/* Flèche Cockpit */}
-      <div className="relative z-10 mx-auto -my-1 flex w-fit items-center gap-2 rounded-full bg-[#8DC63F] px-4 py-1.5 text-xs font-bold text-night shadow-md">
-        <Icon name="sparkles" className="h-3.5 w-3.5" />
-        Cockpit rédige et envoie
-      </div>
-
-      {/* Le logiciel métier à l'arrivée */}
-      <div className="-mt-3 overflow-hidden rounded-2xl bg-white shadow-2xl shadow-gray-900/10 ring-1 ring-gray-900/5">
-        <div className="flex items-center gap-1.5 border-b border-gray-100 bg-gray-50 px-4 py-3 pt-6">
-          <span className="h-2.5 w-2.5 rounded-full bg-gray-300" />
-          <span className="h-2.5 w-2.5 rounded-full bg-gray-300" />
-          <span className="h-2.5 w-2.5 rounded-full bg-gray-300" />
-          <span className="ml-3 text-xs font-bold text-gray-600">{m.logiciel}</span>
-        </div>
-        <div className="p-5">
-          <p className="text-xs font-semibold text-gray-500">Dossier · {m.personne}</p>
-          <div className="mt-3 rounded-xl border border-brand-100 bg-brand-50/60 p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-bold text-gray-900">{m.ligne.who}</p>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#8DC63F] px-2.5 py-0.5 text-[11px] font-bold text-night">
-                <Icon name="check" className="h-3 w-3" />
-                {m.ligne.badge}
-              </span>
-            </div>
-            <p className="mt-2 text-sm leading-relaxed text-gray-700">{m.ligne.text}</p>
-            <p className="mt-2 text-[11px] text-gray-500">{m.ligne.when}</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
+// Bloc 2 : la transmission vocale ventilée dans le DUI.
+// À gauche les 3 gestes, à droite le DUI à l'arrivée (DuiMock, partagé avec la page Lieux de vie).
 export default function CommentCaMarche() {
   return (
     <section id={comment.id} className="scroll-mt-24 bg-brand-50/60 py-20 sm:py-24">
@@ -92,7 +41,7 @@ export default function CommentCaMarche() {
             </ul>
           </div>
 
-          <Maquette />
+          <DuiMock />
         </div>
 
         {/* Logiciels déjà connectés */}

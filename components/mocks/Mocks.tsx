@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Icon from "../ui/Icon";
 import VoiceWaveform from "../ui/VoiceWaveform";
+import { comment } from "@/lib/content";
 
 // Petites maquettes d'interface réutilisées sur l'accueil et les pages secteur.
 // Elles reprennent les écrans des présentations commerciales.
@@ -267,39 +268,58 @@ export function ActionPlanMock() {
   );
 }
 
-// ─── Gestion technique ────────────────────────────────────────
-export function TechMock() {
-  const rows = [
-    { where: "Logt 4", what: "Fuite sous l'évier", status: "Nouveau", cls: "bg-night text-white" },
-    { where: "Séjour", what: "Éclairage en panne", status: "En cours", cls: "bg-[#8DC63F] text-white" },
-    { where: "Logt 2", what: "Volet bloqué", status: "Planifié", cls: "bg-brand-50 text-brand-700" },
-    { where: "Ascenseur A", what: "Bruit anormal", status: "En cours", cls: "bg-[#8DC63F] text-white" },
-    { where: "Logt 6", what: "Robinet qui goutte", status: "Résolu", cls: "bg-gray-100 text-gray-500" },
-  ];
+// ─── DUI : la transmission ventilée dans les observations ─────
+// Accueil (bloc « Comment ça marche ») et page Lieux de vie.
+export function DuiMock() {
+  const m = comment.maquette;
   return (
-    <div className="relative mx-auto w-full max-w-md pt-8">
-      <WindowFrame>
+    <div className="relative mx-auto w-full max-w-lg" aria-hidden="true">
+      {/* Le message vocal */}
+      <div className="relative z-10 mx-4 flex items-center gap-4 rounded-2xl bg-night p-4 text-white shadow-xl sm:mx-10">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#8DC63F]">
+          <Icon name="mic" className="h-5 w-5 text-night" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-bold">
+            {m.vocal.qui} · {m.vocal.ou}
+          </p>
+          <VoiceWaveform bars={24} height={22} className="mt-1 justify-start" />
+        </div>
+        <span className="text-xs font-semibold text-white/70">{m.vocal.duree}</span>
+      </div>
+
+      <div className="relative z-10 mx-auto -my-1 flex w-fit items-center gap-2 rounded-full bg-[#8DC63F] px-4 py-1.5 text-xs font-bold text-night shadow-md">
+        <Icon name="sparkles" className="h-3.5 w-3.5" />
+        {m.pastille}
+      </div>
+
+      {/* Le DUI à l'arrivée : une ligne par observation */}
+      <WindowFrame title={m.logiciel} className="-mt-3 pt-3">
         <div className="p-5">
-          <div className="flex items-center justify-between">
-            <p className="font-display text-base font-bold text-gray-900">Demandes techniques</p>
-            <p className="text-xs text-gray-500">Cette semaine</p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-semibold text-gray-500">Dossier · {m.personne}</p>
+            <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-bold text-brand-800">
+              <Icon name="check" className="h-3 w-3" />
+              {m.recu}
+            </span>
           </div>
-          <div className="mt-3 divide-y divide-gray-100">
-            {rows.map((r) => (
-              <div key={r.where} className="flex items-center gap-3 py-2.5">
-                <span className="w-20 shrink-0 text-xs font-bold text-gray-800">{r.where}</span>
-                <span className="flex-1 truncate text-xs text-gray-500">{r.what}</span>
-                <span className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${r.cls}`}>{r.status}</span>
-              </div>
+          <ul className="mt-3 space-y-2">
+            {m.observations.map((o, i) => (
+              <motion.li
+                key={o.type}
+                initial={{ opacity: 0, x: 12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.15 + i * 0.15 }}
+                className="flex items-start gap-3 rounded-xl border border-brand-100 bg-brand-50/50 p-3"
+              >
+                <span className="w-24 shrink-0 text-[11px] font-bold uppercase tracking-wide text-brand-800">{o.type}</span>
+                <span className="text-sm leading-snug text-gray-800">{o.text}</span>
+              </motion.li>
             ))}
-          </div>
+          </ul>
         </div>
       </WindowFrame>
-      <VoiceNoteCard
-        className="absolute -top-2 left-4 right-4 sm:-left-8 sm:right-auto sm:w-72"
-        title="Transmission vocale · Logt 4 · 9 h 42"
-        meta="« Fuite sous l'évier, à traiter aujourd'hui. »"
-      />
     </div>
   );
 }
@@ -337,5 +357,4 @@ export const moduleMocks: Record<string, () => JSX.Element> = {
   proches: FamilyMock,
   synthese: SynthesisMock,
   plans: ActionPlanMock,
-  technique: TechMock,
 };

@@ -227,14 +227,14 @@ export const sectors: Record<SectorKey, Sector> = {
     seo: {
       title: "Cockpit pour les résidences seniors et habitats inclusifs",
       description:
-        "Les transmissions à la voix des lieux de vie : chaque résident suivi, chaque proche rassuré, les pannes signalées à la voix, la vie partagée valorisée.",
+        "Les transmissions à la voix des lieux de vie, ventilées dans votre DUI : chaque résident suivi, chaque proche rassuré, la vie partagée valorisée.",
     },
     hero: {
       eyebrow: "RÉSIDENCES SENIORS · HABITATS INCLUSIFS",
       headline: "Chaque résident suivi.",
       highlight: "Chaque proche rassuré.",
       subheadline:
-        "Chaque intervenant raconte à voix haute ; toute l'équipe et les proches reçoivent l'information. Et les pannes du logement sont signalées à la voix, suivies jusqu'à la résolution.",
+        "Chaque intervenant raconte à voix haute. L'information est ventilée dans votre DUI et partagée avec l'équipe et les proches.",
     },
     pains: {
       eyebrow: "VOTRE QUOTIDIEN",
@@ -254,7 +254,7 @@ export const sectors: Record<SectorKey, Sector> = {
         { icon: "heart", title: "Vie sociale et partagée", desc: "Chaque animation et chaque participation tracée, sans ressaisie." },
         { icon: "users", title: "Coordination des intervenants", desc: "Services d'aide, de soins et d'accompagnement sur le même fil." },
         { icon: "family", title: "Lien avec les proches", desc: "Les familles suivent la vie de leur proche, avec son accord." },
-        { icon: "wrench", title: "Alertes et logement", desc: "Points d'attention et pannes remontés tout de suite à la bonne personne." },
+        { icon: "doc", title: "Compatible DUI", desc: "Chaque observation ventilée dans le dossier, sans ressaisie." },
       ],
       conclusion: "Moins de temps à transmettre, plus de temps pour la vie partagée.",
     },
@@ -263,7 +263,7 @@ export const sectors: Record<SectorKey, Sector> = {
       team: ["Accueil", "Animation", "Coordination", "Assistants de vie", "Restauration", "Bénévoles"],
       externalLabel: "INTERVENANTS EXTÉRIEURS",
       external: ["SAAD", "SSIAD · Infirmiers", "SAVS · SAMSAH", "Kinés", "Médecins", "Tuteurs"],
-      note: "QR codes répartis dans les logements et les espaces partagés. Un seul geste, trois usages : transmissions, proches, logement.",
+      note: "Un QR code par logement. Un seul geste pour transmettre, quelle que soit la structure de l'intervenant.",
     },
     example: {
       author: "Claire",
@@ -273,15 +273,15 @@ export const sectors: Record<SectorKey, Sector> = {
       tags: ["Vie partagée · Atelier cuisine", "Moral · Au beau fixe"],
     },
     focus: {
-      eyebrow: "MODULE GESTION TECHNIQUE",
-      headline: "Un signalement vocal,",
-      highlight: "suivi jusqu'à la résolution.",
-      subheadline: "Le même QR code sert aussi au logement. Un historique par logement, consultable en un clic.",
+      eyebrow: "COMPATIBLE DUI",
+      headline: "Une transmission vocale,",
+      highlight: "ventilée dans votre DUI.",
+      subheadline: "Chaque information rejoint l'observation qui lui correspond. Personne ne ressaisit rien.",
       items: [
-        { title: "L'équipe scanne le QR code", desc: "Du logement, des parties communes ou des espaces partagés." },
-        { title: "Elle décrit le problème à voix haute", desc: "Fuite, éclairage, volet, chauffage, ascenseur…" },
-        { title: "Cockpit crée la demande", desc: "Il l'attribue à la bonne personne et la suit jusqu'à sa clôture." },
-        { title: "Les proches sont informés", desc: "« Passage du plombier, fuite réparée. » Avec l'accord du résident." },
+        { title: "L'intervenant scanne le QR code", desc: "Du logement ou de la chambre." },
+        { title: "Il raconte à voix haute", desc: "Moins d'une minute, sans application ni compte." },
+        { title: "Cockpit ventile l'information", desc: "Vie sociale, moral, souhaits : chaque élément à sa place." },
+        { title: "C'est dans votre DUI", desc: "L'équipe le retrouve dans le dossier de la personne." },
       ],
     },
     subAudiences: [
@@ -291,7 +291,7 @@ export const sectors: Record<SectorKey, Sector> = {
         bullets: [
           "Dialogue tracé avec les intervenants extérieurs",
           "Le travail des équipes visible par les familles",
-          "Property management par QR code",
+          "Observations ventilées dans votre DUI",
           "Synthèse hebdomadaire pour la direction régionale",
         ],
       },
@@ -306,7 +306,7 @@ export const sectors: Record<SectorKey, Sector> = {
         ],
       },
     ],
-    modules: ["technique", "vigilance", "proches", "synthese", "plans"],
+    modules: ["vigilance", "proches", "synthese", "plans"],
     onboardingNote: "Démarrage sur un premier site, puis extension à votre réseau.",
     faq: [
       {
@@ -318,8 +318,8 @@ export const sectors: Record<SectorKey, Sector> = {
         a: "Rien n'est partagé aux proches sans son accord. Il choisit qui reçoit les nouvelles, et lesquelles.",
       },
       {
-        q: "La gestion technique remplace-t-elle notre prestataire de maintenance ?",
-        a: "Non. Cockpit centralise et suit les signalements. Vous les attribuez à votre équipe ou à votre prestataire, et l'historique reste par logement.",
+        q: "Cockpit est-il compatible avec notre DUI ?",
+        a: "Oui. Chaque transmission est ventilée dans les observations utiles de votre DUI. Personne ne ressaisit rien.",
       },
       {
         q: "Peut-on démarrer sur une seule résidence ?",

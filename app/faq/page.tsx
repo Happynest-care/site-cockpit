@@ -15,9 +15,9 @@ const faqs = [
       "Non. Cockpit capte et partage ce qui se dit autour de la personne accompagnée. Votre dossier de soins, vos plannings et votre facturation restent vos outils de référence.",
   },
   {
-    question: "Comment fonctionne la gestion technique dans une résidence ou un habitat inclusif ?",
+    question: "Cockpit est-il compatible avec notre DUI ?",
     answer:
-      "Le même QR code posé dans le logement ou les espaces partagés sert aussi à signaler une panne. L'équipe décrit le problème à voix haute (fuite, éclairage, volet, ascenseur…), Cockpit crée la demande, l'attribue et la suit jusqu'à sa clôture. Chaque logement garde son historique.",
+      "Oui. Chaque transmission est ventilée dans les observations utiles de votre DUI : la vie sociale, le moral, les souhaits de la personne… Chaque information rejoint sa place dans le dossier. Personne ne ressaisit rien.",
   },
   {
     question: "Dois-je changer de logiciel de gestion pour utiliser Cockpit ?",
