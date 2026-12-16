@@ -6,9 +6,7 @@ import Pourquoi from "@/components/home/Pourquoi";
 import CommentCaMarche from "@/components/home/CommentCaMarche";
 import ModuleTabs from "@/components/ModuleTabs";
 import Preuves from "@/components/home/Preuves";
-import Security from "@/components/Security";
-import Integrations from "@/components/Integrations";
-import Onboarding from "@/components/Onboarding";
+import Confiance from "@/components/home/Confiance";
 import Faq from "@/components/Faq";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
@@ -36,10 +34,9 @@ export default function Home() {
       />
       {/* 6. Preuves : témoignages (dès 3 validés) et chiffres sourcés */}
       <Preuves />
+      {/* 7. Confiance : données, intégrations, déploiement */}
+      <Confiance />
       {/* Blocs encore à refondre */}
-      <Security />
-      <Integrations />
-      <Onboarding />
       <Faq />
       <FinalCTA />
       <Footer />

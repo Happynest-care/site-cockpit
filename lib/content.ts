@@ -507,13 +507,13 @@ export const onboarding = {
   eyebrow: "DÉPLOIEMENT",
   headline: "Opérationnel",
   highlight: "en deux heures à peine.",
-  subheadline: "Ni migration, ni double saisie, ni formation. Cockpit s'ajoute à votre logiciel de planning.",
+  subheadline: "Ni migration, ni double saisie, ni formation. Cockpit s'ajoute à votre logiciel métier.",
   steps: [
     {
       n: "01",
       title: "Cadrage",
       desc: "Vous nous transmettez les informations qui cadrent le déploiement : équipes, personnes accompagnées, intervenants et proches.",
-      checklist: ["Structure et équipes", "Bénéficiaires et secteurs", "Intervenants et proches"],
+      checklist: ["Structure et équipes", "Personnes accompagnées", "Intervenants et proches"],
       status: "Reçue",
     },
     {
@@ -527,11 +527,40 @@ export const onboarding = {
       n: "03",
       title: "Mise en service",
       desc: "Cockpit est actif : vos équipes l'utilisent dès la prochaine visite, sans formation.",
-      checklist: ["Service actif", "Premiers CR reçus", "Synthèse programmée"],
+      checklist: ["Service actif", "Premières transmissions reçues", "Pilotage programmé"],
       status: "Actif",
     },
   ],
-  note: "Gratuit pendant la phase pilote · S'ajoute à votre logiciel de planning",
+  note: "S'ajoute à votre logiciel métier",
+};
+
+// ─── CONFIANCE (une bande, 3 colonnes) ───────────────────────
+// Reprend sécurité, intégrations (logos de « integrations ») et déploiement.
+export const confiance = {
+  id: "confiance",
+  donnees: {
+    title: "Vos données restent en France",
+    items: [
+      "Hébergement certifié HDS",
+      "Conforme RGPD",
+      "Données stockées et traitées en France",
+      "La personne décide de ce qui est partagé avec ses proches",
+    ],
+  },
+  outils: {
+    title: "Connecté à vos outils, pas à leur place",
+    note: "Un autre logiciel ? Parlons-en.",
+  },
+  deploiement: {
+    title: "Opérationnel en deux heures",
+    intro: "Ni migration, ni double saisie, ni formation.",
+    steps: [
+      "Vous nous transmettez vos équipes et les personnes accompagnées.",
+      "Nous envoyons les QR codes personnalisés.",
+      "Vos équipes l'utilisent tout de suite.",
+    ],
+    note: "S'ajoute à votre logiciel métier",
+  },
 };
 
 // ─── FAQ (accueil) ───────────────────────────────────────────
