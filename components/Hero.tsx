@@ -120,12 +120,15 @@ export function PhoneRecorder({ person = "Marianne" }: { person?: string }) {
 const v = hero.cards.voice;
 const DUREES_HERO = [dureeDictee(v.texte) + 900, 2200, 3200] as const;
 
-function CartesHero({ autourDuTelephone = false }: { autourDuTelephone?: boolean }) {
+// cadre : autour de la vidéo encadrée · telephone : autour du téléphone · ligne : carte seule, dans le flux (mobile)
+function CartesHero({ mode = "cadre" }: { mode?: "cadre" | "telephone" | "ligne" }) {
+  const autourDuTelephone = mode === "telephone";
   const { ref, phase } = useBoucle<HTMLDivElement>(DUREES_HERO);
   const prete = phase >= 1;
   const partagee = phase === 2;
   return (
     <div ref={ref} aria-hidden="true">
+      {mode !== "ligne" && (
       <motion.div
         animate={partagee ? { scale: [1, 1.08, 1] } : { scale: 1 }}
         transition={{ duration: 0.5 }}
@@ -140,8 +143,11 @@ function CartesHero({ autourDuTelephone = false }: { autourDuTelephone?: boolean
         </span>
         <span className={`text-xs font-semibold leading-tight text-gray-800 ${autourDuTelephone ? "max-w-[9.5rem]" : ""}`}>{hero.cards.shared}</span>
       </motion.div>
+      )}
 
-      <div className={`absolute w-[18.5rem] rounded-2xl ${autourDuTelephone ? "-bottom-10 -left-3 sm:-left-28" : "-bottom-10 right-3 sm:right-8"} border border-gray-100 bg-white p-3.5 shadow-xl shadow-gray-900/10`}>
+      <div className={`rounded-2xl ${
+          mode === "ligne" ? "relative w-full" : autourDuTelephone ? "absolute -bottom-10 -left-3 w-[18.5rem] sm:-left-28" : "absolute -bottom-10 right-3 w-[18.5rem] sm:right-8"
+        } border border-gray-100 bg-white p-3.5 shadow-xl shadow-gray-900/10`}>
         <div className="flex items-center gap-2.5">
           <span
             className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-500 ${prete ? "bg-[#8DC63F]" : "bg-red-500"}`}
@@ -191,12 +197,10 @@ function CartesHero({ autourDuTelephone = false }: { autourDuTelephone?: boolean
 // Texte du haut de page, sur fond clair ou sur la vidéo (fond sombre)
 function TexteHero({ sombre }: { sombre: boolean }) {
   return (
-    <div>
-      <p className={`text-xs font-bold uppercase tracking-[0.14em] ${sombre ? "text-[#a8d660]" : "text-brand-700"}`}>{hero.eyebrow}</p>
-
+    <div className="min-w-0">
       {/* Pas d'animation d'apparition sur le titre (meilleur LCP) */}
       <h1
-        className={`mt-5 text-balance font-display text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-[3.6rem] ${
+        className={`text-balance font-display text-[2.3rem] font-extrabold min-[390px]:text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[3.6rem] ${
           sombre ? "text-white" : "text-gray-900"
         }`}
       >
@@ -205,33 +209,33 @@ function TexteHero({ sombre }: { sombre: boolean }) {
         <span className={sombre ? "text-[#8DC63F]" : "text-brand-600"}>{hero.highlight}</span>
       </h1>
 
-      <p className={`mt-6 max-w-xl text-pretty text-lg leading-relaxed ${sombre ? "text-white/85" : "text-gray-600"}`}>{hero.subheadline}</p>
+      <p className={`mt-5 max-w-xl text-pretty text-[1.05rem] leading-relaxed sm:mt-6 sm:text-lg ${sombre ? "text-white/85" : "text-gray-600"}`}>{hero.subheadline}</p>
 
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <DemoButton withArrow className="px-7 py-3.5 text-base">
+      <div className="mt-7 flex items-center gap-2 sm:mt-8 sm:gap-3">
+        <DemoButton withArrow className="!px-4 sm:!px-7 sm:py-3.5 sm:text-base">
           {hero.cta.primary}
         </DemoButton>
         <a
           href="#contact"
-          className={`inline-flex items-center justify-center gap-2 rounded-full border px-7 py-3.5 text-base font-semibold transition-all ${
+          className={`inline-flex items-center justify-center gap-2 rounded-full border px-4 py-3 text-sm font-semibold transition-all sm:px-7 sm:py-3.5 sm:text-base ${
             sombre
               ? "border-white/30 bg-white/10 text-white backdrop-blur hover:bg-white/20"
               : "border-gray-200 bg-white text-gray-700 hover:border-gray-300"
           }`}
         >
-          <Icon name="phone" className="h-4 w-4" />
+          <Icon name="phone" className="hidden h-4 w-4 sm:block" />
           {hero.cta.secondary}
         </a>
       </div>
 
-      <div className="mt-10">
+      <div className="mt-8 sm:mt-10">
         <p className="sr-only">{hero.structuresLabel}</p>
-        <ul className="flex flex-wrap gap-2">
+        <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
           {hero.structures.map((a) => (
-            <li key={a.label}>
+            <li key={a.label} className="shrink-0">
               <a
                 href={a.href}
-                className={`group inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                className={`group inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
                   sombre
                     ? "border-white/25 bg-white/10 text-white backdrop-blur hover:border-[#8DC63F] hover:bg-white/15"
                     : "border-gray-200 bg-white text-gray-700 hover:border-[#8DC63F] hover:text-brand-700"
@@ -246,7 +250,7 @@ function TexteHero({ sombre }: { sombre: boolean }) {
             </li>
           ))}
         </ul>
-        <ul className={`mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium ${sombre ? "text-white/75" : "text-gray-500"}`}>
+        <ul className={`mt-4 flex flex-wrap gap-x-5 sm:mt-5 gap-y-1.5 text-xs font-medium ${sombre ? "text-white/75" : "text-gray-500"}`}>
           {hero.confiance.map((t) => (
             <li key={t} className="flex items-center gap-1.5">
               <Icon name="check" className="h-3.5 w-3.5 text-[#8DC63F]" />
@@ -263,19 +267,23 @@ export default function Hero() {
   // Disposition « fond » : vidéo sur toute la largeur, téléphone par-dessus
   if (hero.disposition === "fond") {
     return (
-      <section className="relative overflow-hidden bg-night pb-28 pt-32 lg:pb-32 lg:pt-36">
+      <section className="relative overflow-hidden bg-night pb-10 pt-28 sm:pb-16 sm:pt-32 lg:pb-32 lg:pt-36">
         <VideoHero enFond />
         {/* Voile : sombre à gauche pour lire le texte, plus léger à droite pour voir la scène */}
         <div className="absolute inset-0 bg-gradient-to-r from-night/90 via-night/65 to-night/25" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-night/60 to-transparent" />
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:px-8">
+        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:px-8">
           <TexteHero sombre />
 
-          {/* Le téléphone, la pastille « partagée » et la carte de dictée autour */}
-          <div className="relative mx-auto w-full max-w-[252px] pb-6">
+          {/* Grand écran : le téléphone, la pastille « partagée » et la carte de dictée autour */}
+          <div className="relative mx-auto hidden w-full max-w-[252px] pb-6 lg:block">
             <PhoneRecorder />
-            <CartesHero autourDuTelephone />
+            <CartesHero mode="telephone" />
+          </div>
+          {/* Mobile et tablette : la carte de dictée seule, sous le texte */}
+          <div className="-mt-6 w-full max-w-sm sm:-mt-4 lg:hidden">
+            <CartesHero mode="ligne" />
           </div>
         </div>
       </section>
@@ -288,7 +296,7 @@ export default function Hero() {
       <div className="absolute -left-40 top-40 h-[400px] w-[400px] rounded-full bg-[#8DC63F]/10 blur-3xl" />
       <div className="absolute right-0 top-20 h-[460px] w-[520px] rounded-full bg-brand-100/60 blur-3xl" />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:px-8">
+      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 px-4 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:px-8">
         <TexteHero sombre={false} />
 
         {/* Visuel : vidéo, deux cartes qui débordent sur les bords pour ne masquer aucun visage */}

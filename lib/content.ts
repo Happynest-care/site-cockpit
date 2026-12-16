@@ -91,11 +91,10 @@ export const nav = {
 
 // ─── HERO ────────────────────────────────────────────────────
 export const hero = {
-  eyebrow: "TRANSMISSIONS VOCALES",
   headline: "Moins d'écran.",
   highlight: "Plus de présence.",
   subheadline:
-    "Un message vocal suffit. Cockpit en fait une transmission claire, partagée avec l'équipe et les proches.",
+    "Un message vocal suffit. Cockpit en fait une transmission claire, partagée avec l'équipe et les proches, et transmise à votre logiciel métier.",
   cta: { primary: "Demander une démo", secondary: "Être rappelé" },
   structuresLabel: "Pour les structures de l'accompagnement :",
   // Chaque puce ouvre l'onglet correspondant du bloc « Pour qui ». Lieux de vie d'abord.
