@@ -12,6 +12,8 @@ import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 import { modules } from "@/lib/content";
 
+// Page d'accueil : 8 blocs (voir docs/plan-refonte.md).
+// Fonds alternés blanc / vert très clair ; la démo en vert nuit.
 export default function Home() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-white">
@@ -36,8 +38,8 @@ export default function Home() {
       <Preuves />
       {/* 7. Confiance : données, intégrations, déploiement */}
       <Confiance />
-      {/* Blocs encore à refondre */}
-      <Faq />
+      {/* 8. FAQ (blanc) et démo (vert nuit) */}
+      <Faq bg="bg-white" />
       <FinalCTA />
       <Footer />
     </main>

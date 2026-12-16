@@ -565,33 +565,35 @@ export const confiance = {
 
 // ─── FAQ (accueil) ───────────────────────────────────────────
 export const homeFaq = {
+  id: "faq",
   eyebrow: "FAQ",
   headline: "Vos questions,",
   highlight: "nos réponses.",
   items: [
     {
       q: "Faut-il changer de logiciel métier pour utiliser Cockpit ?",
-      a: "Non. Vos plannings, votre facturation et votre dossier restent là où ils sont. Cockpit capte ce qu'ils ne voient pas : ce qui se dit au domicile ou dans le logement, les appels, les SMS et les e-mails.",
+      a: "Non. Vos plannings, votre facturation et votre dossier restent là où ils sont. Cockpit capte ce qu'ils ne voient pas : ce qui se dit au domicile, dans le logement ou dans la chambre, les appels, les SMS et les e-mails.",
     },
     {
-      q: "Nos intervenants sont peu à l'aise avec le numérique. Comment font-ils ?",
-      a: "Ils n'ont aucune application à installer ni compte à créer. Ils scannent le QR code avec leur téléphone, racontent leur passage à voix haute, et c'est terminé. L'IA rédige le compte rendu.",
+      q: "Nos professionnels sont peu à l'aise avec le numérique. Comment font-ils ?",
+      a: "Ils n'ont aucune application à installer ni compte à créer. Ils scannent le QR code avec leur téléphone, racontent à voix haute ce qu'ils ont vécu avec la personne, et c'est terminé. Cockpit rédige la transmission.",
     },
     {
       q: "Les intervenants extérieurs peuvent-ils l'utiliser ?",
-      a: "Oui, c'est tout l'intérêt. Infirmiers libéraux, kinés, SAAD, SSIAD, SAVS ou bénévoles : chacun transmet de la même façon, quelle que soit sa structure. Le carnet de liaison devient commun.",
+      a: "Oui, c'est tout l'intérêt. Infirmiers libéraux, kinés, SAAD, SSIAD, SAVS ou bénévoles : chacun transmet de la même façon, quelle que soit sa structure. Le fil de la personne devient commun.",
     },
     {
       q: "Que voient exactement les proches ?",
-      a: "Uniquement ce que la personne accepte de partager. Les proches reçoivent les nouvelles après chaque passage, écoutent un résumé audio et réagissent depuis leur téléphone. L'échange reste tracé.",
+      a: "Uniquement ce que la personne accepte de partager. Les proches reçoivent des nouvelles après chaque échange, écoutent un résumé audio et réagissent depuis leur téléphone. L'échange reste tracé.",
     },
     {
       q: "Que se passe-t-il si l'IA comprend mal ?",
-      a: "Le compte rendu est structuré à partir de l'enregistrement, qui reste consultable. Les plans d'action ne sont jamais publiés sans la validation d'un responsable : l'humain reste dans la boucle.",
+      a: "La transmission est rédigée à partir de l'enregistrement, qui reste consultable. Les plans d'action ne sont jamais publiés sans la validation d'un responsable : l'humain reste dans la boucle.",
     },
     {
-      q: "Combien coûte un pilote ?",
-      a: "Rien : Cockpit est gratuit pendant la phase pilote. Nous démarrons sur un premier site, puis nous étendons au reste de votre structure si les résultats sont là.",
+      q: "Combien coûte Cockpit ?",
+      // Réponse reprise de /faq, sans la mention de la phase pilote — à valider
+      a: "Cockpit fonctionne sur abonnement mensuel, sans engagement de longue durée. Le tarif dépend du périmètre déployé et du nombre d'utilisateurs actifs. Demandez une démo : nous vous adressons une proposition adaptée à votre structure.",
     },
     {
       q: "Où sont hébergées nos données ?",
@@ -603,15 +605,15 @@ export const homeFaq = {
 
 // ─── FINAL CTA ───────────────────────────────────────────────
 export const finalCta = {
-  eyebrow: "LANCER UN PILOTE",
+  eyebrow: "DEMANDER UNE DÉMO",
   headline: "30 minutes pour voir Cockpit",
-  highlight: "sur vos cas réels.",
-  subheadline: "Une démo adaptée à votre structure, puis un pilote sur un premier site. Sans engagement.",
+  highlight: "sur vos situations réelles.",
+  subheadline: "Une démo adaptée à votre structure, sur vos propres cas. Sans engagement.",
   checklist: [
     "Une démo sur vos cas d'usage",
-    "Gratuit pendant la phase pilote",
-    "Utilisé dès la prochaine visite, sans formation",
-    "S'ajoute à votre logiciel de planning",
+    "Prise en main immédiate, sans formation",
+    "S'ajoute à votre logiciel métier",
+    "Sans engagement",
   ],
   choices: {
     slot: { title: "Je choisis un créneau", desc: "30 minutes, en visio ou par téléphone.", cta: "Voir les créneaux" },
@@ -627,8 +629,8 @@ export const finalCta = {
   submitLabel: "Être rappelé",
   successMessage: "Merci ! Nous vous rappelons sous 24 h ouvrées.",
   contacts: [
-    { initials: "AC", name: "Arthur Cesaro", email: "arthur@sahanest.fr", phone: "06 21 09 47 20" },
-    { initials: "JG", name: "Jean de Guerre", email: "jean@sahanest.fr", phone: "06 15 43 96 88" },
+    { initials: "AC", name: "Arthur Cesaro", email: "arthur@sahanest.fr", phone: "06 21 09 47 20", photo: "equipe-arthur" },
+    { initials: "JG", name: "Jean de Guerre", email: "jean@sahanest.fr", phone: "06 15 43 96 88", photo: "equipe-jean" },
   ],
 };
 

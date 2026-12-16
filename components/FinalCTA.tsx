@@ -6,6 +6,8 @@ import { finalCta } from "@/lib/content";
 import Icon from "./ui/Icon";
 import DemoButton from "./ui/DemoButton";
 import { Eyebrow } from "./ui/SectionHeading";
+import Photo from "./ui/Photo";
+import { imagesDispo, type ImageName } from "@/data/images";
 
 interface FormState {
   name: string;
@@ -81,7 +83,14 @@ export default function FinalCTA({
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {finalCta.contacts.map((c) => (
               <div key={c.email} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#8DC63F] text-sm font-bold text-night">{c.initials}</span>
+                {/* Photo réelle du fondateur ; initiales tant que le fichier manque */}
+                {imagesDispo[c.photo as ImageName] ? (
+                  <span className="block w-12 shrink-0">
+                    <Photo name={c.photo as ImageName} sizes="48px" rounded="rounded-full" />
+                  </span>
+                ) : (
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#8DC63F] text-sm font-bold text-night">{c.initials}</span>
+                )}
                 <div className="min-w-0">
                   <p className="font-display font-bold">{c.name}</p>
                   <a href={`mailto:${c.email}`} className="block truncate text-sm text-[#a8d660] hover:underline">{c.email}</a>

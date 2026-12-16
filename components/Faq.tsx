@@ -7,10 +7,17 @@ import { homeFaq } from "@/lib/content";
 import SectionHeading from "./ui/SectionHeading";
 import Icon from "./ui/Icon";
 
-export default function Faq({ items = homeFaq.items }: { items?: { q: string; a: string }[] }) {
+export default function Faq({
+  items = homeFaq.items,
+  bg = "bg-gray-50/70",
+}: {
+  items?: { q: string; a: string }[];
+  /** Fond de la section */
+  bg?: string;
+}) {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="bg-gray-50/70 py-24">
+    <section id={homeFaq.id} className={`scroll-mt-24 py-20 sm:py-24 ${bg}`}>
       <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.7fr_1.3fr] lg:px-8">
         <div>
           <SectionHeading align="left" eyebrow={homeFaq.eyebrow} headline={homeFaq.headline} highlight={homeFaq.highlight} />
