@@ -79,30 +79,31 @@ export const nav = {
 
 // ─── HERO ────────────────────────────────────────────────────
 export const hero = {
-  eyebrow: "LE CARNET DE LIAISON VOCAL, BOOSTÉ À L'IA",
-  headline: "Vos équipes parlent.",
-  highlight: "Cockpit transmet.",
+  eyebrow: "LES TRANSMISSIONS À LA VOIX, POUR TOUS CEUX QUI ACCOMPAGNENT",
+  headline: "Moins d'écran.",
+  highlight: "Plus de présence.",
   subheadline:
-    "Chaque intervenant raconte son passage à voix haute. Cockpit rédige le compte rendu, le trace dans le dossier et le partage à l'équipe, aux proches et aux soignants.",
+    "Après chaque moment passé avec une personne, un message vocal suffit. Cockpit en fait une transmission claire et la partage avec l'équipe, les intervenants extérieurs et les proches.",
   cta: { primary: "Demander une démo", secondary: "Être rappelé" },
-  audiences: [
-    { label: "Aide à domicile", href: "/aide-a-domicile" },
-    { label: "Soins à domicile", href: "/soins-a-domicile" },
-    { label: "Résidences seniors", href: "/lieux-de-vie" },
-    { label: "Habitats inclusifs", href: "/lieux-de-vie" },
+  structuresLabel: "Pour les structures de l'accompagnement :",
+  // Chaque puce ouvre l'onglet correspondant du bloc « Pour qui »
+  structures: [
+    { label: "Domicile", href: "#pour-qui-domicile" },
+    { label: "Résidences seniors", href: "#pour-qui-residences" },
+    { label: "Habitat inclusif", href: "#pour-qui-residences" },
+    { label: "Établissements grand âge", href: "#pour-qui-grand-age" },
+    { label: "Handicap", href: "#pour-qui-handicap" },
   ],
-  badges: ["Hébergement HDS", "Données en France", "Conforme RGPD"],
+  cards: {
+    voice: { title: "Transmission vocale · Mme Martin", sub: "Partagée automatiquement" },
+    shared: "Partagée à l'équipe et aux proches",
+  },
 };
 
 // ─── LOGOS ───────────────────────────────────────────────────
+// Les logos sont dans data/clients.ts (avec leur source).
 export const trustedBy = {
-  headline: "Ils utilisent déjà Cockpit",
-  logos: [
-    { name: "Junior Senior", src: "/logos/junior-senior.png" },
-    { name: "Senior Compagnie", src: "/logos/images.png" },
-    { name: "Vitalliance", src: "/logos/1741727961626.jpeg" },
-    { name: "ProSeniors", src: "/logos/Logo-Entreprise-ProSeniors-fond-clair.png" },
-  ],
+  headline: "Ils font confiance à Cockpit",
 };
 
 // ─── VIDÉO DE PRÉSENTATION ───────────────────────────────────
