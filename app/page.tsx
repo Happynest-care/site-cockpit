@@ -5,7 +5,7 @@ import PourQui from "@/components/home/PourQui";
 import Pourquoi from "@/components/home/Pourquoi";
 import CommentCaMarche from "@/components/home/CommentCaMarche";
 import ModuleTabs from "@/components/ModuleTabs";
-import KeyFacts from "@/components/KeyFacts";
+import Preuves from "@/components/home/Preuves";
 import Security from "@/components/Security";
 import Integrations from "@/components/Integrations";
 import Onboarding from "@/components/Onboarding";
@@ -34,8 +34,9 @@ export default function Home() {
         footnote={modules.footnote}
         bg="bg-white"
       />
+      {/* 6. Preuves : témoignages (dès 3 validés) et chiffres sourcés */}
+      <Preuves />
       {/* Blocs encore à refondre */}
-      <KeyFacts />
       <Security />
       <Integrations />
       <Onboarding />

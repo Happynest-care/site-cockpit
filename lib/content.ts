@@ -389,17 +389,19 @@ export const options = {
 };
 
 // ─── CHIFFRES ────────────────────────────────────────────────
-// Indicateurs confirmés par SAHANEST (décembre 2026).
+// Les chiffres eux-mêmes sont dans data/chiffres.ts (avec leur source).
 export const keyFacts = {
   eyebrow: "EN PRATIQUE",
   headline: "Simple pour le terrain,",
   highlight: "utile pour la direction.",
-  items: [
-    { value: "−15 %", label: "de turnover dans les équipes de nos structures clientes", featured: true },
-    { value: "< 1 min", label: "par compte rendu vocal" },
-    { value: "0", label: "application à installer pour les intervenants" },
-    { value: "2 h", label: "pour rendre une structure opérationnelle" },
-  ],
+};
+
+// ─── PREUVES (accueil) ───────────────────────────────────────
+// Témoignages : data/temoignages.ts (affichés à partir de 3 validés).
+export const preuves = {
+  id: "preuves",
+  eyebrow: "ILS L'UTILISENT AU QUOTIDIEN",
+  headline: "Ce qu'en disent les équipes.",
 };
 
 // ─── POURQUOI (4 enjeux) ─────────────────────────────────────
