@@ -19,12 +19,12 @@ export default function Home() {
       {/* 1. Haut de page et logos */}
       <Hero />
       <TrustedBy />
-      {/* 2. Comment ça marche : du vocal au logiciel métier */}
+      {/* 2. Le cœur : le vocal et l'interopérabilité */}
       <CommentCaMarche />
       {/* 3. Pour qui : lieux de vie d'abord, domicile en dernier */}
       <PourQui />
-      {/* 4. Modules */}
-      <ModuleTabs only={["vigilance", "proches", "synthese"]} photos={{ proches: "module-famille" }} autoplay={7000} />
+      {/* 4. Modules : connexion au DUI, famille, pilotage */}
+      <ModuleTabs only={["dui", "proches", "synthese"]} photos={{ proches: "module-famille" }} autoplay={7000} />
       {/* 5. Preuves : témoignages (dès 3 validés) et chiffres sourcés */}
       <Preuves />
       {/* 6. Confiance : données et déploiement */}

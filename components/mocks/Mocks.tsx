@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Icon from "../ui/Icon";
+import Icon, { type IconName } from "../ui/Icon";
 import VoiceWaveform from "../ui/VoiceWaveform";
 import { comment } from "@/lib/content";
 import { useBoucle } from "../anim/useBoucle";
@@ -282,19 +282,15 @@ export function ActionPlanMock() {
   );
 }
 
-// ─── DUI : la transmission ventilée dans les observations ─────
-// Accueil (bloc « Compatible DUI », piloté par DuiSequence) et page Lieux de vie (boucle autonome).
-// Étapes : 0 QR code scanné · 1 dictée · 2 ventilation dans les observations · 3 tout est en place.
-export const DUREES_DUI = [2400, dureeDictee(comment.maquette.texte, 110) + 1200, 3200, 3400] as const;
+// ─── Le vocal : carte partagée par les maquettes « cœur » et « DUI » ─────
+// Étapes : 0 QR code scanné · 1 dictée · 2 la transmission part · 3 tout est en place.
+export const DUREES_VOCAL = [2400, dureeDictee(comment.maquette.texte, 110) + 1200, 3200, 3400] as const;
 
-export function DuiMock({ phase: phaseImposee }: { phase?: number } = {}) {
-  const boucle = useBoucle<HTMLDivElement>(DUREES_DUI);
-  const phase = phaseImposee ?? boucle.phase;
+function CarteVocale({ phase, pastille }: { phase: number; pastille: string }) {
   const m = comment.maquette;
-  const ventile = phase >= 2;
+  const part = phase >= 2;
   return (
-    <div ref={boucle.ref} className="relative mx-auto w-full max-w-lg" aria-hidden="true">
-      {/* Le message vocal : QR code scanné, puis dictée */}
+    <>
       <div className="relative z-10 mx-4 rounded-2xl bg-night p-4 text-white shadow-xl sm:mx-10">
         <div className="flex items-center gap-4">
           <span
@@ -336,12 +332,68 @@ export function DuiMock({ phase: phaseImposee }: { phase?: number } = {}) {
         animate={phase === 2 ? { scale: [1, 1.1, 1] } : { scale: 1 }}
         transition={{ duration: 0.6 }}
         className={`relative z-10 mx-auto -my-1 flex w-fit items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold shadow-md transition-colors duration-500 ${
-          ventile ? "bg-[#8DC63F] text-night" : "bg-white text-gray-500"
+          part ? "bg-[#8DC63F] text-night" : "bg-white text-gray-500"
         }`}
       >
         <Icon name="sparkles" className="h-3.5 w-3.5" />
-        {m.pastille}
+        {pastille}
       </motion.div>
+    </>
+  );
+}
+
+// ─── Le cœur : la transmission partagée avec tous les acteurs et leurs logiciels ─────
+// Accueil, bloc « Le cœur de Cockpit » (piloté par CoeurSequence).
+export function InteropMock({ phase }: { phase: number }) {
+  const m = comment.maquette;
+  const part = phase >= 2;
+  return (
+    <div className="relative mx-auto w-full max-w-lg" aria-hidden="true">
+      <CarteVocale phase={phase} pastille={m.pastilleCoeur} />
+      <div className="-mt-3 grid grid-cols-2 gap-3 rounded-2xl bg-white p-4 pt-7 shadow-xl shadow-gray-900/[0.06] ring-1 ring-gray-900/5">
+        {m.destinations.map((d, i) => (
+          <div
+            key={d.nom}
+            className={`relative rounded-xl border p-3 transition-colors duration-500 ${part ? "border-brand-100 bg-brand-50/60" : "border-gray-100 bg-gray-50/60"}`}
+            style={{ transitionDelay: part ? `${i * 350}ms` : "0ms" }}
+          >
+            <div className="flex items-center gap-2">
+              <span
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-500 ${
+                  part ? "bg-[#8DC63F] text-night" : "bg-white text-gray-400 ring-1 ring-gray-900/5"
+                }`}
+                style={{ transitionDelay: part ? `${i * 350}ms` : "0ms" }}
+              >
+                <Icon name={d.icon as IconName} className="h-4 w-4" />
+              </span>
+              <p className="min-w-0 text-xs font-bold leading-tight text-gray-900">{d.nom}</p>
+            </div>
+            <motion.p
+              initial={false}
+              animate={part ? { opacity: 1, y: 0 } : { opacity: 0, y: 4 }}
+              transition={{ duration: 0.35, delay: part ? 0.2 + i * 0.35 : 0 }}
+              className="mt-2 flex items-center gap-1 text-[11px] font-semibold text-brand-800"
+            >
+              <Icon name="check" className="h-3 w-3" />
+              {d.detail}
+            </motion.p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ─── Connexion au DUI : la transmission ventilée dans les observations ─────
+// Module « Connexion au DUI » (accueil) et page Lieux de vie : boucle autonome, ou étape imposée.
+export function DuiMock({ phase: phaseImposee }: { phase?: number } = {}) {
+  const boucle = useBoucle<HTMLDivElement>(DUREES_VOCAL);
+  const phase = phaseImposee ?? boucle.phase;
+  const m = comment.maquette;
+  const ventile = phase >= 2;
+  return (
+    <div ref={boucle.ref} className="relative mx-auto w-full max-w-lg" aria-hidden="true">
+      <CarteVocale phase={phase} pastille={m.pastille} />
 
       {/* Le DUI : les observations attendent, puis se remplissent une à une */}
       <WindowFrame title={m.logiciel} className="-mt-3 pt-3">
@@ -368,7 +420,6 @@ export function DuiMock({ phase: phaseImposee }: { phase?: number } = {}) {
               >
                 <span className="w-24 shrink-0 text-[11px] font-bold uppercase tracking-wide text-brand-800">{o.type}</span>
                 <span className="relative min-h-[1.25rem] flex-1 text-sm leading-snug text-gray-800">
-                  {/* Emplacement vide tant que l'information n'est pas ventilée */}
                   <span
                     className={`absolute left-0 top-1 h-3 w-3/4 rounded-full bg-gray-200 transition-opacity duration-300 ${ventile ? "opacity-0" : "opacity-100"}`}
                     style={{ transitionDelay: ventile ? `${i * 450}ms` : "0ms" }}
@@ -385,6 +436,13 @@ export function DuiMock({ phase: phaseImposee }: { phase?: number } = {}) {
               </li>
             ))}
           </ul>
+          {/* Correspondance HAS : chaque observation rattachée au référentiel */}
+          <p
+            className={`mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-gray-600 transition-opacity duration-500 ${phase === 3 ? "opacity-100" : "opacity-0"}`}
+          >
+            <Icon name="shield" className="h-3.5 w-3.5 text-brand-600" />
+            {m.has}
+          </p>
         </div>
       </WindowFrame>
     </div>
@@ -420,7 +478,7 @@ export function Notif({
 }
 
 export const moduleMocks: Record<string, () => JSX.Element> = {
-  vigilance: VigilanceMock,
+  dui: () => <DuiMock />,
   proches: FamilyMock,
   synthese: SynthesisMock,
   plans: ActionPlanMock,

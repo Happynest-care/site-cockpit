@@ -64,7 +64,7 @@ const focusMock: Record<Sector["key"], () => JSX.Element> = {
   "lieux-de-vie": DuiMock,
 };
 // Le module déjà présenté dans la section « focus » n'est pas répété dans les onglets.
-const focusModule: Record<Sector["key"], string> = { saad: "", ssiad: "vigilance", "lieux-de-vie": "" };
+const focusModule: Record<Sector["key"], string> = { saad: "", ssiad: "", "lieux-de-vie": "dui" };
 
 export default function SectorPage({ sector: s }: { sector: Sector }) {
   const FocusMock = focusMock[s.key];

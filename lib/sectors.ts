@@ -99,7 +99,7 @@ export const sectors: Record<SectorKey, Sector> = {
         { title: "Réconciliation HAS", desc: "Chaque échange est rattaché au référentiel. Le jour de l'évaluation, les éléments utiles sont déjà classés." },
       ],
     },
-    modules: ["vigilance", "proches", "synthese", "plans"],
+    modules: ["dui", "proches", "synthese", "plans"],
     faq: [
       {
         q: "Doit-on quitter Ximi, Arche, Ogust ou Apologic ?",
@@ -179,7 +179,7 @@ export const sectors: Record<SectorKey, Sector> = {
       tags: ["Attention · Vertiges au lever", "Attention · Hydratation faible", "Suivi · Kiné jeudi"],
     },
     focus: {
-      eyebrow: "MODULE POINTS DE VIGILANCE",
+      eyebrow: "POINTS DE VIGILANCE",
       headline: "Un point d'attention signalé,",
       highlight: "suivi jusqu'à sa clôture.",
       subheadline: "On ne découvre plus un problème trois semaines plus tard.",
@@ -189,7 +189,7 @@ export const sectors: Record<SectorKey, Sector> = {
         { title: "Le responsable de secteur est notifié", desc: "Il suit le plan d'action jusqu'à sa clôture. La direction voit où en est chaque vigilance." },
       ],
     },
-    modules: ["vigilance", "proches", "synthese", "plans"],
+    modules: ["dui", "proches", "synthese", "plans"],
     faq: [
       {
         q: "Cockpit remplace-t-il notre dossier de soins ou notre logiciel métier ?",
@@ -306,7 +306,7 @@ export const sectors: Record<SectorKey, Sector> = {
         ],
       },
     ],
-    modules: ["vigilance", "proches", "synthese", "plans"],
+    modules: ["dui", "proches", "synthese", "plans"],
     onboardingNote: "Démarrage sur un premier site, puis extension à votre réseau.",
     faq: [
       {

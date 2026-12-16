@@ -3,13 +3,13 @@
 import { comment } from "@/lib/content";
 import Icon, { type IconName } from "../ui/Icon";
 import { useBoucle } from "../anim/useBoucle";
-import { DuiMock, DUREES_DUI } from "../mocks/Mocks";
+import { InteropMock, DUREES_VOCAL } from "../mocks/Mocks";
 
-// Les 3 gestes à gauche, le DUI à droite, synchronisés :
-// l'étape active est mise en avant avec une barre de progression, et la maquette montre la même étape.
-// Étape 3 (tout est en place) : on met en avant « Et partagé avec ».
-export default function DuiSequence() {
-  const { ref, phase, tour, choisir, reduit, duree } = useBoucle<HTMLDivElement>(DUREES_DUI);
+// Le cœur de Cockpit : les 3 gestes à gauche, la transmission partagée à droite, synchronisés.
+// L'étape active est mise en avant avec une barre de progression ; la maquette montre la même étape.
+// Étape 3 (tout est en place) : nos promesses s'allument, dont la correspondance HAS.
+export default function CoeurSequence() {
+  const { ref, phase, tour, choisir, reduit, duree } = useBoucle<HTMLDivElement>(DUREES_VOCAL);
   const active = Math.min(phase, 2);
 
   return (
@@ -54,9 +54,9 @@ export default function DuiSequence() {
           })}
         </ol>
 
-        <p className="mt-8 text-[11px] font-bold uppercase tracking-[0.14em] text-gray-500">Et partagé avec</p>
+        <p className="mt-8 text-[11px] font-bold uppercase tracking-[0.14em] text-gray-500">{comment.promessesTitre}</p>
         <ul className="mt-2 flex flex-wrap gap-2">
-          {comment.partage.map((p, i) => (
+          {comment.promesses.map((p, i) => (
             <li
               key={p}
               className={`rounded-full px-3.5 py-1.5 text-sm font-semibold ring-1 transition-colors duration-500 ${
@@ -71,7 +71,7 @@ export default function DuiSequence() {
         </ul>
       </div>
 
-      <DuiMock phase={phase} />
+      <InteropMock phase={phase} />
     </div>
   );
 }

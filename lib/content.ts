@@ -11,7 +11,7 @@ export const siteConfig = {
   fullName: "Cockpit",
   tagline: "Moins d'écran, plus de présence",
   description:
-    "Résidences seniors, habitat inclusif, grand âge, handicap : un message vocal devient une transmission, ventilée dans les observations de votre DUI. HDS.",
+    "Résidences seniors, grand âge, lieux handicap : un message vocal devient une transmission partagée, ventilée dans votre DUI, en correspondance HAS.",
   url: "https://cockpit-care.com",
   // Recadrage 1200 × 630 de hero-quotidien, produit par npm run images
   ogImage: "/og-cockpit.jpg",
@@ -31,8 +31,8 @@ export const nav = {
           title: "Lieux de vie",
           links: [
             { label: "Résidences seniors et grand âge", href: "/#pour-qui-residences", desc: "Résidences services · Résidences autonomie · EHPAD", icon: "building" },
+            { label: "Lieux handicap", href: "/#pour-qui-handicap", desc: "MAS · FAM · Foyers · SAVS · SAMSAH", icon: "users" },
             { label: "Habitat inclusif", href: "/lieux-de-vie", desc: "Vie sociale et partagée", icon: "heart" },
-            { label: "Handicap", href: "/#pour-qui-handicap", desc: "MAS · FAM · Foyers · SAVS · SAMSAH", icon: "users" },
           ],
         },
         {
@@ -50,14 +50,14 @@ export const nav = {
         {
           title: "Le cœur",
           links: [
-            { label: "Comment ça marche", href: "/#comment-ca-marche", desc: "Scanner, parler, c'est ventilé" },
-            { label: "Compatible DUI", href: "/#comment-ca-marche", desc: "Ventilé dans les bonnes observations" },
+            { label: "Le vocal", href: "/#comment-ca-marche", desc: "Un QR code, un message vocal" },
+            { label: "L'interopérabilité", href: "/#comment-ca-marche", desc: "Partagé avec tous les acteurs et leurs logiciels" },
           ],
         },
         {
           title: "Les modules",
           links: [
-            { label: "Points de vigilance", href: "/#modules", desc: "Chute, fatigue, refus de soins" },
+            { label: "Connexion au DUI", href: "/#modules", desc: "Ventilé dans les bonnes observations" },
             { label: "Famille", href: "/#modules", desc: "Les proches rassurés" },
             { label: "Pilotage", href: "/#modules", desc: "L'essentiel par e-mail" },
           ],
@@ -95,8 +95,8 @@ export const hero = {
   // Chaque puce ouvre l'onglet correspondant du bloc « Pour qui ». Lieux de vie d'abord.
   structures: [
     { label: "Résidences seniors et grand âge", href: "#pour-qui-residences" },
+    { label: "Lieux handicap", href: "#pour-qui-handicap" },
     { label: "Habitat inclusif", href: "#pour-qui-habitat-inclusif" },
-    { label: "Handicap", href: "#pour-qui-handicap" },
     { label: "Domicile", href: "#pour-qui-domicile" },
   ],
   cards: {
@@ -154,8 +154,8 @@ export const pourQui = {
       title: "Jour et nuit, rien ne se perd entre les équipes.",
       bullets: [
         "Les transmissions de nuit, prêtes pour l'équipe du matin",
-        "Les intervenants extérieurs transmettent, sans compte",
         "Ventilées dans votre DUI, sans ressaisie",
+        "En correspondance avec le référentiel HAS",
       ],
       card: {
         author: "Nadia, aide-soignante de nuit",
@@ -164,6 +164,26 @@ export const pourQui = {
         tags: ["Sommeil · Agité", "À surveiller"],
       },
       cta: { label: "Cockpit pour les lieux de vie", href: "/lieux-de-vie" },
+    },
+    {
+      id: "pour-qui-handicap",
+      label: "Lieux handicap",
+      sub: "MAS, FAM, foyers, SAVS, SAMSAH",
+      icon: "users",
+      photo: "pourqui-handicap",
+      title: "Les progrès de chacun, vus par toute l'équipe.",
+      bullets: [
+        "Un historique prêt pour le bilan du projet personnalisé",
+        "En correspondance avec le référentiel HAS",
+        "Familles et représentants légaux informés, avec accord",
+      ],
+      card: {
+        author: "Thomas, éducateur",
+        time: "aujourd'hui, 11 h 05",
+        text: "Karim est allé seul à la boulangerie, pour la première fois. Très fier. À valoriser au prochain point.",
+        tags: ["Autonomie · Progrès", "Projet personnalisé"],
+      },
+      cta: null,
     },
     {
       id: "pour-qui-habitat-inclusif",
@@ -184,26 +204,6 @@ export const pourQui = {
         tags: ["Vie sociale", "Moral · Très bon"],
       },
       cta: { label: "Cockpit pour les lieux de vie", href: "/lieux-de-vie" },
-    },
-    {
-      id: "pour-qui-handicap",
-      label: "Handicap",
-      sub: "MAS, FAM, foyers, SAVS, SAMSAH",
-      icon: "users",
-      photo: "pourqui-handicap",
-      title: "Les progrès de chacun, vus par toute l'équipe.",
-      bullets: [
-        "Les observations du quotidien dans le suivi de la personne",
-        "Un historique prêt pour le bilan du projet personnalisé",
-        "Familles et représentants légaux informés, avec accord",
-      ],
-      card: {
-        author: "Thomas, éducateur",
-        time: "aujourd'hui, 11 h 05",
-        text: "Karim est allé seul à la boulangerie, pour la première fois. Très fier. À valoriser au prochain point.",
-        tags: ["Autonomie · Progrès", "Projet personnalisé"],
-      },
-      cta: null,
     },
     {
       id: "pour-qui-domicile",
@@ -233,15 +233,16 @@ export const pourQui = {
 // ─── COMMENT ÇA MARCHE (3 étapes) ────────────────────────────
 export const comment = {
   id: "comment-ca-marche",
-  eyebrow: "COMPATIBLE DUI",
-  headline: "Une transmission vocale,",
-  highlight: "ventilée dans votre DUI.",
+  eyebrow: "LE CŒUR DE COCKPIT",
+  headline: "Dites-le une fois.",
+  highlight: "Tout le monde est informé.",
   steps: [
     { n: "01", icon: "qr", title: "Scanner", desc: "Le QR code de la chambre ou du logement." },
     { n: "02", icon: "mic", title: "Parler", desc: "Moins d'une minute. Aucune application, aucun compte." },
-    { n: "03", icon: "check", title: "C'est ventilé", desc: "Chaque information rejoint la bonne observation de votre DUI." },
+    { n: "03", icon: "users", title: "C'est partagé", desc: "Avec l'équipe, les intervenants extérieurs, les proches et vos logiciels." },
   ],
-  partage: ["L'équipe", "Les intervenants extérieurs", "Les proches, avec accord"],
+  promessesTitre: "Nos promesses",
+  promesses: ["Aucune ressaisie", "Tous les acteurs informés, quelle que soit leur structure", "En correspondance avec le référentiel HAS"],
   // Maquette (DuiMock) : un message vocal, réparti dans les observations du DUI
   maquette: {
     vocal: { qui: "Claire, animatrice", ou: "Logement 12", duree: "0:42" },
@@ -250,6 +251,15 @@ export const comment = {
     texte: "Simone a participé à l'atelier cuisine. Très bon moral, elle a beaucoup ri. Elle aimerait refaire une tarte.",
     motsCles: ["atelier", "cuisine", "moral", "ri", "tarte"],
     pastille: "Cockpit ventile l'information",
+    pastilleCoeur: "Cockpit rédige et partage",
+    // Maquette du cœur : la transmission arrive chez chaque acteur et dans son logiciel
+    destinations: [
+      { icon: "users", nom: "L'équipe", detail: "Transmission reçue" },
+      { icon: "stethoscope", nom: "Infirmier libéral", detail: "Sans compte à créer" },
+      { icon: "family", nom: "Sa fille", detail: "Avec l'accord de Simone" },
+      { icon: "grid", nom: "Votre logiciel métier", detail: "Synchronisé" },
+    ],
+    has: "Rattaché au référentiel HAS",
     logiciel: "Votre DUI",
     personne: "Mme Simone Bernard",
     recu: "Reçu de Cockpit · 16 h 32",
@@ -303,17 +313,17 @@ export const modules = {
   subheadline: "",
   tabs: [
     {
-      key: "vigilance",
-      tab: "Points de vigilance",
-      icon: "alert",
-      eyebrow: "MODULE POINTS DE VIGILANCE",
-      title: "Un signal repéré. Le responsable prévenu.",
+      key: "dui",
+      tab: "Connexion au DUI",
+      icon: "doc",
+      eyebrow: "MODULE CONNEXION AU DUI",
+      title: "Chaque information à sa place dans le DUI.",
       description:
-        "Chute, fatigue, refus de soins : Cockpit le repère dans la transmission et alerte aussitôt.",
+        "Cockpit ventile chaque transmission dans les observations utiles de votre DUI.",
       bullets: [
-        "Repéré automatiquement",
-        "Plan d'action suivi jusqu'à sa clôture",
-        "Les équipes cochent les actions faites",
+        "Vie sociale, moral, souhaits : chaque élément classé",
+        "En correspondance avec le référentiel HAS",
+        "Aucune ressaisie pour vos équipes",
       ],
       for: "Tous secteurs",
     },
@@ -521,6 +531,10 @@ export const homeFaq = {
       a: "Oui. Chaque transmission est ventilée dans les observations utiles de votre DUI. Personne ne ressaisit rien.",
     },
     {
+      q: "Cockpit aide-t-il pour l'évaluation HAS ?",
+      a: "Oui. Chaque transmission est rattachée au chapitre du référentiel HAS qu'elle documente. Le jour de l'évaluation, vous consultez au lieu de reconstituer.",
+    },
+    {
       q: "Nos équipes sont peu à l'aise avec le numérique. Comment font-elles ?",
       a: "Aucune application, aucun compte. Elles scannent le QR code et parlent. C'est tout.",
     },
@@ -565,14 +579,14 @@ export const finalCta = {
 // ─── FOOTER ──────────────────────────────────────────────────
 export const footer = {
   tagline: "Moins d'écran, plus de présence.",
-  description: "Pour les résidences seniors, l'habitat inclusif, les établissements grand âge et handicap.",
+  description: "Pour les résidences seniors, le grand âge, les lieux handicap et l'habitat inclusif.",
   columns: [
     {
       title: "Solutions",
       links: [
         { label: "Résidences seniors et grand âge", href: "/#pour-qui-residences" },
+        { label: "Lieux handicap", href: "/#pour-qui-handicap" },
         { label: "Habitats inclusifs", href: "/lieux-de-vie" },
-        { label: "Handicap", href: "/#pour-qui-handicap" },
         { label: "Aide à domicile (SAAD)", href: "/aide-a-domicile" },
         { label: "Soins à domicile (SSIAD · SAD)", href: "/soins-a-domicile" },
       ],
