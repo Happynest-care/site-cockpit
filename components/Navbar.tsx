@@ -177,20 +177,27 @@ export default function Navbar() {
                         exit={{ height: 0, opacity: 0 }}
                         className="overflow-hidden"
                       >
-                        <div className="space-y-0.5 pb-2">
-                          {menu.columns
-                            .flatMap((c) => c.links as NavLink[])
-                            .map((link) => (
-                              <Link
-                                key={link.label}
-                                href={link.href}
-                                onClick={() => setMobileOpen(false)}
-                                className="block rounded-lg px-5 py-2 text-sm text-gray-600 hover:bg-gray-50"
-                              >
-                                {link.label}
-                                {link.desc && <span className="block text-xs text-gray-400">{link.desc}</span>}
-                              </Link>
-                            ))}
+                        <div className="space-y-3 pb-3">
+                          {menu.columns.map((col) => (
+                            <div key={col.title}>
+                              <p className="px-5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-brand-600">
+                                {col.title}
+                              </p>
+                              <div className="space-y-0.5">
+                                {(col.links as NavLink[]).map((link) => (
+                                  <Link
+                                    key={link.label}
+                                    href={link.href}
+                                    onClick={() => setMobileOpen(false)}
+                                    className="block rounded-lg px-5 py-2 text-sm text-gray-600 hover:bg-gray-50"
+                                  >
+                                    {link.label}
+                                    {link.desc && <span className="block text-xs text-gray-400">{link.desc}</span>}
+                                  </Link>
+                                ))}
+                              </div>
+                            </div>
+                          ))}
                         </div>
                       </motion.div>
                     )}
