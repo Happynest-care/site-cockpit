@@ -6,27 +6,27 @@
   },
   "pourqui-domicile": {
     "ratio": "4:3",
-    "alt": "Une aide à domicile partage le petit-déjeuner d'un monsieur âgé chez lui.",
+    "alt": "Le matin, chez elle, une aide à domicile écoute une dame âgée devant son petit-déjeuner.",
     "maxKo": 150
   },
   "pourqui-habitat-inclusif": {
     "ratio": "4:3",
-    "alt": "Atelier pâtisserie dans la salle commune d'un habitat inclusif.",
+    "alt": "Dans la cuisine partagée d'un habitat inclusif, une habitante présente fièrement sa tarte à l'animatrice.",
     "maxKo": 150
   },
   "pourqui-grand-age": {
     "ratio": "4:3",
-    "alt": "Un aide-soignant et un résident discutent sur un banc, dans le jardin de l'établissement.",
+    "alt": "La nuit, une aide-soignante apporte une tisane à un résident, à la lumière de la lampe de chevet.",
     "maxKo": 150
   },
   "pourqui-handicap": {
     "ratio": "4:3",
-    "alt": "Un jeune homme et une éducatrice plantent des tomates dans le potager du foyer.",
+    "alt": "Un jeune homme sort fièrement d'une boulangerie, une baguette à la main ; son éducateur l'attend sur le trottoir.",
     "maxKo": 150
   },
   "module-famille": {
     "ratio": "4:5",
-    "alt": "Une femme lit des nouvelles de sa mère sur son téléphone et sourit.",
+    "alt": "Une femme sourit en écoutant, sur son téléphone, des nouvelles de sa mère.",
     "maxKo": 150
   }
 }
