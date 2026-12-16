@@ -636,7 +636,7 @@ export const homeFaq = {
 export const finalCta = {
   eyebrow: "ÊTRE RAPPELÉ",
   headline: "Laissez votre numéro.",
-  highlight: "On vous rappelle sous 24 h ouvrées.",
+  highlight: "On vous rappelle sous 24 h.",
   subheadline: "Une démo sur vos situations réelles. Sans engagement.",
   checklist: ["Aucune formation pour vos équipes", "S'ajoute à votre logiciel métier"],
   fields: {
@@ -646,7 +646,7 @@ export const finalCta = {
     email: { label: "E-mail professionnel", placeholder: "marie@structure.fr" },
   },
   submitLabel: "Être rappelé",
-  successMessage: "Merci ! Nous vous rappelons sous 24 h ouvrées.",
+  successMessage: "Merci ! Nous vous rappelons sous 24 h.",
 };
 
 // ─── FOOTER ──────────────────────────────────────────────────

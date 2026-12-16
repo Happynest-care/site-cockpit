@@ -75,19 +75,19 @@ export default function ModuleTabs({
                 setActive(t.key);
               }}
               className={`relative inline-flex items-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
-                t.key === active ? "text-white" : "bg-white text-gray-600 ring-1 ring-gray-900/5 hover:text-gray-900"
+                t.key === active ? "text-brand-900" : "bg-white text-gray-600 ring-1 ring-gray-900/5 hover:text-gray-900"
               }`}
             >
               {t.key === active && (
-                <motion.span layoutId={`module-pill-${only?.join("") ?? "all"}`} className="absolute inset-0 rounded-full bg-night" transition={{ type: "spring", duration: 0.45 }} />
+                <motion.span layoutId={`module-pill-${only?.join("") ?? "all"}`} className="absolute inset-0 rounded-full bg-brand-100 ring-1 ring-brand-200" transition={{ type: "spring", duration: 0.45 }} />
               )}
-              <Icon name={t.icon as IconName} className={`relative h-4 w-4 ${t.key === active ? "text-[#8DC63F]" : ""}`} />
+              <Icon name={t.icon as IconName} className={`relative h-4 w-4 ${t.key === active ? "text-brand-700" : ""}`} />
               <span className="relative">{t.tab}</span>
               {/* Progression vers l'onglet suivant */}
               {auto && visible && t.key === active && (
                 <span
                   key={active}
-                  className="absolute inset-x-3 bottom-1 h-0.5 origin-left animate-progress rounded-full bg-[#8DC63F]"
+                  className="absolute inset-x-3 bottom-1 h-0.5 origin-left animate-progress rounded-full bg-brand-500"
                   style={{ animationDuration: `${dureeOnglet}ms` }}
                 />
               )}

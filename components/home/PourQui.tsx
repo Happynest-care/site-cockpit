@@ -96,11 +96,11 @@ export default function PourQui() {
               tabIndex={i === active ? 0 : -1}
               onClick={() => choisir(i)}
               className={`relative flex items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors sm:px-4 ${
-                i === active ? "text-white" : "text-gray-700 hover:bg-gray-50"
+                i === active ? "text-brand-900" : "text-gray-700 hover:bg-gray-50"
               }`}
             >
               {i === active && (
-                <motion.span layoutId="pourqui-pill" className="absolute inset-0 rounded-xl bg-night" transition={{ type: "spring", duration: 0.45 }} />
+                <motion.span layoutId="pourqui-pill" className="absolute inset-0 rounded-xl bg-brand-100 ring-1 ring-brand-200" transition={{ type: "spring", duration: 0.45 }} />
               )}
               <span
                 className={`relative hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg sm:flex ${
@@ -111,7 +111,7 @@ export default function PourQui() {
               </span>
               <span className="relative min-w-0">
                 <span className="block text-sm font-bold leading-tight">{x.label}</span>
-                <span className={`block text-[11px] leading-tight ${i === active ? "text-white/70" : "text-gray-500"}`}>{x.sub}</span>
+                <span className={`block text-[11px] leading-tight ${i === active ? "text-brand-800/80" : "text-gray-500"}`}>{x.sub}</span>
               </span>
             </button>
           ))}
@@ -158,7 +158,7 @@ export default function PourQui() {
                 {t.cta ? (
                   <Link
                     href={t.cta.href}
-                    className="group inline-flex items-center gap-2 rounded-full bg-night px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-night-50"
+                    className="group inline-flex items-center gap-2 rounded-full bg-brand-700 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-brand-800"
                   >
                     {t.cta.label}
                     <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

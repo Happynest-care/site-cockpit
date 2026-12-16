@@ -110,7 +110,7 @@ export default function FinalCTA() {
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-night px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-night-50 disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-700 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2"
                   >
                     {status === "loading" ? "Envoi en cours…" : finalCta.submitLabel}
                   </button>

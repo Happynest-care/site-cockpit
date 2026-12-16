@@ -28,7 +28,8 @@ export default function DemoButton({
   const styles: Record<string, string> = {
     primary:
       "bg-[#8DC63F] text-white hover:bg-[#6fa32e] shadow-lg shadow-[#8DC63F]/25 hover:shadow-[#8DC63F]/40",
-    dark: "bg-night text-white hover:bg-night-50 shadow-lg shadow-black/20",
+    // Vert foncé de la marque (anciennement noir)
+    dark: "bg-brand-700 text-white hover:bg-brand-800 shadow-lg shadow-brand-900/20",
     white:
       "bg-white text-night hover:bg-gray-50 shadow-lg shadow-black/10",
     ghost:
