@@ -2,13 +2,13 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import TrustedBy from "@/components/TrustedBy";
 import PourQui from "@/components/home/PourQui";
+import Pourquoi from "@/components/home/Pourquoi";
 import VocalDemo from "@/components/VocalDemo";
 import VideoSection from "@/components/VideoSection";
 import Traceability from "@/components/Traceability";
 import ModuleTabs from "@/components/ModuleTabs";
 import Options from "@/components/Options";
 import KeyFacts from "@/components/KeyFacts";
-import ProofTimeline from "@/components/ProofTimeline";
 import Security from "@/components/Security";
 import Integrations from "@/components/Integrations";
 import Onboarding from "@/components/Onboarding";
@@ -20,20 +20,20 @@ export default function Home() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-white">
       <Navbar />
+      {/* 1. Haut de page et logos */}
       <Hero />
       <TrustedBy />
-      {/* Pour qui : SAAD, SSIAD, lieux de vie */}
+      {/* 2. Pour qui */}
       <PourQui />
-      {/* Le cœur : le CR vocal */}
+      {/* 3. Pourquoi */}
+      <Pourquoi />
+      {/* Blocs encore à refondre */}
       <VocalDemo />
       <VideoSection />
       <Traceability />
-      {/* Ce que l'on en fait */}
       <ModuleTabs />
-      <ProofTimeline />
       <Options />
       <KeyFacts />
-      {/* Confiance */}
       <Security />
       <Integrations />
       <Onboarding />

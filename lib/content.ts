@@ -426,6 +426,48 @@ export const keyFacts = {
   ],
 };
 
+// ─── POURQUOI (4 enjeux) ─────────────────────────────────────
+// Le 4e enjeu affiche la frise compacte de « proof » ci-dessous.
+export const pourquoi = {
+  id: "pourquoi",
+  eyebrow: "POURQUOI C'EST IMPORTANT",
+  headline: "Quand l'information circule,",
+  highlight: "l'accompagnement change.",
+  subheadline:
+    "Ce qu'un professionnel remarque en cinq minutes peut changer la journée d'une personne. Encore faut-il que ça arrive à ceux qui en ont besoin.",
+  enjeux: [
+    {
+      key: "personne",
+      icon: "heart",
+      title: "La personne mieux connue",
+      text: "Ses habitudes, ses envies, son moral : ce qui compte pour elle est connu de tous ceux qui l'accompagnent, pas seulement de celui qui était là.",
+      photo: "pourquoi-personne",
+    },
+    {
+      key: "equipe",
+      icon: "users",
+      title: "Des équipes reconnues",
+      text: "Ce que les professionnels font et remarquent devient visible. Moins d'écrits en fin de journée, plus de temps auprès des personnes.",
+      photo: "pourquoi-equipe",
+    },
+    {
+      key: "proches",
+      icon: "family",
+      title: "Des proches rassurés",
+      text: "Les familles reçoivent des nouvelles, avec l'accord de la personne. Les échanges s'appuient sur des faits.",
+      photo: "module-famille",
+    },
+    {
+      key: "direction",
+      icon: "shield",
+      title: "Une direction sereine",
+      text: "Un point de vigilance signalé est suivi jusqu'à sa clôture. Dans les établissements et services médico-sociaux, le jour de l'évaluation HAS, le parcours de la personne est déjà retracé.",
+      photo: "pourquoi-direction",
+      frise: true,
+    },
+  ],
+} as const;
+
 // ─── PREUVE ET ÉVALUATION ────────────────────────────────────
 export const proof = {
   id: "evaluation",
@@ -435,9 +477,9 @@ export const proof = {
   subheadline:
     "Tous les cinq ans, un évaluateur choisit une personne accompagnée et demande de reconstituer son parcours : qui est venu, quand, ce qui a été observé, ce qui a été fait. Avec Cockpit, tout est déjà dans son historique.",
   events: [
-    { when: "4 au 28 mars", what: "22 interventions d'auxiliaires" },
+    { when: "4 au 28 mars", what: "22 visites d'intervenants consignées" },
     { when: "11 mars, 18 h 40", what: "L'infirmière note une fatigue inhabituelle" },
-    { when: "16 mars, 9 h 12", what: "L'auxiliaire signale une chute" },
+    { when: "16 mars, 9 h 12", what: "L'aide à domicile signale une chute" },
     { when: "16 mars, 11 h 00", what: "Plan d'action ouvert par la responsable" },
     { when: "26 mars, 20 h 05", what: "La fille remercie pour le suivi" },
   ],
