@@ -222,86 +222,61 @@ export const pourQui = {
   ],
 } as const;
 
-// ─── CR VOCAL (démo pas à pas) ───────────────────────────────
-export const vocal = {
-  id: "cr-vocal",
-  eyebrow: "MODULE CR VOCAL",
+// ─── COMMENT ÇA MARCHE (3 étapes) ────────────────────────────
+export const comment = {
+  id: "comment-ca-marche",
+  eyebrow: "COMMENT ÇA MARCHE",
   headline: "Chacun parle.",
-  highlight: "Cockpit trace.",
-  subheadline:
-    "Un QR code posé au domicile ou dans le logement. Aucune application à installer, aucun compte à créer.",
+  highlight: "Tout le monde sait.",
+  subheadline: "Un QR code à l'entrée du logement ou de la chambre. Aucune application à installer, aucun compte à créer.",
   steps: [
     {
       n: "01",
-      title: "Il scanne le QR code",
-      desc: "À l'entrée du domicile ou du logement. Ouvert à tous les intervenants, quelle que soit leur structure.",
+      title: "On scanne le QR code",
+      desc: "À l'entrée du logement ou de la chambre. Ouvert à tous les intervenants, quelle que soit leur structure.",
+      photo: "comment-qr-porte",
     },
     {
       n: "02",
-      title: "Il raconte son passage",
-      desc: "À voix haute, comme à un collègue. Moins d'une minute, sans formulaire ni ressaisie.",
+      title: "On raconte, comme à un collègue",
+      desc: "Moins d'une minute, à voix haute. Cockpit rédige la transmission, fait ressortir l'essentiel et repère les points de vigilance.",
+      photo: "comment-dictee",
     },
     {
       n: "03",
-      title: "L'IA rédige et range",
-      desc: "Le compte rendu est structuré, l'essentiel ressort, et il arrive dans le dossier de la personne.",
-    },
-    {
-      n: "04",
-      title: "Toute l'équipe est informée",
-      desc: "Collègues, coordination et proches (avec l'accord de la personne) reçoivent la bonne information.",
+      title: "Tout le monde est informé",
+      desc: "Collègues, coordination et proches (avec l'accord de la personne) reçoivent la bonne information. Avant d'intervenir, chacun peut écouter un résumé audio des derniers échanges.",
+      photo: "comment-briefing",
     },
   ],
-  qualities: [
-    { icon: "play", title: "Rapide", desc: "Un compte rendu dicté en quelques secondes." },
-    { icon: "chat", title: "Naturel", desc: "On parle comme à un collègue, mains libres." },
-    { icon: "check", title: "Complet", desc: "L'IA transcrit et fait ressortir l'essentiel." },
-  ],
-  demo: {
-    person: "Jeanne Martin",
-    author: "Sophie · auxiliaire de vie",
-    time: "9 h 12",
-    transcript:
-      "« Alors Jeanne a pris son petit-déj mais pas en entier, elle a eu des vertiges en se levant. Sinon elle avait le moral, on a parlé de sa fille qui vient dimanche. »",
-    summary: [
-      { icon: "check", text: "Petit-déjeuner pris en partie" },
-      { icon: "alert", text: "Vertiges au lever", vigilance: true },
-      { icon: "heart", text: "Moral : bon · visite de sa fille dimanche" },
-    ],
-    tags: ["Repas", "Vigilance · Vertiges", "Moral"],
-    shared: [
-      { who: "Coordination", what: "Vigilance ouverte · notifiée" },
-      { who: "Infirmier libéral", what: "Visible dans le carnet" },
-      { who: "Sa fille", what: "Des nouvelles de Jeanne" },
-    ],
-  },
-};
+} as const;
 
-// ─── TRAÇABILITÉ DU DIALOGUE ─────────────────────────────────
+// ─── LE FIL DE LA PERSONNE (traçabilité du dialogue) ─────────
+// Version compacte dans « Comment ça marche », version complète sur les pages Solutions.
 export const tracability = {
   id: "tracabilite",
   eyebrow: "TRAÇABILITÉ DU DIALOGUE",
   headline: "Chaque échange, tracé",
   highlight: "sur le tableau de bord de la personne.",
   subheadline:
-    "Comptes rendus vocaux, appels, SMS et e-mails arrivent sur une même ligne de temps. Personne n'a rien à recopier.",
+    "Transmissions vocales, appels, SMS et e-mails arrivent sur une même ligne de temps. Personne n'a rien à recopier.",
   bullets: [
     { title: "Un fil unique par personne", desc: "Équipe, intervenants extérieurs et proches sur le même fil." },
-    { title: "Qui a dit quoi, et quand", desc: "Un historique vérifiable, retrouvé en un clic." },
-    { title: "Un carnet de liaison commun", desc: "Même entre structures qui n'ont pas le même logiciel." },
+    { title: "Qui a dit quoi, et quand", desc: "Retrouvé en un clic." },
+    { title: "Un fil commun", desc: "Même entre structures qui n'ont pas le même logiciel." },
   ],
   card: {
     initials: "JM",
     name: "Jeanne Martin",
     meta: "84 ans · Aide au lever, repas, courses",
-    filters: ["Tout", "CR vocaux", "Appels", "SMS", "E-mails"],
+    filters: ["Tout", "Transmissions", "Appels", "SMS", "E-mails"],
     rows: [
-      { when: "Aujourd'hui 9 h 12", source: "CR vocal", who: "Sophie, auxiliaire", text: "Repas pris en partie. Vertiges au lever.", vigilance: true },
+      { when: "Aujourd'hui 9 h 12", source: "Transmission vocale", who: "Sophie, aide à domicile", text: "Repas pris en partie. Vertiges au lever.", vigilance: true },
       { when: "Hier 18 h 40", source: "Appel · Aircall", who: "Sa fille", text: "Résumé : demande un point sur la fatigue de sa mère." },
       { when: "Hier 14 h 05", source: "SMS", who: "Infirmier libéral", text: "Passage décalé à 16 h jeudi." },
       { when: "14 mars", source: "E-mail · Outlook", who: "Conseil départemental", text: "Renouvellement du plan d'aide APA." },
     ],
-    vigilance: { title: "Vertiges au lever", desc: "Ouverte il y a 2 h. Responsable de secteur notifiée." },
+    vigilance: { title: "Vertiges au lever", desc: "Ouverte il y a 2 h. Responsable de secteur prévenue." },
   },
 };
 

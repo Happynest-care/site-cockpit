@@ -3,9 +3,7 @@ import Hero from "@/components/Hero";
 import TrustedBy from "@/components/TrustedBy";
 import PourQui from "@/components/home/PourQui";
 import Pourquoi from "@/components/home/Pourquoi";
-import VocalDemo from "@/components/VocalDemo";
-import VideoSection from "@/components/VideoSection";
-import Traceability from "@/components/Traceability";
+import CommentCaMarche from "@/components/home/CommentCaMarche";
 import ModuleTabs from "@/components/ModuleTabs";
 import Options from "@/components/Options";
 import KeyFacts from "@/components/KeyFacts";
@@ -27,10 +25,9 @@ export default function Home() {
       <PourQui />
       {/* 3. Pourquoi */}
       <Pourquoi />
+      {/* 4. Comment ça marche */}
+      <CommentCaMarche />
       {/* Blocs encore à refondre */}
-      <VocalDemo />
-      <VideoSection />
-      <Traceability />
       <ModuleTabs />
       <Options />
       <KeyFacts />
