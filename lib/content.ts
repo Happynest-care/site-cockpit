@@ -57,9 +57,16 @@ export const nav = {
         {
           title: "Les modules",
           links: [
-            { label: "Connexion au DUI", href: "/#modules", desc: "Ventilé dans les bonnes observations" },
+            { label: "Connexion au DUI", href: "/#modules", desc: "Réconciliation avec le plan d'accompagnement" },
             { label: "Famille", href: "/#modules", desc: "Les proches rassurés" },
             { label: "Pilotage", href: "/#modules", desc: "L'essentiel par e-mail" },
+          ],
+        },
+        {
+          title: "Nos promesses",
+          links: [
+            { label: "Aucune ressaisie", href: "/#comment-ca-marche", desc: "Tout part de la voix" },
+            { label: "Correspondance HAS", href: "/#comment-ca-marche", desc: "Rattaché au référentiel d'évaluation" },
           ],
         },
       ],
@@ -317,13 +324,13 @@ export const modules = {
       tab: "Connexion au DUI",
       icon: "doc",
       eyebrow: "MODULE CONNEXION AU DUI",
-      title: "Chaque information à sa place dans le DUI.",
+      title: "La transmission, réconciliée avec votre DUI.",
       description:
-        "Cockpit ventile chaque transmission dans les observations utiles de votre DUI.",
+        "Cockpit reconnaît dans ce qui est dit les tâches prévues au plan d'accompagnement. Il les pointe, avec leur commentaire.",
       bullets: [
-        "Vie sociale, moral, souhaits : chaque élément classé",
+        "Les tâches prévues pointées à la voix, sans ressaisie",
+        "Chaque information ventilée dans la bonne observation",
         "En correspondance avec le référentiel HAS",
-        "Aucune ressaisie pour vos équipes",
       ],
       for: "Tous secteurs",
     },
@@ -403,6 +410,25 @@ export const keyFacts = {
   headline: "Simple pour le terrain,",
   highlight: "utile pour la direction.",
 };
+
+// ─── RÉCONCILIATION AVEC LE DUI (maquette du module « Connexion au DUI ») ───
+// La dictée est reconnue phrase par phrase ; chaque phrase pointe une tâche prévue au DUI.
+export const reconciliation = {
+  vocal: { qui: "Nadia, aide-soignante", ou: "Chambre 8", enCours: "Dictée en cours", fini: "Transmission rédigée" },
+  phrases: [
+    "M. Lefèvre a fait sa toilette au lavabo, de très bonne humeur.",
+    "Petit-déjeuner pris en entier, il a redemandé un café.",
+  ],
+  plan: { source: "Votre DUI", titre: "Plan d'accompagnement · M. Lefèvre · Matin" },
+  taches: [
+    { icon: "droplet", nom: "Aide à la toilette", phrase: 0, commentaire: "Au lavabo, de très bonne humeur." },
+    { icon: "cup", nom: "Petit-déjeuner", phrase: 1, commentaire: "Pris en entier, a redemandé un café." },
+    { icon: "walk", nom: "Marche accompagnée", phrase: null, commentaire: "" },
+  ],
+  fait: "Fait",
+  aFaire: "À faire",
+  final: "Réconcilié avec le DUI · correspondance HAS",
+} as const;
 
 // ─── PREUVES (accueil) ───────────────────────────────────────
 // Témoignages : data/temoignages.ts (affichés à partir de 3 validés).

@@ -33,8 +33,8 @@ export default function ModuleTabs({
   footnote?: string;
   /** Fond de la section */
   bg?: string;
-  /** Défilement automatique des onglets (ms par onglet), jusqu'au premier clic */
-  autoplay?: number;
+  /** Défilement automatique des onglets jusqu'au premier clic : ms par onglet, ou ms par clé d'onglet */
+  autoplay?: number | Partial<Record<string, number>>;
 }) {
   const tabs = useMemo(() => (only ? only.map((k) => modules.tabs.find((t) => t.key === k)!).filter(Boolean) : modules.tabs), [only]);
   const [active, setActive] = useState(tabs[0].key);
@@ -48,14 +48,15 @@ export default function ModuleTabs({
   const reduit = useReducedMotion();
   const [manuel, setManuel] = useState(false);
   const auto = !!autoplay && !manuel && !reduit;
+  const dureeOnglet = typeof autoplay === "number" ? autoplay : (autoplay?.[active] ?? 7000);
   useEffect(() => {
     if (!auto || !visible) return;
     const t = setTimeout(() => {
       const i = tabs.findIndex((x) => x.key === active);
       setActive(tabs[(i + 1) % tabs.length].key);
-    }, autoplay);
+    }, dureeOnglet);
     return () => clearTimeout(t);
-  }, [auto, visible, active, autoplay, tabs]);
+  }, [auto, visible, active, dureeOnglet, tabs]);
 
   return (
     <section ref={section} id={modules.id} className={`scroll-mt-24 py-20 sm:py-24 ${bg}`}>
@@ -86,7 +87,7 @@ export default function ModuleTabs({
                 <span
                   key={active}
                   className="absolute inset-x-3 bottom-1 h-0.5 origin-left animate-progress rounded-full bg-[#8DC63F]"
-                  style={{ animationDuration: `${autoplay}ms` }}
+                  style={{ animationDuration: `${dureeOnglet}ms` }}
                 />
               )}
             </button>

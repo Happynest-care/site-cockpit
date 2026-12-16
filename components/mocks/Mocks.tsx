@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Icon, { type IconName } from "../ui/Icon";
 import VoiceWaveform from "../ui/VoiceWaveform";
-import { comment } from "@/lib/content";
+import { comment, reconciliation } from "@/lib/content";
 import { useBoucle } from "../anim/useBoucle";
 import Dictee, { dureeDictee } from "../anim/Dictee";
 
@@ -449,6 +449,122 @@ export function DuiMock({ phase: phaseImposee }: { phase?: number } = {}) {
   );
 }
 
+// ─── Réconciliation avec le DUI ───────────────────────────────
+// Module « Connexion au DUI » : la dictée est reconnue phrase par phrase,
+// et chaque phrase pointe la tâche prévue au plan d'accompagnement du DUI, avec son commentaire.
+// Étapes : 0 phrase 1 dictée · 1 tâche 1 pointée · 2 phrase 2 dictée · 3 tâche 2 pointée · 4 réconcilié.
+const R = reconciliation;
+export const DUREES_RECONCILIATION = [
+  dureeDictee(R.phrases[0], 100) + 500,
+  1900,
+  dureeDictee(R.phrases[1], 100) + 500,
+  1900,
+  3400,
+] as const;
+
+export function ReconciliationMock() {
+  const { ref, phase } = useBoucle<HTMLDivElement>(DUREES_RECONCILIATION);
+  const dicte = phase === 0 || phase === 2;
+  // Une phrase est « reconnue » (surlignée) dès que sa tâche est pointée
+  const reconnue = (p: number) => phase >= (p === 0 ? 1 : 3);
+  const etatPhrase = (p: number): "vide" | "dicte" | "plein" =>
+    p === 0 ? (phase === 0 ? "dicte" : "plein") : phase < 2 ? "vide" : phase === 2 ? "dicte" : "plein";
+
+  return (
+    <div ref={ref} className="relative mx-auto w-full max-w-md" aria-hidden="true">
+      {/* La dictée */}
+      <div className="rounded-2xl bg-night p-4 text-white shadow-xl">
+        <div className="flex items-center gap-3">
+          <span
+            className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors duration-500 ${
+              dicte ? "bg-red-500" : "bg-[#8DC63F]"
+            }`}
+          >
+            {dicte && <span className="absolute inset-0 animate-ping rounded-full bg-red-500/50" />}
+            <Icon name={phase === 4 ? "check" : "mic"} className={`relative h-4 w-4 ${dicte ? "text-white" : "text-night"}`} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-xs font-bold">
+              {R.vocal.qui} · {R.vocal.ou}
+            </p>
+            <div className="h-[18px]">{dicte && <VoiceWaveform bars={20} height={18} className="justify-start" />}</div>
+          </div>
+          <span className={`text-[11px] font-semibold ${dicte ? "text-red-300" : "text-[#a8d660]"}`}>{phase === 4 ? R.vocal.fini : R.vocal.enCours}</span>
+        </div>
+        <p className="mt-3 min-h-[4.2rem] text-[13px] leading-relaxed text-white/85">
+          {R.phrases.map((ph, p) => (
+            <span
+              key={p}
+              className={`rounded px-0.5 transition-colors duration-500 [box-decoration-break:clone] ${reconnue(p) ? "bg-[#8DC63F]/30 text-white" : ""}`}
+            >
+              <Dictee key={etatPhrase(p)} texte={ph} etat={etatPhrase(p)} vitesse={100} />
+            </span>
+          ))}
+        </p>
+      </div>
+
+      {/* Le plan d'accompagnement du DUI */}
+      <div className="mt-3 rounded-2xl bg-white p-4 shadow-xl shadow-gray-900/10 ring-1 ring-gray-900/5">
+        <div className="flex items-center gap-2">
+          <span className="rounded-md bg-night px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">{R.plan.source}</span>
+          <p className="truncate text-xs font-bold text-gray-900">{R.plan.titre}</p>
+        </div>
+        <ul className="mt-3 space-y-2">
+          {R.taches.map((t) => {
+            const faite = t.phrase !== null && reconnue(t.phrase);
+            // Éclat au moment où la tâche est pointée
+            const eclat = (t.phrase === 0 && phase === 1) || (t.phrase === 1 && phase === 3);
+            return (
+              <li key={t.nom}>
+                <div
+                  className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 transition-all duration-500 ${
+                    faite ? "border-[#8DC63F] bg-brand-50/60" : "border-gray-100 bg-white"
+                  } ${eclat ? "ring-4 ring-[#8DC63F]/25" : ""}`}
+                >
+                  <span
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors duration-500 ${
+                      faite ? "bg-[#8DC63F] text-night" : "bg-gray-100 text-gray-500"
+                    }`}
+                  >
+                    <Icon name={t.icon as IconName} className="h-3.5 w-3.5" />
+                  </span>
+                  <span className="flex-1 text-sm font-semibold text-gray-900">{t.nom}</span>
+                  <motion.span
+                    key={faite ? "fait" : "afaire"}
+                    initial={faite ? { scale: 0.6, opacity: 0 } : false}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ type: "spring", stiffness: 420, damping: 18 }}
+                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                      faite ? "bg-[#8DC63F] text-night" : "border border-dashed border-gray-300 text-gray-500"
+                    }`}
+                  >
+                    {faite ? R.fait : R.aFaire}
+                  </motion.span>
+                </div>
+                {/* Commentaire repris de la dictée : sa place est réservée, la carte ne saute pas */}
+                {t.commentaire && (
+                  <p
+                    className={`px-3 pt-1 text-[11.5px] italic leading-snug text-gray-600 transition-opacity duration-500 ${faite ? "opacity-100" : "opacity-0"}`}
+                    style={{ transitionDelay: faite ? "250ms" : "0ms" }}
+                  >
+                    « {t.commentaire} »
+                  </p>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        <p
+          className={`mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-brand-800 transition-opacity duration-500 ${phase === 4 ? "opacity-100" : "opacity-0"}`}
+        >
+          <Icon name="shield" className="h-3.5 w-3.5 text-brand-600" />
+          {R.final}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export function Notif({
   icon,
   title,
@@ -478,7 +594,7 @@ export function Notif({
 }
 
 export const moduleMocks: Record<string, () => JSX.Element> = {
-  dui: () => <DuiMock />,
+  dui: ReconciliationMock,
   proches: FamilyMock,
   synthese: SynthesisMock,
   plans: ActionPlanMock,

@@ -28,9 +28,26 @@ type IconName =
   | "chart"
   | "alert"
   | "mail"
-  | "qr";
+  | "qr"
+  | "droplet"
+  | "cup"
+  | "walk";
 
 const paths: Record<IconName, React.ReactNode> = {
+  // Toilette, repas, marche : tâches du plan d'accompagnement (maquette de réconciliation DUI)
+  droplet: <path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" />,
+  cup: (
+    <>
+      <path d="M4 9h12v4a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6z" />
+      <path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3" />
+    </>
+  ),
+  walk: (
+    <>
+      <circle cx="13" cy="4.5" r="1.8" />
+      <path d="M10 21l1.5-6.5L14 17v4M8 12.5l2.5-4.5h3l2 3.5 2.5 1M11.5 14.5l1-6.5" />
+    </>
+  ),
   home: <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />,
   building: (
     <>
