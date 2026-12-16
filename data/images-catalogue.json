@@ -24,39 +24,9 @@
     "alt": "Un jeune homme et une éducatrice plantent des tomates dans le potager du foyer.",
     "maxKo": 150
   },
-  "pourquoi-personne": {
-    "ratio": "4:5",
-    "alt": "Une dame âgée montre un album photo à un professionnel qui l'écoute.",
-    "maxKo": 150
-  },
-  "pourquoi-equipe": {
-    "ratio": "4:5",
-    "alt": "Deux collègues échangent au moment du changement d'équipe.",
-    "maxKo": 150
-  },
   "module-famille": {
     "ratio": "4:5",
     "alt": "Une femme lit des nouvelles de sa mère sur son téléphone et sourit.",
-    "maxKo": 150
-  },
-  "pourquoi-direction": {
-    "ratio": "4:5",
-    "alt": "Une directrice salue une résidente dans la salle commune.",
-    "maxKo": 150
-  },
-  "comment-qr-porte": {
-    "ratio": "1:1",
-    "alt": "Un professionnel scanne le QR code posé à l'entrée du logement.",
-    "maxKo": 150
-  },
-  "comment-dictee": {
-    "ratio": "1:1",
-    "alt": "En quittant le logement, un intervenant raconte à voix haute ce qu'il vient de vivre avec la personne.",
-    "maxKo": 150
-  },
-  "comment-briefing": {
-    "ratio": "1:1",
-    "alt": "Avant de commencer, une professionnelle écoute le résumé audio des derniers échanges.",
     "maxKo": 150
   }
 }

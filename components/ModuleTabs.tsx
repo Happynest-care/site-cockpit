@@ -71,7 +71,7 @@ export default function ModuleTabs({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.35 }}
-            className="mt-10 grid items-center gap-12 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-gray-900/5 sm:p-10 lg:grid-cols-2"
+            className="mt-10 grid grid-cols-1 items-center gap-12 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-gray-900/5 sm:p-10 lg:grid-cols-2"
           >
             <div>
               <div className="flex flex-wrap items-center gap-2">

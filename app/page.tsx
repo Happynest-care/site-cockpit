@@ -2,7 +2,6 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import TrustedBy from "@/components/TrustedBy";
 import PourQui from "@/components/home/PourQui";
-import Pourquoi from "@/components/home/Pourquoi";
 import CommentCaMarche from "@/components/home/CommentCaMarche";
 import ModuleTabs from "@/components/ModuleTabs";
 import Preuves from "@/components/home/Preuves";
@@ -10,9 +9,8 @@ import Confiance from "@/components/home/Confiance";
 import Faq from "@/components/Faq";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
-import { modules } from "@/lib/content";
 
-// Page d'accueil : 8 blocs (voir docs/plan-refonte.md).
+// Page d'accueil : 8 blocs. Lieux de vie en avant ; l'envoi vers le logiciel métier juste après le haut de page.
 // Fonds alternés blanc / vert très clair ; la démo en vert nuit.
 export default function Home() {
   return (
@@ -21,24 +19,17 @@ export default function Home() {
       {/* 1. Haut de page et logos */}
       <Hero />
       <TrustedBy />
-      {/* 2. Pour qui */}
-      <PourQui />
-      {/* 3. Pourquoi */}
-      <Pourquoi />
-      {/* 4. Comment ça marche */}
+      {/* 2. Comment ça marche : du vocal au logiciel métier */}
       <CommentCaMarche />
-      {/* 5. Modules : Points de vigilance (plans d'action inclus), Famille, Pilotage */}
-      <ModuleTabs
-        only={["vigilance", "proches", "synthese"]}
-        photos={{ proches: "module-famille" }}
-        footnote={modules.footnote}
-        bg="bg-white"
-      />
-      {/* 6. Preuves : témoignages (dès 3 validés) et chiffres sourcés */}
+      {/* 3. Pour qui : lieux de vie d'abord, domicile en dernier */}
+      <PourQui />
+      {/* 4. Modules */}
+      <ModuleTabs only={["vigilance", "proches", "technique", "synthese"]} photos={{ proches: "module-famille" }} />
+      {/* 5. Preuves : témoignages (dès 3 validés) et chiffres sourcés */}
       <Preuves />
-      {/* 7. Confiance : données, intégrations, déploiement */}
+      {/* 6. Confiance : données et déploiement */}
       <Confiance />
-      {/* 8. FAQ (blanc) et démo (vert nuit) */}
+      {/* 7. FAQ (blanc) et 8. rappel (vert nuit) */}
       <Faq bg="bg-white" />
       <FinalCTA />
       <Footer />

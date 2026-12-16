@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { confiance, integrations } from "@/lib/content";
+import { confiance } from "@/lib/content";
 import Icon from "../ui/Icon";
 
 function Colonne({
@@ -8,7 +8,7 @@ function Colonne({
   children,
   className = "",
 }: {
-  icon: "shield" | "grid" | "calendar";
+  icon: "shield" | "calendar";
   title: string;
   children: React.ReactNode;
   className?: string;
@@ -26,11 +26,10 @@ function Colonne({
 
 export default function Confiance() {
   const d = confiance.donnees;
-  const o = confiance.outils;
   const p = confiance.deploiement;
   return (
     <section id={confiance.id} className="scroll-mt-24 bg-brand-50/60 py-16 sm:py-20">
-      <div className="mx-auto grid max-w-6xl gap-4 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-8">
+      <div className="mx-auto grid max-w-6xl gap-4 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
         <Colonne icon="shield" title={d.title}>
           <ul className="space-y-2.5">
             {d.items.map((it) => (
@@ -52,27 +51,8 @@ export default function Confiance() {
           </div>
         </Colonne>
 
-        <Colonne icon="grid" title={o.title}>
-          <ul className="grid grid-cols-3 gap-2">
-            {integrations.logos.map((l) => (
-              <li key={l.name} className="flex h-14 items-center justify-center rounded-xl bg-gray-50 p-2.5">
-                <div className="relative h-7 w-full opacity-80 grayscale">
-                  <Image src={l.src} alt={l.name} fill className="object-contain" sizes="90px" />
-                </div>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 text-sm text-gray-700">
-            {o.note}{" "}
-            <a href="#contact" className="whitespace-nowrap font-semibold text-brand-700 hover:underline">
-              Contactez-nous →
-            </a>
-          </p>
-        </Colonne>
-
-        <Colonne icon="calendar" title={p.title} className="md:col-span-2 lg:col-span-1">
-          <p className="text-sm text-gray-700">{p.intro}</p>
-          <ol className="mt-4 space-y-3">
+        <Colonne icon="calendar" title={p.title}>
+          <ol className="space-y-3">
             {p.steps.map((s, i) => (
               <li key={s} className="flex items-start gap-3 text-sm text-gray-700">
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-bold text-brand-700">
@@ -82,7 +62,6 @@ export default function Confiance() {
               </li>
             ))}
           </ol>
-          <p className="mt-5 inline-block rounded-full bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-800">{p.note}</p>
         </Colonne>
       </div>
     </section>

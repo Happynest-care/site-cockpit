@@ -9,9 +9,9 @@ export const siteConfig = {
   name: "Cockpit",
   brand: "SAHANEST",
   fullName: "Cockpit",
-  tagline: "Les transmissions à la voix, pour tous ceux qui accompagnent",
+  tagline: "La transmission vocale, envoyée dans votre logiciel métier",
   description:
-    "Un message vocal devient une transmission partagée avec l'équipe, les intervenants et les proches. Domicile, résidences, grand âge, handicap. HDS.",
+    "Résidences seniors, habitat inclusif, grand âge, handicap : un message vocal devient une transmission envoyée dans votre logiciel métier. Hébergement HDS.",
   url: "https://cockpit-care.com",
   // Recadrage 1200 × 630 de hero-quotidien, produit par npm run images
   ogImage: "/og-cockpit.jpg",
@@ -28,13 +28,18 @@ export const nav = {
       label: "Solutions",
       columns: [
         {
-          title: "Par structure",
+          title: "Lieux de vie",
+          links: [
+            { label: "Résidences seniors et habitat inclusif", href: "/lieux-de-vie", desc: "Résidences services · Habitats inclusifs", icon: "building" },
+            { label: "Établissements grand âge", href: "/#pour-qui-grand-age", desc: "EHPAD · Résidences autonomie", icon: "heart" },
+            { label: "Handicap", href: "/#pour-qui-handicap", desc: "MAS · FAM · Foyers · SAVS · SAMSAH", icon: "users" },
+          ],
+        },
+        {
+          title: "Domicile",
           links: [
             { label: "Aide à domicile", href: "/aide-a-domicile", desc: "SAAD · SAD aide", icon: "home" },
             { label: "Soins à domicile", href: "/soins-a-domicile", desc: "SSIAD · SAD", icon: "stethoscope" },
-            { label: "Lieux de vie", href: "/lieux-de-vie", desc: "Résidences seniors · Habitats inclusifs", icon: "building" },
-            { label: "Établissements grand âge", href: "/#pour-qui-grand-age", desc: "EHPAD · Résidences autonomie", icon: "heart" },
-            { label: "Handicap", href: "/#pour-qui-handicap", desc: "MAS · FAM · Foyers · SAVS · SAMSAH", icon: "users" },
           ],
         },
       ],
@@ -45,8 +50,8 @@ export const nav = {
         {
           title: "Le cœur",
           links: [
-            { label: "Comment ça marche", href: "/#comment-ca-marche", desc: "Un QR code, la voix fait le reste" },
-            { label: "Le fil de la personne", href: "/#comment-ca-marche", desc: "Un fil unique par personne" },
+            { label: "Comment ça marche", href: "/#comment-ca-marche", desc: "Scanner, parler, c'est envoyé" },
+            { label: "Votre logiciel métier", href: "/#comment-ca-marche", desc: "Les transmissions arrivent dedans" },
           ],
         },
         {
@@ -54,10 +59,8 @@ export const nav = {
           links: [
             { label: "Points de vigilance", href: "/#modules", desc: "Chute, fatigue, refus de soins" },
             { label: "Famille", href: "/#modules", desc: "Les proches rassurés" },
+            { label: "Gestion technique", href: "/#modules", desc: "Les pannes suivies" },
             { label: "Pilotage", href: "/#modules", desc: "L'essentiel par e-mail" },
-            { label: "Évaluation HAS", href: "/#pourquoi", desc: "Le parcours déjà retracé" },
-            { label: "Plans d'action", href: "/#modules", desc: "Du signal à la clôture" },
-            { label: "Gestion technique", href: "/#modules", desc: "Les pannes suivies (lieux de vie)" },
           ],
         },
       ],
@@ -80,28 +83,29 @@ export const nav = {
   ],
 };
 
+
 // ─── HERO ────────────────────────────────────────────────────
 export const hero = {
-  eyebrow: "TRANSMISSIONS VOCALES",
-  headline: "Moins d'écran.",
-  highlight: "Plus de présence.",
-  subheadline:
-    "Un message vocal suffit. Cockpit en fait une transmission claire, partagée avec l'équipe et les proches.",
+  eyebrow: "POUR LES LIEUX DE VIE",
+  headline: "Dites-le une fois.",
+  highlight: "C'est dans votre logiciel.",
+  subheadline: "Un QR code, un message vocal. La transmission arrive rédigée dans votre logiciel métier.",
   cta: { primary: "Demander une démo", secondary: "Être rappelé" },
-  structuresLabel: "Pour les structures de l'accompagnement :",
-  // Chaque puce ouvre l'onglet correspondant du bloc « Pour qui »
+  structuresLabel: "Pour :",
+  // Chaque puce ouvre l'onglet correspondant du bloc « Pour qui ». Lieux de vie d'abord.
   structures: [
-    { label: "Domicile", href: "#pour-qui-domicile" },
     { label: "Résidences seniors", href: "#pour-qui-residences" },
     { label: "Habitat inclusif", href: "#pour-qui-residences" },
     { label: "Établissements grand âge", href: "#pour-qui-grand-age" },
     { label: "Handicap", href: "#pour-qui-handicap" },
+    { label: "Domicile", href: "#pour-qui-domicile" },
   ],
   cards: {
-    voice: { title: "Transmission vocale · Mme Martin", sub: "Partagée automatiquement" },
-    shared: "Partagée à l'équipe et aux proches",
+    voice: { title: "Transmission vocale · Mme Martin", sub: "Rédigée automatiquement" },
+    shared: "Envoyée dans votre logiciel métier",
   },
 };
+
 
 // ─── LOGOS ───────────────────────────────────────────────────
 // Les logos sont dans data/clients.ts (avec leur source).
@@ -128,53 +132,27 @@ export const video = {
 export const pourQui = {
   id: "pour-qui",
   eyebrow: "POUR QUI",
-  headline: "Une même façon de transmettre,",
-  highlight: "adaptée à votre structure.",
-  subheadline:
-    "À domicile, en résidence ou en établissement : autour de chaque personne, beaucoup de monde à coordonner. Cockpit relie tout ce monde, sans imposer un logiciel à chacun.",
+  headline: "Une transmission.",
+  highlight: "Tous vos lieux de vie.",
+  // Lieux de vie d'abord ; le domicile en dernier
   tabs: [
-    {
-      id: "pour-qui-domicile",
-      label: "Domicile",
-      sub: "SAD (aide et soins)",
-      icon: "home",
-      photo: "pourqui-domicile",
-      title: "Ce qui se dit au domicile, enfin partagé.",
-      text: "Vos intervenants voient tout, mais n'ont ni le temps ni l'outil pour l'écrire. Cockpit recueille leurs transmissions, vos appels et vos e-mails dans le suivi de chaque personne.",
-      bullets: [
-        "Une transmission vocale en moins d'une minute, sur place",
-        "Appels, SMS et e-mails rattachés à la bonne personne",
-        "Les éléments utiles à l'évaluation HAS rangés au fil de l'eau",
-      ],
-      metiers: ["Aides à domicile", "Aides-soignants", "Infirmiers", "Responsables de secteur", "Coordination", "Kinés", "Médecins"],
-      card: {
-        author: "Sophie, aide à domicile",
-        time: "aujourd'hui, 9 h 12",
-        text: "Jeanne a pris son petit-déjeuner en partie. Vertiges au lever, à surveiller. Elle a le moral : sa fille vient dimanche.",
-        tags: ["Repas · En partie", "Vigilance · Vertiges", "Moral · Bon"],
-      },
-      cta: { label: "Cockpit pour le domicile", href: "/aide-a-domicile" },
-      secondary: { label: "Soins à domicile", href: "/soins-a-domicile" },
-    },
     {
       id: "pour-qui-residences",
       label: "Résidences seniors",
       sub: "Habitat inclusif",
       icon: "building",
       photo: "pourqui-residence",
-      title: "Chaque habitant suivi, chaque proche rassuré.",
-      text: "Équipe de la résidence, intervenants extérieurs et familles partagent le même fil. Les envies, les habitudes, les petits signaux et les pannes du logement remontent à la voix et sont suivis jusqu'au bout.",
+      title: "Chaque habitant suivi. Chaque famille rassurée.",
       bullets: [
-        "Le lien avec les intervenants extérieurs, sans application ni compte",
-        "La vie sociale et les animations partagées avec les familles, avec l'accord de la personne",
-        "La gestion technique par QR code, logement par logement",
+        "Les intervenants extérieurs transmettent, sans compte",
+        "Les familles reçoivent des nouvelles, avec accord",
+        "Les pannes dites à la voix, suivies jusqu'au bout",
       ],
-      metiers: ["Accueil", "Animation", "Coordination", "Animateurs de vie sociale et partagée", "Intervenants extérieurs"],
       card: {
         author: "Claire, animatrice",
         time: "aujourd'hui, 16 h 30",
-        text: "Belle journée pour Simone. Elle a participé à l'atelier cuisine et a beaucoup ri avec ses voisines. Elle aimerait refaire une tarte la semaine prochaine.",
-        tags: ["Vie sociale · Atelier cuisine", "Moral · Au beau fixe", "Envie · Refaire une tarte"],
+        text: "Simone a adoré l'atelier cuisine. Très bon moral. Elle veut refaire une tarte la semaine prochaine.",
+        tags: ["Vie sociale", "Moral · Très bon"],
       },
       cta: { label: "Cockpit pour les lieux de vie", href: "/lieux-de-vie" },
     },
@@ -184,19 +162,17 @@ export const pourQui = {
       sub: "EHPAD, résidences autonomie",
       icon: "heart",
       photo: "pourqui-grand-age",
-      title: "Du matin à la nuit, rien ne se perd entre les équipes.",
-      text: "Aides-soignants, animation, veilleurs de nuit, intervenants extérieurs : chacun dépose ce qu'il a vu, à la voix. L'équipe suivante sait ce qui compte pour le résident, pas seulement ce qui a été fait.",
+      title: "Jour, nuit : rien ne se perd entre les équipes.",
       bullets: [
-        "Des transmissions entre équipes de jour et de nuit, sans ressaisie",
-        "Les intervenants extérieurs dans la boucle, sans compte à créer",
-        "Les familles informées de la vie de leur proche, avec son accord",
+        "Les transmissions de nuit, prêtes pour l'équipe du matin",
+        "Envoyées dans votre logiciel métier, sans ressaisie",
+        "Les familles informées, avec l'accord du résident",
       ],
-      metiers: ["Aides-soignants", "Infirmiers", "Animation", "Veilleurs de nuit", "Agents de service", "Kinés", "Médecins coordonnateurs"],
       card: {
         author: "Nadia, aide-soignante de nuit",
         time: "3 h 10",
-        text: "M. Lefèvre a mal dormi et a demandé sa fille. Il s'est rendormi après une tisane. À rassurer ce matin : il aime qu'on lui parle de son jardin.",
-        tags: ["Sommeil · Agité", "Moral · À surveiller", "Habitude · Parler de son jardin"],
+        text: "M. Lefèvre a mal dormi. Rendormi après une tisane. Lui parler de son jardin ce matin.",
+        tags: ["Sommeil · Agité", "À surveiller"],
       },
       cta: null,
     },
@@ -207,52 +183,72 @@ export const pourQui = {
       icon: "users",
       photo: "pourqui-handicap",
       title: "Les progrès de chacun, vus par toute l'équipe.",
-      text: "Éducateurs, AES, moniteurs-éducateurs, veilleurs, familles et représentants légaux : chacun partage ce qu'il observe, à la voix. Le projet personnalisé s'appuie sur la vie réelle de la personne.",
       bullets: [
-        "Les observations du quotidien regroupées dans le suivi de la personne",
-        "Un historique utile pour préparer le bilan du projet personnalisé",
-        "Familles et représentants légaux informés, dans le respect de ce que la personne accepte de partager",
+        "Les observations du quotidien dans le suivi de la personne",
+        "Un historique prêt pour le bilan du projet personnalisé",
+        "Familles et représentants légaux informés, avec accord",
       ],
-      metiers: ["Éducateurs spécialisés", "AES", "Moniteurs-éducateurs", "Veilleurs de nuit", "Chefs de service", "Familles et représentants légaux"],
       card: {
         author: "Thomas, éducateur",
         time: "aujourd'hui, 11 h 05",
-        text: "Karim est allé seul à la boulangerie ce matin, pour la première fois. Il était très fier. À valoriser au prochain point sur son projet.",
-        tags: ["Autonomie · Progrès", "Moral · Très bon", "Projet personnalisé · À noter"],
+        text: "Karim est allé seul à la boulangerie, pour la première fois. Très fier. À valoriser au prochain point.",
+        tags: ["Autonomie · Progrès", "Projet personnalisé"],
       },
       cta: null,
     },
+    {
+      id: "pour-qui-domicile",
+      label: "Domicile",
+      sub: "SAAD, SSIAD, SAD",
+      icon: "home",
+      photo: "pourqui-domicile",
+      title: "Ce qui se dit au domicile, enfin partagé.",
+      bullets: [
+        "Une transmission vocale sur place, en moins d'une minute",
+        "Appels, SMS et e-mails rattachés à la bonne personne",
+        "Rien à changer dans votre logiciel métier",
+      ],
+      card: {
+        author: "Sophie, aide à domicile",
+        time: "aujourd'hui, 9 h 12",
+        text: "Jeanne a peu mangé. Vertiges au lever, à surveiller. Bon moral : sa fille vient dimanche.",
+        tags: ["Vigilance · Vertiges", "Moral · Bon"],
+      },
+      cta: { label: "Cockpit pour le domicile", href: "/aide-a-domicile" },
+      secondary: { label: "Soins à domicile", href: "/soins-a-domicile" },
+    },
   ],
 } as const;
+
 
 // ─── COMMENT ÇA MARCHE (3 étapes) ────────────────────────────
 export const comment = {
   id: "comment-ca-marche",
   eyebrow: "COMMENT ÇA MARCHE",
-  headline: "Chacun parle.",
-  highlight: "Tout le monde sait.",
-  subheadline: "Un QR code à l'entrée du logement ou de la chambre. Aucune application à installer, aucun compte à créer.",
+  headline: "Du vocal à votre logiciel métier.",
+  highlight: "Sans rien ressaisir.",
   steps: [
-    {
-      n: "01",
-      title: "On scanne le QR code",
-      desc: "À l'entrée du logement ou de la chambre. Ouvert à tous les intervenants, quelle que soit leur structure.",
-      photo: "comment-qr-porte",
-    },
-    {
-      n: "02",
-      title: "On raconte, comme à un collègue",
-      desc: "Moins d'une minute, à voix haute. Cockpit rédige la transmission, fait ressortir l'essentiel et repère les points de vigilance.",
-      photo: "comment-dictee",
-    },
-    {
-      n: "03",
-      title: "Tout le monde est informé",
-      desc: "Collègues, coordination et proches (avec l'accord de la personne) reçoivent la bonne information. Avant d'intervenir, chacun peut écouter un résumé audio des derniers échanges.",
-      photo: "comment-briefing",
-    },
+    { n: "01", icon: "qr", title: "Scanner", desc: "Le QR code de la chambre ou du logement." },
+    { n: "02", icon: "mic", title: "Parler", desc: "Moins d'une minute. Aucune application, aucun compte." },
+    { n: "03", icon: "check", title: "C'est envoyé", desc: "Rédigé, classé et envoyé dans votre logiciel métier." },
   ],
+  partage: ["L'équipe", "Les intervenants extérieurs", "Les proches, avec accord"],
+  // Maquette : ce que montre le logiciel métier à l'arrivée
+  maquette: {
+    vocal: { qui: "Claire, animatrice", ou: "Logement 12", duree: "0:42" },
+    logiciel: "Votre logiciel métier",
+    personne: "Mme Simone Bernard",
+    ligne: {
+      when: "Aujourd'hui, 16 h 32",
+      who: "Claire, animatrice",
+      text: "A participé à l'atelier cuisine. Très bon moral. Souhaite refaire une tarte la semaine prochaine.",
+      badge: "Reçu de Cockpit",
+    },
+  },
+  logosTitre: "Déjà connecté à",
+  note: "Votre logiciel n'est pas dans la liste ? Parlons-en.",
 } as const;
+
 
 // ─── LE FIL DE LA PERSONNE (traçabilité du dialogue) ─────────
 // Version compacte dans « Comment ça marche », version complète sur les pages Solutions.
@@ -287,23 +283,22 @@ export const tracability = {
 export const modules = {
   id: "modules",
   eyebrow: "LES MODULES",
-  headline: "Une information captée,",
-  highlight: "qui travaille pour vous.",
-  subheadline: "Activez les modules utiles à votre structure. Ils partagent tous le même fil.",
-  footnote: "Aussi disponible : la gestion technique des logements, avec les pannes signalées à la voix et suivies jusqu'à la réparation.",
+  headline: "Ce que Cockpit fait",
+  highlight: "de chaque transmission.",
+  subheadline: "",
   tabs: [
     {
       key: "vigilance",
       tab: "Points de vigilance",
       icon: "alert",
       eyebrow: "MODULE POINTS DE VIGILANCE",
-      title: "Un point d'attention signalé, suivi jusqu'à sa clôture.",
+      title: "Un signal repéré. Le responsable prévenu.",
       description:
-        "L'intervenant raconte ce qu'il a vu. Cockpit repère ce qui mérite une attention (chute, fatigue, refus de soins…) et prévient le responsable tout de suite.",
+        "Chute, fatigue, refus de soins : Cockpit le repère dans la transmission et alerte aussitôt.",
       bullets: [
-        "Repéré automatiquement dans la transmission",
-        "Responsable prévenu, plan d'action suivi jusqu'à sa clôture",
-        "Les équipes cochent elles-mêmes les actions réalisées, le suivi se met à jour tout seul",
+        "Repéré automatiquement",
+        "Plan d'action suivi jusqu'à sa clôture",
+        "Les équipes cochent les actions faites",
       ],
       for: "Tous secteurs",
     },
@@ -312,13 +307,13 @@ export const modules = {
       tab: "Famille",
       icon: "family",
       eyebrow: "MODULE FAMILLE",
-      title: "Le travail de vos équipes, enfin visible par les proches.",
+      title: "Les familles rassurées, sans appeler.",
       description:
-        "Après chaque moment passé avec la personne, ses proches reçoivent des nouvelles, avec son accord : « Repas pris avec appétit », « Un moment de discussion agréable ».",
+        "Après chaque échange, les proches reçoivent des nouvelles, avec l'accord de la personne.",
       bullets: [
-        "Des nouvelles après chaque échange, sans avoir à appeler la structure",
-        "Un résumé audio des derniers échanges, même à distance",
-        "Ils réagissent depuis leur téléphone, l'échange reste tracé",
+        "Des nouvelles après chaque échange",
+        "Un résumé audio, même à distance",
+        "Leurs réponses restent tracées",
       ],
       for: "Tous secteurs",
     },
@@ -327,13 +322,13 @@ export const modules = {
       tab: "Pilotage",
       icon: "chart",
       eyebrow: "MODULE PILOTAGE",
-      title: "Ce que la direction reçoit, sans se connecter.",
+      title: "La direction informée, sans se connecter.",
       description:
-        "Cockpit analyse chaque transmission, repère les points d'attention et dégage les tendances : humeur, activité. Vos équipes se concentrent sur les bonnes personnes, au bon moment.",
+        "Vigilances, humeur, activité : l'essentiel arrive par e-mail.",
       bullets: [
-        "Par e-mail, au rythme choisi : quotidien, hebdomadaire ou mensuel",
-        "Vigilances ouvertes depuis plus de 48 h, personnes accompagnées sans transmission",
-        "Un PDF joint, archivable et transmissible à un financeur",
+        "Quotidien, hebdomadaire ou mensuel",
+        "Les vigilances ouvertes depuis plus de 48 h",
+        "Un PDF prêt à transmettre au financeur",
       ],
       for: "Tous secteurs",
     },
@@ -342,9 +337,9 @@ export const modules = {
       tab: "Plans d'action",
       icon: "grid",
       eyebrow: "PLANS D'ACTION",
-      title: "Du signal au plan d'action, sans rien perdre.",
+      title: "Du signal au plan d'action.",
       description:
-        "Cockpit croise les signaux du terrain et des proches, puis propose un plan. Le responsable valide.",
+        "Cockpit croise les signaux et propose un plan. Le responsable valide.",
       bullets: [
         "Cockpit propose, le responsable valide",
         "Chaque action attribuée et datée",
@@ -357,13 +352,13 @@ export const modules = {
       tab: "Gestion technique",
       icon: "wrench",
       eyebrow: "MODULE GESTION TECHNIQUE",
-      title: "Un signalement vocal, suivi jusqu'à la résolution.",
+      title: "Une panne dite. Une panne suivie.",
       description:
-        "L'équipe scanne le QR code du logement ou des espaces partagés, décrit le problème à voix haute. Cockpit crée la demande et la suit.",
+        "On scanne le QR code du logement et on décrit le problème. Cockpit crée la demande.",
       bullets: [
-        "Fuite, éclairage, volet, chauffage, ascenseur…",
-        "Demande créée, attribuée et suivie jusqu'à sa clôture",
-        "Un historique par logement, consultable en un clic",
+        "Fuite, éclairage, chauffage, ascenseur…",
+        "Demande attribuée, suivie jusqu'à la clôture",
+        "Un historique par logement",
       ],
       for: "Lieux de vie",
     },
@@ -406,48 +401,6 @@ export const preuves = {
   eyebrow: "ILS L'UTILISENT AU QUOTIDIEN",
   headline: "Ce qu'en disent les équipes.",
 };
-
-// ─── POURQUOI (4 enjeux) ─────────────────────────────────────
-// Le 4e enjeu affiche la frise compacte de « proof » ci-dessous.
-export const pourquoi = {
-  id: "pourquoi",
-  eyebrow: "POURQUOI C'EST IMPORTANT",
-  headline: "Quand l'information circule,",
-  highlight: "l'accompagnement change.",
-  subheadline:
-    "Ce qu'un professionnel remarque en cinq minutes peut changer la journée d'une personne. Encore faut-il que ça arrive à ceux qui en ont besoin.",
-  enjeux: [
-    {
-      key: "personne",
-      icon: "heart",
-      title: "La personne mieux connue",
-      text: "Ses habitudes, ses envies, son moral : ce qui compte pour elle est connu de tous ceux qui l'accompagnent, pas seulement de celui qui était là.",
-      photo: "pourquoi-personne",
-    },
-    {
-      key: "equipe",
-      icon: "users",
-      title: "Des équipes reconnues",
-      text: "Ce que les professionnels font et remarquent devient visible. Moins d'écrits en fin de journée, plus de temps auprès des personnes.",
-      photo: "pourquoi-equipe",
-    },
-    {
-      key: "proches",
-      icon: "family",
-      title: "Des proches rassurés",
-      text: "Les familles reçoivent des nouvelles, avec l'accord de la personne. Les échanges s'appuient sur des faits.",
-      photo: "module-famille",
-    },
-    {
-      key: "direction",
-      icon: "shield",
-      title: "Une direction sereine",
-      text: "Un point de vigilance signalé est suivi jusqu'à sa clôture. Dans les établissements et services médico-sociaux, le jour de l'évaluation HAS, le parcours de la personne est déjà retracé.",
-      photo: "pourquoi-direction",
-      frise: true,
-    },
-  ],
-} as const;
 
 // ─── PREUVE ET ÉVALUATION ────────────────────────────────────
 export const proof = {
@@ -543,28 +496,18 @@ export const confiance = {
   id: "confiance",
   donnees: {
     title: "Vos données restent en France",
-    items: [
-      "Hébergement certifié HDS",
-      "Conforme RGPD",
-      "Données stockées et traitées en France",
-      "La personne décide de ce qui est partagé avec ses proches",
-    ],
-  },
-  outils: {
-    title: "Connecté à vos outils, pas à leur place",
-    note: "Un autre logiciel ? Parlons-en.",
+    items: ["Hébergement certifié HDS", "Conforme RGPD", "La personne décide de ce qui est partagé"],
   },
   deploiement: {
     title: "Opérationnel en deux heures",
-    intro: "Ni migration, ni double saisie, ni formation.",
     steps: [
-      "Vous nous transmettez vos équipes et les personnes accompagnées.",
-      "Nous envoyons les QR codes personnalisés.",
-      "Vos équipes l'utilisent tout de suite.",
+      "Vous nous envoyez la liste des équipes et des personnes accompagnées.",
+      "Nous envoyons les QR codes.",
+      "Vos équipes s'en servent tout de suite. Sans formation.",
     ],
-    note: "S'ajoute à votre logiciel métier",
   },
 };
+
 
 // ─── FAQ (accueil) ───────────────────────────────────────────
 export const homeFaq = {
@@ -574,37 +517,33 @@ export const homeFaq = {
   highlight: "nos réponses.",
   items: [
     {
-      q: "Faut-il changer de logiciel métier pour utiliser Cockpit ?",
-      a: "Non. Vos plannings, votre facturation et votre dossier restent là où ils sont. Cockpit capte ce qu'ils ne voient pas : ce qui se dit au domicile, dans le logement ou dans la chambre, les appels, les SMS et les e-mails.",
+      q: "Les transmissions arrivent-elles dans notre logiciel métier ?",
+      a: "Oui. Cockpit envoie chaque transmission dans votre logiciel métier, dans le dossier de la personne. Personne ne ressaisit rien.",
     },
     {
-      q: "Nos professionnels sont peu à l'aise avec le numérique. Comment font-ils ?",
-      a: "Ils n'ont aucune application à installer ni compte à créer. Ils scannent le QR code avec leur téléphone, racontent à voix haute ce qu'ils ont vécu avec la personne, et c'est terminé. Cockpit rédige la transmission.",
+      q: "Nos équipes sont peu à l'aise avec le numérique. Comment font-elles ?",
+      a: "Aucune application, aucun compte. Elles scannent le QR code et parlent. C'est tout.",
     },
     {
-      q: "Les intervenants extérieurs peuvent-ils l'utiliser ?",
-      a: "Oui, c'est tout l'intérêt. Infirmiers libéraux, kinés, SAAD, SSIAD, SAVS ou bénévoles : chacun transmet de la même façon, quelle que soit sa structure. Le fil de la personne devient commun.",
-    },
-    {
-      q: "Que voient exactement les proches ?",
-      a: "Uniquement ce que la personne accepte de partager. Les proches reçoivent des nouvelles après chaque échange, écoutent un résumé audio et réagissent depuis leur téléphone. L'échange reste tracé.",
+      q: "Les intervenants extérieurs peuvent-ils transmettre ?",
+      a: "Oui. Infirmiers libéraux, kinés, services à domicile, bénévoles : même QR code, même fil.",
     },
     {
       q: "Que se passe-t-il si l'IA comprend mal ?",
-      a: "La transmission est rédigée à partir de l'enregistrement, qui reste consultable. Les plans d'action ne sont jamais publiés sans la validation d'un responsable : l'humain reste dans la boucle.",
+      a: "L'enregistrement reste consultable. Aucun plan d'action ne part sans la validation d'un responsable.",
     },
     {
       q: "Combien coûte Cockpit ?",
-      // Réponse reprise de /faq, sans la mention de la phase pilote — à valider
-      a: "Cockpit fonctionne sur abonnement mensuel, sans engagement de longue durée. Le tarif dépend du périmètre déployé et du nombre d'utilisateurs actifs. Demandez une démo : nous vous adressons une proposition adaptée à votre structure.",
+      a: "Un abonnement mensuel, sans engagement de longue durée. Le tarif dépend du périmètre et du nombre d'utilisateurs.",
     },
     {
       q: "Où sont hébergées nos données ?",
-      a: "Sur une infrastructure certifiée HDS, en France, conforme au RGPD. L'accès est limité par personne accompagnée et chaque consultation est tracée.",
+      a: "En France, chez un hébergeur certifié HDS. Conforme au RGPD. Chaque consultation est tracée.",
     },
   ],
   more: { label: "Toutes les questions", href: "/faq" },
 };
+
 
 // ─── FINAL CTA ───────────────────────────────────────────────
 export const finalCta = {
@@ -625,19 +564,18 @@ export const finalCta = {
 
 // ─── FOOTER ──────────────────────────────────────────────────
 export const footer = {
-  tagline: "Les transmissions à la voix, pour tous ceux qui accompagnent.",
-  description:
-    "Cockpit relie les équipes, les intervenants et les proches autour de chaque personne accompagnée.",
+  tagline: "La transmission vocale, envoyée dans votre logiciel métier.",
+  description: "Pour les résidences seniors, l'habitat inclusif, les établissements grand âge et handicap.",
   columns: [
     {
       title: "Solutions",
       links: [
-        { label: "Aide à domicile (SAAD)", href: "/aide-a-domicile" },
-        { label: "Soins à domicile (SSIAD · SAD)", href: "/soins-a-domicile" },
         { label: "Résidences seniors", href: "/lieux-de-vie" },
         { label: "Habitats inclusifs", href: "/lieux-de-vie" },
         { label: "Établissements grand âge", href: "/#pour-qui-grand-age" },
         { label: "Handicap", href: "/#pour-qui-handicap" },
+        { label: "Aide à domicile (SAAD)", href: "/aide-a-domicile" },
+        { label: "Soins à domicile (SSIAD · SAD)", href: "/soins-a-domicile" },
       ],
     },
     {
@@ -646,7 +584,6 @@ export const footer = {
         { label: "Pour qui", href: "/#pour-qui" },
         { label: "Comment ça marche", href: "/#comment-ca-marche" },
         { label: "Modules", href: "/#modules" },
-        { label: "Évaluation HAS", href: "/#pourquoi" },
         { label: "Sécurité & conformité", href: "/#confiance" },
       ],
     },

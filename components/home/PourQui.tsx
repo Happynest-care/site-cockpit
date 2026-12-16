@@ -60,13 +60,12 @@ export default function PourQui() {
   };
 
   return (
-    <section id={pourQui.id} className="scroll-mt-24 bg-brand-50/60 py-20 sm:py-24">
+    <section id={pourQui.id} className="scroll-mt-24 bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={pourQui.eyebrow}
           headline={pourQui.headline}
           highlight={pourQui.highlight}
-          subheadline={pourQui.subheadline}
         />
 
         {/* Ancres des onglets, toujours présentes pour que le navigateur puisse y défiler */}
@@ -142,22 +141,13 @@ export default function PourQui() {
 
             <div className="lg:order-1">
               <h3 className="font-display text-2xl font-extrabold leading-tight text-gray-900 sm:text-3xl">{t.title}</h3>
-              <p className="mt-4 leading-relaxed text-gray-600">{t.text}</p>
               <ul className="mt-6 space-y-3">
                 {t.bullets.map((b) => (
-                  <li key={b} className="flex items-start gap-3 text-sm font-medium text-gray-800">
+                  <li key={b} className="flex items-start gap-3 font-medium text-gray-800">
                     <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-50">
                       <Icon name="check" className="h-3 w-3 text-brand-600" />
                     </span>
                     {b}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.14em] text-gray-500">Qui transmet</p>
-              <ul className="mt-2 flex flex-wrap gap-1.5">
-                {t.metiers.map((m) => (
-                  <li key={m} className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-800">
-                    {m}
                   </li>
                 ))}
               </ul>
