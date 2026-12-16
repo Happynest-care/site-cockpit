@@ -379,8 +379,8 @@ export const options = {
     {
       label: "OPTION 1",
       icon: "play",
-      title: "Briefing avant passage",
-      desc: "Avant d'entrer, l'intervenant écoute un résumé audio : ce qui a été fait lors des derniers passages, et ce qu'il reste à faire.",
+      title: "Briefing avant d'intervenir",
+      desc: "Avant d'entrer, l'intervenant écoute un résumé audio : ce qui s'est passé lors des derniers échanges, et ce qu'il reste à faire.",
     },
     {
       label: "OPTION 2",

@@ -11,12 +11,12 @@ function BriefingMock() {
     <div className="rounded-2xl bg-white p-4 shadow-lg shadow-gray-900/5">
       <div className="grid grid-cols-2 gap-2">
         <div className="rounded-xl bg-[#8DC63F] p-3 text-white">
-          <p className="text-[11px] font-bold">Dernière intervention</p>
+          <p className="text-[11px] font-bold">Dernier échange</p>
           <p className="text-[10px] text-white/80">Mer. 25 nov. · 10 h 40</p>
         </div>
         <div className="rounded-xl border border-gray-100 p-3">
           <p className="text-[11px] font-bold text-gray-800">48 dernières heures</p>
-          <p className="text-[10px] text-gray-400">2 interventions</p>
+          <p className="text-[10px] text-gray-400">2 échanges</p>
         </div>
       </div>
       <p className="mt-3 text-[11px] leading-relaxed text-gray-600">
@@ -48,7 +48,7 @@ function FieldPlanMock() {
           </div>
         ))}
       </div>
-      <div className="mt-3 rounded-xl bg-[#8DC63F] py-2.5 text-center text-[11px] font-bold text-white">Continuer vers le compte rendu →</div>
+      <div className="mt-3 rounded-xl bg-[#8DC63F] py-2.5 text-center text-[11px] font-bold text-white">Continuer vers la transmission →</div>
     </div>
   );
 }

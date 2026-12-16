@@ -43,14 +43,14 @@ export const sectors: Record<SectorKey, Sector> = {
     seo: {
       title: "Cockpit pour l'aide à domicile (SAAD)",
       description:
-        "Le carnet de liaison vocal des SAAD : comptes rendus dictés au domicile, appels et e-mails rattachés à la fiche du bénéficiaire, familles informées, preuves HAS classées.",
+        "Le carnet de liaison vocal des SAAD : transmissions dictées au domicile, appels et e-mails rattachés à la fiche du bénéficiaire, familles informées, éléments utiles à l'évaluation HAS classés.",
     },
     hero: {
       eyebrow: "AIDE À DOMICILE · SAAD · SAD",
       headline: "Chaque visite racontée.",
       highlight: "Chaque échange tracé.",
       subheadline:
-        "Vos auxiliaires dictent leur compte rendu au domicile. Vos appels et vos e-mails rejoignent la fiche du bénéficiaire. Les familles sont rassurées.",
+        "Vos auxiliaires dictent leur transmission au domicile. Vos appels et vos e-mails rejoignent la fiche du bénéficiaire. Les familles sont rassurées.",
     },
     pains: {
       eyebrow: "VOTRE QUOTIDIEN",
@@ -70,7 +70,7 @@ export const sectors: Record<SectorKey, Sector> = {
         { icon: "mic", title: "Retours terrain", desc: "Chaque visite racontée à voix haute, rédigée par l'IA, rangée dans la fiche." },
         { icon: "phone", title: "Appels et e-mails", desc: "Journal d'appels, résumés, SMS et e-mails rattachés automatiquement." },
         { icon: "family", title: "Familles rassurées", desc: "Des nouvelles après chaque passage. Moins d'appels au bureau." },
-        { icon: "shield", title: "Preuves HAS", desc: "Chaque échange alimente votre suivi qualité, au moment où il se produit." },
+        { icon: "shield", title: "Évaluation HAS", desc: "Chaque échange alimente votre suivi qualité, au moment où il se produit." },
       ],
       conclusion: "Moins de temps à transmettre, plus de temps pour accompagner.",
     },
@@ -91,13 +91,13 @@ export const sectors: Record<SectorKey, Sector> = {
     focus: {
       eyebrow: "SPÉCIFIQUE AIDE À DOMICILE",
       headline: "Vos outils restent les mêmes.",
-      highlight: "Cockpit s'y branche.",
+      highlight: "Branché sur ceux que vous utilisez déjà.",
       subheadline: "Connexion à votre messagerie et à votre téléphonie. L'information existante est récupérée, sans ressaisie.",
       items: [
         { title: "Messagerie et téléphonie connectées", desc: "Outlook, Gmail, Aircall, Ringover : e-mails, appels, résumés et SMS rattachés au bon bénéficiaire." },
         { title: "Réclamations captées et qualifiées", desc: "L'IA détecte la réclamation dans un appel ou un e-mail et propose un plan d'action." },
         { title: "Évaluations et PAP pré-rédigés", desc: "Générés depuis les échanges déjà captés. Vous relisez, vous validez." },
-        { title: "Réconciliation HAS", desc: "Chaque échange est rattaché au référentiel. Le jour de l'évaluation, les preuves sont classées." },
+        { title: "Réconciliation HAS", desc: "Chaque échange est rattaché au référentiel. Le jour de l'évaluation, les éléments utiles sont déjà classés." },
       ],
     },
     modules: ["vigilance", "proches", "synthese", "plans"],
@@ -112,20 +112,20 @@ export const sectors: Record<SectorKey, Sector> = {
       },
       {
         q: "En quoi Cockpit aide-t-il pour l'évaluation HAS ?",
-        a: "Chaque élément capté est rattaché au chapitre du référentiel qu'il documente, au moment où il se produit. Le jour de l'évaluation, vous consultez les preuves au lieu de les reconstituer.",
+        a: "Chaque élément capté est rattaché au chapitre du référentiel qu'il documente, au moment où il se produit. Le jour de l'évaluation, vous consultez ces éléments au lieu de les reconstituer.",
       },
       {
-        q: "Les infirmiers et kinés peuvent-ils laisser un compte rendu ?",
+        q: "Les infirmiers et kinés peuvent-ils laisser une transmission ?",
         a: "Oui. Le QR code au domicile est ouvert à tous les intervenants, sans compte à créer. Vous obtenez un parcours complet, pas seulement la partie aide.",
       },
     ],
     cta: { headline: "Et si on testait Cockpit", highlight: "dans votre service d'aide à domicile ?" },
-    onboardingNote: "Gratuit pendant la phase pilote · S'ajoute à votre logiciel de planning",
+    onboardingNote: "S'ajoute à votre logiciel métier",
     showProof: true,
   },
 
   // ─── SOINS À DOMICILE (SSIAD · SAD) ────────────────────────
-  // Source : présentation « Cockpit SAD — cahier de liaison vocal ».
+  // Source : présentation commerciale Cockpit SAD.
   ssiad: {
     key: "ssiad",
     slug: "soins-a-domicile",
@@ -135,14 +135,14 @@ export const sectors: Record<SectorKey, Sector> = {
     seo: {
       title: "Cockpit pour les soins à domicile (SSIAD, SAD)",
       description:
-        "Le cahier de liaison vocal des SSIAD et services autonomie à domicile : un compte rendu dicté à chaque passage, les points de vigilance suivis jusqu'à leur clôture, les familles informées, la preuve prête pour l'évaluation HAS.",
+        "Les transmissions à la voix des SSIAD et services autonomie à domicile : une transmission dictée à chaque passage, les points de vigilance suivis jusqu'à leur clôture, les familles informées, le parcours retracé pour l'évaluation HAS.",
     },
     hero: {
       eyebrow: "SOINS À DOMICILE · SSIAD · SAD",
-      headline: "Le cahier de liaison vocal,",
-      highlight: "boosté à l'IA.",
+      headline: "Les transmissions à la voix,",
+      highlight: "pour tous ceux qui accompagnent.",
       subheadline:
-        "Chaque intervenant parle, Cockpit transmet à l'équipe, aux proches et aux soignants. Un QR code chez chaque bénéficiaire, et c'est tout.",
+        "Chaque intervenant raconte à voix haute ; l'équipe, les proches et les soignants reçoivent l'information. Un QR code chez chaque bénéficiaire, et c'est tout.",
     },
     pains: {
       eyebrow: "VOTRE QUOTIDIEN",
@@ -150,7 +150,7 @@ export const sectors: Record<SectorKey, Sector> = {
       items: [
         { title: "Des tournées sans temps mort", desc: "Entre deux bénéficiaires, écrire une transmission complète relève de l'exploit. Elle se fait de mémoire, le soir." },
         { title: "Des problèmes découverts trop tard", desc: "Une chute, une fatigue, un refus de soins : on l'apprend parfois trois semaines plus tard." },
-        { title: "Des soignants hors de vos outils", desc: "Infirmiers libéraux, kinés, médecins : chacun son outil, aucun cahier commun." },
+        { title: "Des soignants hors de vos outils", desc: "Infirmiers libéraux, kinés, médecins : chacun son outil, aucun fil commun." },
         { title: "Des familles qui appellent", desc: "Sans nouvelles, les proches appellent l'agence. Le travail des équipes reste invisible." },
       ],
       conclusion: "Cockpit relie toute l'équipe autour du bénéficiaire, sans imposer un logiciel à chacun.",
@@ -159,7 +159,7 @@ export const sectors: Record<SectorKey, Sector> = {
       eyebrow: "CE QUE COCKPIT CHANGE",
       headline: "Facilitez les échanges de vos équipes sur le terrain. Tracez, mesurez et suivez les points clés.",
       items: [
-        { icon: "check", title: "Un compte rendu à chaque passage", desc: "Dicté à voix haute chez la personne, sans ressaisie." },
+        { icon: "check", title: "Une transmission à chaque passage", desc: "Dicté à voix haute chez la personne, sans ressaisie." },
         { icon: "family", title: "Communication famille", desc: "Les proches suivent les nouvelles de leur parent, sans appeler l'agence." },
         { icon: "alert", title: "Points de vigilance", desc: "Chute, fatigue, refus de soins : le responsable est alerté tout de suite." },
         { icon: "doc", title: "La preuve, prête à l'emploi", desc: "Un historique daté de chaque passage, utile le jour de l'évaluation HAS." },
@@ -171,7 +171,7 @@ export const sectors: Record<SectorKey, Sector> = {
       team: ["Aides-soignants", "Auxiliaires", "Infirmiers coordinateurs", "Responsables de secteur", "Coordination"],
       externalLabel: "INTERVENANTS EXTÉRIEURS",
       external: ["Infirmiers libéraux", "Kinés", "Médecins", "Proches"],
-      note: "Un seul geste, trois usages : compte rendu de passage, famille, points de vigilance.",
+      note: "Un seul geste, trois usages : transmission, famille, points de vigilance.",
     },
     example: {
       author: "Mme Jeanne Martin",
@@ -186,20 +186,20 @@ export const sectors: Record<SectorKey, Sector> = {
       highlight: "suivi jusqu'à sa clôture.",
       subheadline: "On ne découvre plus un problème trois semaines plus tard.",
       items: [
-        { title: "L'intervenant dicte son compte rendu", desc: "Chez la personne, à voix haute, en moins d'une minute." },
-        { title: "L'IA repère ce qui mérite une attention", desc: "Chute, fatigue, refus de soins, hydratation faible…" },
+        { title: "L'intervenant raconte ce qu'il a vu", desc: "Chez la personne, à voix haute, en moins d'une minute." },
+        { title: "Cockpit repère ce qui mérite une attention", desc: "Chute, fatigue, refus de soins, hydratation faible…" },
         { title: "Le responsable de secteur est notifié", desc: "Il suit le plan d'action jusqu'à sa clôture. La direction voit où en est chaque vigilance." },
       ],
     },
     modules: ["vigilance", "proches", "synthese", "plans"],
     faq: [
       {
-        q: "Cockpit remplace-t-il notre dossier de soins ou notre logiciel de planning ?",
-        a: "Non, Cockpit s'y ajoute. C'est un cahier de liaison : il capte et partage ce qui se dit autour du bénéficiaire. Vos outils restent vos références.",
+        q: "Cockpit remplace-t-il notre dossier de soins ou notre logiciel métier ?",
+        a: "Non, Cockpit s'y ajoute : il capte et partage ce qui se dit autour du bénéficiaire. Vos outils restent vos références.",
       },
       {
         q: "Les infirmiers libéraux et les kinés peuvent-ils l'utiliser ?",
-        a: "Oui. Ils scannent le même QR code chez le bénéficiaire, sans compte à créer, et laissent leur compte rendu. Le cahier devient commun à toute l'équipe.",
+        a: "Oui. Ils scannent le même QR code chez le bénéficiaire, sans compte à créer, et laissent leur transmission. Le fil devient commun à toute l'équipe.",
       },
       {
         q: "Qui est prévenu en cas de point de vigilance ?",
@@ -210,12 +210,13 @@ export const sectors: Record<SectorKey, Sector> = {
         a: "Elles n'ont pas besoin de l'être. Nous imprimons et envoyons les QR codes personnalisés : vos intervenants utilisent Cockpit dès la prochaine visite.",
       },
       {
-        q: "Combien coûte le pilote ?",
-        a: "Cockpit est gratuit pendant la phase pilote. Il s'ajoute à votre logiciel de planning, sans migration.",
+        q: "Combien coûte Cockpit ?",
+        // Même réponse que sur l'accueil — à valider
+        a: "Cockpit fonctionne sur abonnement mensuel, sans engagement de longue durée. Le tarif dépend du périmètre déployé et du nombre d'utilisateurs actifs. Demandez une démo : nous vous adressons une proposition adaptée à votre structure.",
       },
     ],
     cta: { headline: "Et si on testait Cockpit", highlight: "dans votre service à domicile ?" },
-    onboardingNote: "Gratuit pendant la phase pilote · S'ajoute à votre logiciel de planning",
+    onboardingNote: "S'ajoute à votre logiciel métier",
     showProof: true,
   },
 
@@ -229,14 +230,14 @@ export const sectors: Record<SectorKey, Sector> = {
     seo: {
       title: "Cockpit pour les résidences seniors et habitats inclusifs",
       description:
-        "Le carnet de liaison vocal des lieux de vie : chaque résident suivi, chaque proche rassuré, les pannes signalées à la voix, la vie partagée valorisée.",
+        "Les transmissions à la voix des lieux de vie : chaque résident suivi, chaque proche rassuré, les pannes signalées à la voix, la vie partagée valorisée.",
     },
     hero: {
       eyebrow: "RÉSIDENCES SENIORS · HABITATS INCLUSIFS",
       headline: "Chaque résident suivi.",
       highlight: "Chaque proche rassuré.",
       subheadline:
-        "Chaque intervenant parle, Cockpit transmet à toute l'équipe et aux proches. Et les pannes du logement sont signalées à la voix, suivies jusqu'à la résolution.",
+        "Chaque intervenant raconte à voix haute ; toute l'équipe et les proches reçoivent l'information. Et les pannes du logement sont signalées à la voix, suivies jusqu'à la résolution.",
     },
     pains: {
       eyebrow: "VOTRE QUOTIDIEN",
@@ -299,7 +300,7 @@ export const sectors: Record<SectorKey, Sector> = {
       },
       {
         title: "Habitats inclusifs",
-        desc: "Un carnet de liaison commun autour de chaque habitant, porté par l'animateur.",
+        desc: "Un fil commun autour de chaque habitant, porté par l'animateur.",
         bullets: [
           "Chaque animation et participation tracée",
           "L'habitant décide de ce qui est partagé",
@@ -309,11 +310,11 @@ export const sectors: Record<SectorKey, Sector> = {
       },
     ],
     modules: ["technique", "vigilance", "proches", "synthese", "plans"],
-    onboardingNote: "Démarrage sur un site pilote, gratuit pendant la phase pilote, puis extension à votre réseau.",
+    onboardingNote: "Démarrage sur un premier site, puis extension à votre réseau.",
     faq: [
       {
         q: "Les intervenants extérieurs doivent-ils installer quelque chose ?",
-        a: "Non. Ils scannent le QR code du logement avec leur téléphone et racontent leur passage. Aucun compte à créer, aucune application.",
+        a: "Non. Ils scannent le QR code du logement avec leur téléphone et racontent ce qu'ils ont vécu avec le résident. Aucun compte à créer, aucune application.",
       },
       {
         q: "Comment le résident garde-t-il la main sur ce qui est partagé ?",
@@ -325,7 +326,7 @@ export const sectors: Record<SectorKey, Sector> = {
       },
       {
         q: "Peut-on démarrer sur une seule résidence ?",
-        a: "Oui, c'est ce que nous recommandons : un site pilote opérationnel en deux heures, puis l'extension au reste de votre réseau.",
+        a: "Oui, c'est ce que nous recommandons : un premier site opérationnel en deux heures, puis l'extension au reste de votre réseau.",
       },
     ],
     cta: { headline: "Et si on testait Cockpit", highlight: "dans l'un de vos lieux de vie ?" },

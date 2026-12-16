@@ -26,7 +26,7 @@ import { Reveal } from "./ui/Reveal";
 // ─── Maquette « réconciliation HAS » (spécifique aide à domicile) ──
 function HasMock() {
   const rows = [
-    { src: "CR vocal", event: "Vertiges signalés au lever", ch: "1", crit: "Accompagnement à la santé" },
+    { src: "Transmission", event: "Vertiges signalés au lever", ch: "1", crit: "Accompagnement à la santé" },
     { src: "Appel", event: "La fille demande un point", ch: "1", crit: "Expression de l'entourage" },
     { src: "SMS", event: "L'infirmier décale son passage", ch: "2", crit: "Continuité du parcours" },
     { src: "Plan", event: "Plan d'action ouvert puis clos", ch: "3", crit: "Démarche qualité" },
@@ -125,7 +125,7 @@ export default function SectorPage({ sector: s }: { sector: Sector }) {
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
               className="absolute -bottom-20 -left-6 w-80 max-w-[calc(100vw-2rem)] sm:-left-28"
             >
-              <VoiceNoteCard title={`CR vocal · ${s.example.author}`} meta={s.example.role} text={s.example.text} tags={s.example.tags} />
+              <VoiceNoteCard title={`Transmission vocale · ${s.example.author}`} meta={s.example.role} text={s.example.text} tags={s.example.tags} />
             </motion.div>
           </motion.div>
         </div>
@@ -178,16 +178,16 @@ export default function SectorPage({ sector: s }: { sector: Sector }) {
         </div>
       </section>
 
-      {/* ── Chacun parle (CR vocal + intervenants) ── */}
+      {/* ── Chacun parle (transmission vocale + intervenants) ── */}
       <section className="bg-brand-50/60 py-24">
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
-            <SectionHeading align="left" eyebrow="MODULE CR VOCAL" headline="Chacun parle." highlight="Cockpit trace." />
+            <SectionHeading align="left" eyebrow="TRANSMISSION VOCALE" headline="Chacun parle." highlight="Tout le monde sait." />
             <ol className="mt-8 space-y-5">
               {[
                 ["Il scanne le QR code", "À l'entrée du domicile ou du logement. Aucune application à installer."],
-                ["Il raconte son passage à voix haute", "En moins d'une minute, comme à un collègue."],
-                ["L'IA rédige le compte rendu", "Elle fait ressortir l'essentiel et le range dans le dossier de la personne."],
+                ["Il raconte à voix haute ce qu'il a vécu", "En moins d'une minute, comme à un collègue."],
+                ["Cockpit rédige la transmission", "Il fait ressortir l'essentiel et la range dans le suivi de la personne."],
               ].map(([t, d], i) => (
                 <Reveal key={t} delay={i * 0.08}>
                   <li className="flex gap-4">

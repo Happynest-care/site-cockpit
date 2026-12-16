@@ -7,12 +7,12 @@ const faqs = [
   {
     question: "À quelles structures s'adresse Cockpit ?",
     answer:
-      "Aux structures qui accompagnent des personnes avec de nombreux intervenants autour d'elles : services d'aide à domicile (SAAD), services de soins à domicile (SSIAD, SAD mixtes), résidences services seniors et habitats inclusifs. Le principe est le même partout : chaque intervenant raconte son passage à voix haute, Cockpit le trace et le partage à la bonne personne.",
+      "Aux structures qui accompagnent des personnes avec de nombreux intervenants autour d'elles : services d'aide à domicile (SAAD), services de soins à domicile (SSIAD, SAD mixtes), résidences services seniors, habitats inclusifs, établissements grand âge (EHPAD, résidences autonomie) et structures du handicap (MAS, FAM, foyers, SAVS, SAMSAH). Le principe est le même partout : chaque intervenant raconte à voix haute ce qu'il a vécu avec la personne ; Cockpit en fait une transmission et la partage avec ceux qui en ont besoin.",
   },
   {
     question: "Cockpit remplace-t-il notre dossier de soins ou notre logiciel métier ?",
     answer:
-      "Non. Cockpit est un carnet de liaison vocal : il capte et partage ce qui se dit autour de la personne accompagnée. Votre dossier de soins, vos plannings et votre facturation restent vos outils de référence.",
+      "Non. Cockpit capte et partage ce qui se dit autour de la personne accompagnée. Votre dossier de soins, vos plannings et votre facturation restent vos outils de référence.",
   },
   {
     question: "Comment fonctionne la gestion technique dans une résidence ou un habitat inclusif ?",
@@ -22,32 +22,32 @@ const faqs = [
   {
     question: "Dois-je changer de logiciel de gestion pour utiliser Cockpit ?",
     answer:
-      "Non, et c'est le principe même de Cockpit. Vos plannings, votre facturation et votre télégestion restent exactement là où ils sont. Cockpit se branche sur vos outils existants (Ximi, Ogust, Arche, Apologic...) via notre API et vient capter ce qu'ils ne voient pas : les appels, les mails, les SMS et ce qui se dit au domicile.",
+      "Non, et c'est le principe même de Cockpit. Vos plannings, votre facturation et votre télégestion restent exactement là où ils sont. Cockpit se branche sur vos outils existants (Ximi, Ogust, Arche, Apologic...) via notre API et vient capter ce qu'ils ne voient pas : les appels, les mails, les SMS et ce qui se dit au domicile, dans le logement ou dans la chambre.",
   },
   {
     question: "Comment Cockpit récupère-t-il nos appels et nos e-mails ?",
     answer:
-      "Par connexion API à votre messagerie (Outlook, Gmail) et à votre centrale téléphonique (Aircall, Ringover). Les e-mails reçus et envoyés, le journal d'appels, le résumé de chaque conversation et les SMS échangés sont rattachés automatiquement au bon bénéficiaire. Personne n'a à transférer ni à recopier quoi que ce soit.",
+      "Par connexion API à votre messagerie (Outlook, Gmail) et à votre centrale téléphonique (Aircall, Ringover). Les e-mails reçus et envoyés, le journal d'appels, le résumé de chaque conversation et les SMS échangés sont rattachés automatiquement à la bonne personne accompagnée. Personne n'a à transférer ni à recopier quoi que ce soit.",
   },
   {
-    question: "Mes auxiliaires sont peu à l'aise avec le numérique. Comment font-elles ?",
+    question: "Nos professionnels sont peu à l'aise avec le numérique. Comment font-ils ?",
     answer:
-      "Elles n'ont aucune application à installer ni compte à créer. Un QR code est déposé au domicile du bénéficiaire : l'intervenante le scanne avec son téléphone, raconte sa visite à voix haute dans ses propres mots, et c'est terminé. L'IA rédige le compte rendu et le range dans la fiche. Moins d'une minute, aucun formulaire à remplir.",
+      "Ils n'ont aucune application à installer ni compte à créer. Un QR code est posé à l'entrée du logement ou de la chambre : le professionnel le scanne avec son téléphone, raconte à voix haute, dans ses propres mots, ce qu'il a vécu avec la personne, et c'est terminé. Cockpit rédige la transmission et la range dans le suivi de la personne. Moins d'une minute, aucun formulaire à remplir.",
   },
   {
     question: "Les infirmiers, kinés et médecins peuvent-ils l'utiliser aussi ?",
     answer:
-      "Oui, et c'est tout l'intérêt. Le QR code posé au domicile est accessible à tous les intervenants, quel que soit leur métier et leur employeur. Chacun peut laisser son compte rendu sans créer de compte. C'est ce qui permet de reconstituer un parcours complet plutôt que la seule partie aide à domicile.",
+      "Oui, et c'est tout l'intérêt. Le QR code posé à l'entrée du logement est accessible à tous les intervenants, quel que soit leur métier et leur employeur. Chacun peut laisser sa transmission sans créer de compte. C'est ce qui permet de reconstituer un parcours complet plutôt que la seule partie de votre structure.",
   },
   {
     question: "Combien de temps faut-il pour déployer Cockpit ?",
     answer:
-      "Deux heures à peine. Vous nous transmettez une fiche de cadrage (agence, équipes, bénéficiaires suivis, outils utilisés), nous nous branchons sur votre boîte mail, vos messageries et votre téléphonie, puis nous déposons les QR codes. Vos équipes peuvent scanner immédiatement. Il n'y a ni migration de données, ni période de double saisie.",
+      "Deux heures à peine. Vous nous transmettez une fiche de cadrage (structure, équipes, personnes accompagnées, outils utilisés), nous nous branchons sur votre boîte mail, vos messageries et votre téléphonie, puis nous déposons les QR codes. Vos équipes peuvent scanner immédiatement. Il n'y a ni migration de données, ni période de double saisie.",
   },
   {
     question: "En quoi Cockpit aide-t-il pour l'évaluation HAS ?",
     answer:
-      "Chaque élément capté est rattaché, au moment où il se produit, au chapitre du référentiel HAS qu'il documente : un compte rendu signalant des vertiges alimente l'accompagnement à la santé, un appel d'un proche l'expression et la participation de l'entourage, un plan d'action ouvert puis clos la démarche qualité. Le jour de l'évaluation, les preuves sont déjà classées — vous ne les reconstituez pas, vous les consultez.",
+      "Chaque élément capté est rattaché, au moment où il se produit, au chapitre du référentiel HAS qu'il documente : une transmission signalant des vertiges alimente l'accompagnement à la santé, un appel d'un proche l'expression et la participation de l'entourage, un plan d'action ouvert puis clos la démarche qualité. Le jour de l'évaluation, les éléments utiles sont déjà classés — vous ne les reconstituez pas, vous les consultez.",
   },
   {
     question: "Cockpit génère-t-il nos évaluations et nos plans d'accompagnement ?",
@@ -57,17 +57,17 @@ const faqs = [
   {
     question: "Que voient exactement les familles ?",
     answer:
-      "Après chaque intervention, les proches reçoivent les nouvelles en temps réel et peuvent écouter un résumé audio des dernières visites. Ils réagissent directement dans le fil, qui reste tracé. Ils accèdent aussi à des ressources de leur territoire : lieux de vie, solutions et événements. Vous gardez la main sur ce qui leur est partagé.",
+      "Après chaque échange, les proches reçoivent des nouvelles en temps réel, avec l'accord de la personne, et peuvent écouter un résumé audio des derniers échanges. Ils réagissent directement dans le fil, qui reste tracé. Ils accèdent aussi à des ressources de leur territoire : lieux de vie, solutions et événements. Vous gardez la main sur ce qui leur est partagé.",
   },
   {
     question: "Cockpit est-il conforme aux exigences de sécurité des données de santé ?",
     answer:
-      "Oui. Cockpit est hébergé sur une infrastructure certifiée HDS (Hébergeur de Données de Santé), conforme au RGPD, avec des données hébergées exclusivement en France. L'accès est limité par bénéficiaire et la consultation est tracée. Cockpit est également en cours de référencement Ségur du Numérique en Santé.",
+      "Oui. Cockpit est hébergé sur une infrastructure certifiée HDS (Hébergeur de Données de Santé), conforme au RGPD, avec des données hébergées exclusivement en France. L'accès est limité par personne accompagnée et la consultation est tracée. Cockpit est également en cours de référencement Ségur du Numérique en Santé.",
   },
   {
     question: "Quel est le modèle tarifaire de Cockpit ?",
     answer:
-      "Cockpit est gratuit pendant la phase pilote. Ensuite, il fonctionne sur abonnement mensuel, sans engagement longue durée. Le tarif dépend du périmètre déployé et du nombre d'utilisateurs actifs. Contactez-nous pour un devis adapté à votre structure.",
+      "Cockpit fonctionne sur abonnement mensuel, sans engagement longue durée. Le tarif dépend du périmètre déployé et du nombre d'utilisateurs actifs. Contactez-nous pour un devis adapté à votre structure.",
   },
 ];
 
