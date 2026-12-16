@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { hero } from "@/lib/content";
+import { useBoucle } from "./anim/useBoucle";
+import Dictee, { dureeDictee } from "./anim/Dictee";
 import DemoButton from "./ui/DemoButton";
 import Icon from "./ui/Icon";
 import VoiceWaveform from "./ui/VoiceWaveform";
@@ -58,6 +60,79 @@ export function PhoneRecorder({ person = "Marianne" }: { person?: string }) {
           <div className="mt-4 rounded-xl border border-brand-100 bg-brand-50 p-2.5 text-[10px] text-brand-800">
             <span className="font-semibold">🎧 Briefing</span> · Écoutez ce qui s’est passé lors des derniers échanges
           </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── Carte du haut de page : la transmission se dicte, se rédige, puis se partage ───
+// Étape 0 : dictée mot à mot ; 1 : transmission prête (étiquettes) ; 2 : partagée (pastille du haut mise en avant).
+const v = hero.cards.voice;
+const DUREES_HERO = [dureeDictee(v.texte) + 900, 2200, 3200] as const;
+
+function CartesHero() {
+  const { ref, phase } = useBoucle<HTMLDivElement>(DUREES_HERO);
+  const prete = phase >= 1;
+  const partagee = phase === 2;
+  return (
+    <div ref={ref} aria-hidden="true">
+      <motion.div
+        animate={partagee ? { scale: [1, 1.08, 1] } : { scale: 1 }}
+        transition={{ duration: 0.5 }}
+        className={`absolute -right-2 -top-5 flex items-center gap-2 rounded-2xl border bg-white px-3.5 py-2.5 shadow-xl shadow-gray-900/10 transition-colors duration-500 sm:-right-6 ${
+          partagee ? "border-[#8DC63F]" : "border-gray-100"
+        }`}
+      >
+        <span
+          className={`flex h-6 w-6 items-center justify-center rounded-full transition-colors duration-500 ${partagee ? "bg-[#8DC63F]" : "bg-brand-50"}`}
+        >
+          <Icon name="check" className={`h-3.5 w-3.5 ${partagee ? "text-night" : "text-brand-600"}`} />
+        </span>
+        <span className="text-xs font-semibold leading-tight text-gray-800">{hero.cards.shared}</span>
+      </motion.div>
+
+      <div className="absolute -bottom-10 right-3 w-[18.5rem] rounded-2xl border border-gray-100 bg-white p-3.5 shadow-xl shadow-gray-900/10 sm:right-8">
+        <div className="flex items-center gap-2.5">
+          <span
+            className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-500 ${prete ? "bg-[#8DC63F]" : "bg-red-500"}`}
+          >
+            {!prete && <span className="absolute inset-0 animate-ping rounded-full bg-red-500/40" />}
+            <Icon name={prete ? "check" : "mic"} className="relative h-4 w-4 text-white" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-xs font-bold text-gray-900">{v.title}</p>
+            <p className={`text-[10px] font-semibold ${prete ? "text-brand-700" : "text-red-600"}`}>{prete ? v.pret : v.enregistrement}</p>
+          </div>
+        </div>
+        <p className="mt-2.5 text-[12.5px] leading-relaxed text-gray-600">
+          <Dictee key={phase === 0 ? "dicte" : "plein"} texte={v.texte} etat={phase === 0 ? "dicte" : "plein"} motsCles={v.motsCles} />
+        </p>
+        {/* Même hauteur pour l'onde et les étiquettes : la carte ne saute pas */}
+        <div className="mt-2 h-6">
+          <AnimatePresence mode="wait" initial={false}>
+            {prete ? (
+              <motion.div key="tags" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex gap-1.5">
+                {v.tags.map((t, i) => (
+                  <motion.span
+                    key={t}
+                    initial={{ opacity: 0, scale: 0.85 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.15 + i * 0.15 }}
+                    className={`rounded-full px-2.5 py-1 text-[10.5px] font-semibold ${
+                      t.startsWith("Vigilance") ? "bg-amber-50 text-amber-700 ring-1 ring-amber-200" : "bg-brand-50 text-brand-700"
+                    }`}
+                  >
+                    {t}
+                  </motion.span>
+                ))}
+              </motion.div>
+            ) : (
+              <motion.div key="onde" exit={{ opacity: 0 }}>
+                <VoiceWaveform bars={30} height={22} className="justify-start" />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </div>
@@ -124,33 +199,7 @@ export default function Hero() {
           <Photo name="hero-quotidien" priority sizes="(min-width: 1024px) 560px, 100vw" className="shadow-2xl shadow-gray-900/15" />
 
 
-          <motion.div
-            animate={{ y: [0, -8, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -right-2 -top-5 flex items-center gap-2 rounded-2xl border border-gray-100 bg-white px-3.5 py-2.5 shadow-xl shadow-gray-900/10 sm:-right-6"
-          >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-50">
-              <Icon name="check" className="h-3.5 w-3.5 text-brand-600" />
-            </span>
-            <span className="text-xs font-semibold leading-tight text-gray-800">{hero.cards.shared}</span>
-          </motion.div>
-
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -bottom-10 right-3 w-[17.5rem] rounded-2xl border border-gray-100 bg-white p-3 shadow-xl shadow-gray-900/10 sm:right-8"
-          >
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#8DC63F]">
-                <Icon name="play" className="ml-0.5 h-3.5 w-3.5 fill-white text-white" />
-              </span>
-              <div>
-                <p className="text-xs font-bold text-gray-900">{hero.cards.voice.title}</p>
-                <p className="text-[10px] text-gray-500">{hero.cards.voice.sub}</p>
-              </div>
-            </div>
-            <VoiceWaveform bars={26} height={20} className="mt-2" />
-          </motion.div>
+          <CartesHero />
         </div>
       </div>
     </section>

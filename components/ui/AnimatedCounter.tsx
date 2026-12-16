@@ -9,12 +9,14 @@ export default function AnimatedCounter({
   prefix = "",
   duration = 1800,
   className,
+  "aria-hidden": ariaHidden,
 }: {
   value: number;
   suffix?: string;
   prefix?: string;
   duration?: number;
   className?: string;
+  "aria-hidden"?: boolean;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
@@ -37,7 +39,7 @@ export default function AnimatedCounter({
   }, [inView, value, duration]);
 
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref} className={className} aria-hidden={ariaHidden}>
       {prefix}
       {display.toLocaleString("fr-FR")}
       {suffix}

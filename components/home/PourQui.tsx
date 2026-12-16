@@ -138,6 +138,7 @@ export default function PourQui() {
                 meta={t.card.time}
                 text={t.card.text}
                 tags={[...t.card.tags]}
+                dictee
               />
             </div>
 

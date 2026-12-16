@@ -94,14 +94,21 @@ export const hero = {
   structuresLabel: "Pour les structures de l'accompagnement :",
   // Chaque puce ouvre l'onglet correspondant du bloc « Pour qui ». Lieux de vie d'abord.
   structures: [
-    { label: "Résidences seniors", href: "#pour-qui-residences" },
-    { label: "Établissements grand âge", href: "#pour-qui-residences" },
+    { label: "Résidences seniors et grand âge", href: "#pour-qui-residences" },
     { label: "Habitat inclusif", href: "#pour-qui-habitat-inclusif" },
     { label: "Handicap", href: "#pour-qui-handicap" },
     { label: "Domicile", href: "#pour-qui-domicile" },
   ],
   cards: {
-    voice: { title: "Transmission vocale · Mme Martin", sub: "Partagée automatiquement" },
+    // Carte animée : dictée en direct, transmission prête, puis partagée
+    voice: {
+      title: "Transmission vocale · Mme Martin",
+      enregistrement: "Enregistrement en cours",
+      pret: "Transmission prête",
+      texte: "Mme Martin a bien déjeuné. Un peu fatiguée après la promenade. Sa fille passe demain.",
+      motsCles: ["déjeuné", "fatiguée", "fille"],
+      tags: ["Repas · Complet", "Vigilance · Fatigue"],
+    },
     shared: "Partagée à l'équipe et aux proches",
   },
 };
@@ -238,6 +245,10 @@ export const comment = {
   // Maquette (DuiMock) : un message vocal, réparti dans les observations du DUI
   maquette: {
     vocal: { qui: "Claire, animatrice", ou: "Logement 12", duree: "0:42" },
+    scan: "QR code scanné",
+    // Dictée affichée mot à mot ; les mots clés sont ceux qui partent dans les observations
+    texte: "Simone a participé à l'atelier cuisine. Très bon moral, elle a beaucoup ri. Elle aimerait refaire une tarte.",
+    motsCles: ["atelier", "cuisine", "moral", "ri", "tarte"],
     pastille: "Cockpit ventile l'information",
     logiciel: "Votre DUI",
     personne: "Mme Simone Bernard",

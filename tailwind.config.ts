@@ -82,6 +82,16 @@ const config: Config = {
           "0%, 100%": { backgroundPosition: "0% 50%" },
           "50%": { backgroundPosition: "100% 50%" },
         },
+        // Ligne de lecture du QR code
+        scan: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(42px)" },
+        },
+        // Barre de progression d'une étape (durée passée en style inline)
+        progress: {
+          "0%": { transform: "scaleX(0)" },
+          "100%": { transform: "scaleX(1)" },
+        },
       },
       animation: {
         marquee: "marquee 40s linear infinite",
@@ -93,6 +103,8 @@ const config: Config = {
         shimmer: "shimmer 2.5s ease-in-out infinite",
         "pulse-ring": "pulse-ring 2s ease-out infinite",
         "gradient-pan": "gradient-pan 8s ease infinite",
+        scan: "scan 1.4s ease-in-out infinite",
+        progress: "progress linear forwards",
       },
     },
   },

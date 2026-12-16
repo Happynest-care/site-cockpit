@@ -5,6 +5,7 @@ import { chiffres, type Chiffre } from "@/data/chiffres";
 import { aUneSource, publiable } from "@/lib/publiable";
 import { Reveal } from "./ui/Reveal";
 import AFournir from "./ui/AFournir";
+import ValeurAnimee from "./anim/ValeurAnimee";
 
 // Structure cliente associée au chiffre, quand elle est fournie (nom et photo réels)
 function Structure({ c, dark = false }: { c: Chiffre; dark?: boolean }) {
@@ -57,7 +58,9 @@ export default function KeyFacts({
         {featured && (
           <Reveal>
             <div className="flex h-full flex-col justify-center rounded-2xl bg-night p-7 text-white">
-              <p className="font-display text-6xl font-extrabold text-[#a8d660] sm:text-7xl">{featured.valeur}</p>
+              <p className="font-display text-6xl font-extrabold text-[#a8d660] sm:text-7xl">
+                <ValeurAnimee valeur={featured.valeur} />
+              </p>
               <p className="mt-2 text-base text-white/80">{featured.libelle}</p>
               <Structure c={featured} dark />
               {!aUneSource(featured.source) && <AFournir quoi="source" className="mt-3 self-start" />}
@@ -68,7 +71,9 @@ export default function KeyFacts({
           {rest.map((c, i) => (
             <Reveal key={c.libelle} delay={(i + 1) * 0.08}>
               <div className="h-full rounded-2xl bg-white/90 p-6">
-                <p className="font-display text-4xl font-extrabold text-night">{c.valeur}</p>
+                <p className="font-display text-4xl font-extrabold text-night">
+                  <ValeurAnimee valeur={c.valeur} />
+                </p>
                 <p className="mt-2 text-sm text-gray-700">{c.libelle}</p>
                 <Structure c={c} />
                 {!aUneSource(c.source) && <AFournir quoi="source" className="mt-3" />}

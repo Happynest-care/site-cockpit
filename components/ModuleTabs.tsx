@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
 import { modules } from "@/lib/content";
 import SectionHeading from "./ui/SectionHeading";
 import Icon, { type IconName } from "./ui/Icon";
@@ -19,6 +19,7 @@ export default function ModuleTabs({
   photos,
   footnote,
   bg = "bg-brand-50/60",
+  autoplay,
 }: {
   only?: string[];
   eyebrow?: string;
@@ -32,15 +33,32 @@ export default function ModuleTabs({
   footnote?: string;
   /** Fond de la section */
   bg?: string;
+  /** Défilement automatique des onglets (ms par onglet), jusqu'au premier clic */
+  autoplay?: number;
 }) {
-  const tabs = only ? only.map((k) => modules.tabs.find((t) => t.key === k)!).filter(Boolean) : modules.tabs;
+  const tabs = useMemo(() => (only ? only.map((k) => modules.tabs.find((t) => t.key === k)!).filter(Boolean) : modules.tabs), [only]);
   const [active, setActive] = useState(tabs[0].key);
   const tab = tabs.find((t) => t.key === active)!;
   const Mock = moduleMocks[tab.key];
   const photo = photos?.[tab.key];
 
+  // Défilement automatique : seulement à l'écran, arrêté dès que le visiteur choisit un onglet
+  const section = useRef<HTMLElement>(null);
+  const visible = useInView(section, { amount: 0.4 });
+  const reduit = useReducedMotion();
+  const [manuel, setManuel] = useState(false);
+  const auto = !!autoplay && !manuel && !reduit;
+  useEffect(() => {
+    if (!auto || !visible) return;
+    const t = setTimeout(() => {
+      const i = tabs.findIndex((x) => x.key === active);
+      setActive(tabs[(i + 1) % tabs.length].key);
+    }, autoplay);
+    return () => clearTimeout(t);
+  }, [auto, visible, active, autoplay, tabs]);
+
   return (
-    <section id={modules.id} className={`scroll-mt-24 py-20 sm:py-24 ${bg}`}>
+    <section ref={section} id={modules.id} className={`scroll-mt-24 py-20 sm:py-24 ${bg}`}>
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading eyebrow={eyebrow} headline={headline} highlight={highlight} subheadline={subheadline} />
 
@@ -50,8 +68,11 @@ export default function ModuleTabs({
               key={t.key}
               role="tab"
               aria-selected={t.key === active}
-              onClick={() => setActive(t.key)}
-              className={`relative inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
+              onClick={() => {
+                setManuel(true);
+                setActive(t.key);
+              }}
+              className={`relative inline-flex items-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
                 t.key === active ? "text-white" : "bg-white text-gray-600 ring-1 ring-gray-900/5 hover:text-gray-900"
               }`}
             >
@@ -60,6 +81,14 @@ export default function ModuleTabs({
               )}
               <Icon name={t.icon as IconName} className={`relative h-4 w-4 ${t.key === active ? "text-[#8DC63F]" : ""}`} />
               <span className="relative">{t.tab}</span>
+              {/* Progression vers l'onglet suivant */}
+              {auto && visible && t.key === active && (
+                <span
+                  key={active}
+                  className="absolute inset-x-3 bottom-1 h-0.5 origin-left animate-progress rounded-full bg-[#8DC63F]"
+                  style={{ animationDuration: `${autoplay}ms` }}
+                />
+              )}
             </button>
           ))}
         </div>

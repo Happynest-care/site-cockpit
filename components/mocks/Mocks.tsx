@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import Icon from "../ui/Icon";
 import VoiceWaveform from "../ui/VoiceWaveform";
 import { comment } from "@/lib/content";
+import { useBoucle } from "../anim/useBoucle";
+import Dictee, { dureeDictee } from "../anim/Dictee";
 
 // Petites maquettes d'interface réutilisées sur l'accueil et les pages secteur.
 // Elles reprennent les écrans des présentations commerciales.
@@ -44,13 +46,17 @@ export function VoiceNoteCard({
   text,
   tags = [],
   className = "",
+  dictee = false,
 }: {
   title: string;
   meta: string;
   text?: string;
   tags?: string[];
   className?: string;
+  /** Le texte apparaît mot à mot, puis les étiquettes (ce que Cockpit en retient) */
+  dictee?: boolean;
 }) {
+  const finDictee = dictee && text ? dureeDictee(text, 70) / 1000 : 0;
   return (
     <div className={`rounded-2xl border border-gray-100 bg-white p-4 shadow-xl shadow-gray-900/10 ${className}`}>
       <div className="flex items-center gap-3">
@@ -62,16 +68,24 @@ export function VoiceNoteCard({
           <p className="truncate text-xs text-gray-500">{meta}</p>
         </div>
       </div>
-      {text && <p className="mt-3 rounded-xl bg-gray-50 p-3 text-[13px] leading-relaxed text-gray-600">{text}</p>}
+      {text && (
+        <p className="mt-3 rounded-xl bg-gray-50 p-3 text-[13px] leading-relaxed text-gray-600">
+          {dictee ? <Dictee texte={text} vitesse={70} /> : text}
+        </p>
+      )}
       {tags.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-1.5">
-          {tags.map((t) => (
-            <span
+          {tags.map((t, i) => (
+            <motion.span
               key={t}
+              initial={dictee ? { opacity: 0, scale: 0.85 } : false}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.6 }}
+              transition={{ delay: finDictee + 0.2 + i * 0.15 }}
               className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${tagStyle(t)}`}
             >
               {t}
-            </span>
+            </motion.span>
           ))}
         </div>
       )}
@@ -269,53 +283,106 @@ export function ActionPlanMock() {
 }
 
 // ─── DUI : la transmission ventilée dans les observations ─────
-// Accueil (bloc « Comment ça marche ») et page Lieux de vie.
-export function DuiMock() {
+// Accueil (bloc « Compatible DUI », piloté par DuiSequence) et page Lieux de vie (boucle autonome).
+// Étapes : 0 QR code scanné · 1 dictée · 2 ventilation dans les observations · 3 tout est en place.
+export const DUREES_DUI = [2400, dureeDictee(comment.maquette.texte, 110) + 1200, 3200, 3400] as const;
+
+export function DuiMock({ phase: phaseImposee }: { phase?: number } = {}) {
+  const boucle = useBoucle<HTMLDivElement>(DUREES_DUI);
+  const phase = phaseImposee ?? boucle.phase;
   const m = comment.maquette;
+  const ventile = phase >= 2;
   return (
-    <div className="relative mx-auto w-full max-w-lg" aria-hidden="true">
-      {/* Le message vocal */}
-      <div className="relative z-10 mx-4 flex items-center gap-4 rounded-2xl bg-night p-4 text-white shadow-xl sm:mx-10">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#8DC63F]">
-          <Icon name="mic" className="h-5 w-5 text-night" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-bold">
-            {m.vocal.qui} · {m.vocal.ou}
-          </p>
-          <VoiceWaveform bars={24} height={22} className="mt-1 justify-start" />
+    <div ref={boucle.ref} className="relative mx-auto w-full max-w-lg" aria-hidden="true">
+      {/* Le message vocal : QR code scanné, puis dictée */}
+      <div className="relative z-10 mx-4 rounded-2xl bg-night p-4 text-white shadow-xl sm:mx-10">
+        <div className="flex items-center gap-4">
+          <span
+            className={`relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full transition-colors duration-500 ${
+              phase === 1 ? "bg-red-500" : "bg-[#8DC63F]"
+            }`}
+          >
+            {phase === 0 && <span className="absolute inset-x-0 top-0 h-0.5 animate-scan bg-white/90" />}
+            {phase === 1 && <span className="absolute inset-0 animate-ping rounded-full bg-red-500/50" />}
+            <Icon name={phase === 0 ? "qr" : "mic"} className={`relative h-5 w-5 ${phase === 1 ? "text-white" : "text-night"}`} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-bold">
+              {phase === 0 ? `${m.scan} · ${m.vocal.ou}` : `${m.vocal.qui} · ${m.vocal.ou}`}
+            </p>
+            <div className="mt-1 h-[22px]">
+              {phase === 1 ? (
+                <VoiceWaveform bars={24} height={22} className="justify-start" />
+              ) : (
+                <p className="text-xs text-white/60">{phase === 0 ? "Aucune application, aucun compte" : "Transmission rédigée"}</p>
+              )}
+            </div>
+          </div>
+          <span className="text-xs font-semibold text-white/70">{phase === 0 ? "" : m.vocal.duree}</span>
         </div>
-        <span className="text-xs font-semibold text-white/70">{m.vocal.duree}</span>
+        <p className="mt-3 min-h-[3.6rem] text-[13px] leading-relaxed text-white/80">
+          <Dictee
+            key={phase === 1 ? "dicte" : phase === 0 ? "vide" : "plein"}
+            texte={m.texte}
+            etat={phase === 0 ? "vide" : phase === 1 ? "dicte" : "plein"}
+            vitesse={110}
+            motsCles={m.motsCles}
+            classeCle="font-semibold text-[#a8d660]"
+          />
+        </p>
       </div>
 
-      <div className="relative z-10 mx-auto -my-1 flex w-fit items-center gap-2 rounded-full bg-[#8DC63F] px-4 py-1.5 text-xs font-bold text-night shadow-md">
+      <motion.div
+        animate={phase === 2 ? { scale: [1, 1.1, 1] } : { scale: 1 }}
+        transition={{ duration: 0.6 }}
+        className={`relative z-10 mx-auto -my-1 flex w-fit items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold shadow-md transition-colors duration-500 ${
+          ventile ? "bg-[#8DC63F] text-night" : "bg-white text-gray-500"
+        }`}
+      >
         <Icon name="sparkles" className="h-3.5 w-3.5" />
         {m.pastille}
-      </div>
+      </motion.div>
 
-      {/* Le DUI à l'arrivée : une ligne par observation */}
+      {/* Le DUI : les observations attendent, puis se remplissent une à une */}
       <WindowFrame title={m.logiciel} className="-mt-3 pt-3">
         <div className="p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs font-semibold text-gray-500">Dossier · {m.personne}</p>
-            <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-bold text-brand-800">
+            <span
+              className={`inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-bold text-brand-800 transition-opacity duration-500 ${
+                phase === 3 ? "opacity-100" : "opacity-0"
+              }`}
+            >
               <Icon name="check" className="h-3 w-3" />
               {m.recu}
             </span>
           </div>
           <ul className="mt-3 space-y-2">
             {m.observations.map((o, i) => (
-              <motion.li
+              <li
                 key={o.type}
-                initial={{ opacity: 0, x: 12 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.15 + i * 0.15 }}
-                className="flex items-start gap-3 rounded-xl border border-brand-100 bg-brand-50/50 p-3"
+                className={`flex items-start gap-3 rounded-xl border p-3 transition-colors duration-500 ${
+                  ventile ? "border-brand-100 bg-brand-50/50" : "border-gray-100 bg-gray-50/60"
+                }`}
+                style={{ transitionDelay: ventile ? `${i * 450}ms` : "0ms" }}
               >
                 <span className="w-24 shrink-0 text-[11px] font-bold uppercase tracking-wide text-brand-800">{o.type}</span>
-                <span className="text-sm leading-snug text-gray-800">{o.text}</span>
-              </motion.li>
+                <span className="relative min-h-[1.25rem] flex-1 text-sm leading-snug text-gray-800">
+                  {/* Emplacement vide tant que l'information n'est pas ventilée */}
+                  <span
+                    className={`absolute left-0 top-1 h-3 w-3/4 rounded-full bg-gray-200 transition-opacity duration-300 ${ventile ? "opacity-0" : "opacity-100"}`}
+                    style={{ transitionDelay: ventile ? `${i * 450}ms` : "0ms" }}
+                  />
+                  <motion.span
+                    className="block"
+                    initial={false}
+                    animate={ventile ? { opacity: 1, x: 0 } : { opacity: 0, x: -14 }}
+                    transition={{ duration: 0.45, delay: ventile ? 0.15 + i * 0.45 : 0 }}
+                  >
+                    {o.text}
+                  </motion.span>
+                </span>
+              </li>
             ))}
           </ul>
         </div>
