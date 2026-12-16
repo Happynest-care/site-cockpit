@@ -22,7 +22,7 @@ export default function NotreHistoirePage() {
       <Navbar />
 
       {/* Hero */}
-      <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40">
+      <section className="relative overflow-hidden pt-32 pb-20">
         <div className="absolute inset-0 bg-hero-grid bg-grid" />
         <div className="absolute inset-x-0 top-0 h-[400px] bg-gradient-to-b from-[#8DC63F]/[0.08] to-transparent" />
         <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">

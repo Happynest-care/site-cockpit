@@ -25,22 +25,6 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50" onMouseLeave={() => setOpenMenu(null)}>
-      {/* Bandeau de confiance */}
-      <div
-        className={`hidden overflow-hidden bg-night text-white/80 transition-all duration-300 sm:block ${
-          scrolled ? "max-h-0" : "max-h-10"
-        }`}
-      >
-        <div className="mx-auto flex h-9 max-w-6xl items-center justify-center gap-6 px-4 text-[11px] font-medium">
-          {nav.trustStrip.map((t) => (
-            <span key={t} className="flex items-center gap-1.5">
-              <Icon name="check" className="h-3.5 w-3.5 text-[#8DC63F]" />
-              {t}
-            </span>
-          ))}
-        </div>
-      </div>
-
       <div className="px-3 pt-3 sm:px-4">
         <div
           className={`mx-auto max-w-6xl rounded-2xl transition-all duration-300 ${

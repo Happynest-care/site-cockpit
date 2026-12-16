@@ -22,7 +22,6 @@ export const siteConfig = {
 export const nav = {
   cta: "Demander une démo",
   callback: "Être rappelé",
-  trustStrip: ["Hébergement certifié HDS", "Conforme RGPD", "Données en France"],
   menus: [
     {
       label: "Solutions",
@@ -59,7 +58,7 @@ export const nav = {
           links: [
             { label: "Connexion au DUI", href: "/#modules", desc: "Réconciliation avec le plan d'accompagnement" },
             { label: "Famille", href: "/#modules", desc: "Les proches rassurés" },
-            { label: "Pilotage", href: "/#modules", desc: "L'essentiel par e-mail" },
+            { label: "Pilotage", href: "/#modules", desc: "Newsletter, tableau de bord, impact" },
           ],
         },
         {
@@ -106,6 +105,8 @@ export const hero = {
     { label: "Habitat inclusif", href: "#pour-qui-habitat-inclusif" },
     { label: "Domicile", href: "#pour-qui-domicile" },
   ],
+  // Garanties affichées sous les puces
+  confiance: ["Hébergement certifié HDS", "Conforme RGPD", "Données en France"],
   // Vidéo du haut de page (16:9, recadrée en 3:2). Image d'attente : première image, recadrée.
   video: {
     src: "/video/header_ehpad.mp4",
@@ -260,7 +261,8 @@ export const comment = {
   // Maquette (DuiMock) : un message vocal, réparti dans les observations du DUI
   maquette: {
     vocal: { qui: "Claire, animatrice", ou: "Logement 12", duree: "0:42" },
-    scan: "QR code scanné",
+    // Étape « Scanner » : le téléphone vise le QR code du logement, qui est reconnu
+    scan: { enCours: "Lecture du QR code…", reconnu: "Logement 12 reconnu", personne: "Simone Bernard", note: "Aucune application, aucun compte" },
     // Dictée affichée mot à mot ; les mots clés sont ceux qui partent dans les observations
     texte: "Simone a participé à l'atelier cuisine. Très bon moral, elle a beaucoup ri. Elle aimerait refaire une tarte.",
     motsCles: ["atelier", "cuisine", "moral", "ri", "tarte"],
@@ -361,13 +363,14 @@ export const modules = {
       tab: "Pilotage",
       icon: "chart",
       eyebrow: "MODULE PILOTAGE",
-      title: "La direction informée, sans se connecter.",
+      title: "Suivez sans effort. Mesurez l'impact.",
       description:
-        "Vigilances, humeur, activité : l'essentiel arrive par e-mail.",
+        "La newsletter informe la direction chaque semaine. Le tableau de bord mesure ce que vous changez pour chaque personne.",
       bullets: [
-        "Quotidien, hebdomadaire ou mensuel",
-        "Les vigilances ouvertes depuis plus de 48 h",
-        "Un PDF prêt à transmettre au financeur",
+        "Une newsletter automatique : la direction suit sans se connecter",
+        "Un tableau de bord pour créer vos synthèses personnalisées",
+        "L'évolution du bien-être et de l'autonomie, mesurée dans le temps",
+        "Mesures et transmissions réconciliées avec les critères HAS",
       ],
       for: "Tous secteurs",
     },
@@ -435,6 +438,39 @@ export const reconciliation = {
   fait: "Fait",
   aFaire: "À faire",
   final: "Réconcilié avec le DUI · correspondance HAS",
+} as const;
+
+// ─── PILOTAGE (maquette du module « Pilotage ») ───
+// Deux écrans en alternance : la newsletter, puis le tableau de bord.
+// Valeurs d'illustration, signalées « Exemple » dans la maquette.
+export const pilotage = {
+  onglets: ["Newsletter", "Tableau de bord"],
+  newsletter: {
+    frequence: "Chaque lundi, 8 h · automatique",
+    titre: "L'essentiel de votre semaine",
+    pointsLabel: "Points d'attention",
+    points: ["2 points de vigilance ouverts depuis plus de 48 h", "1 personne sans transmission depuis 5 jours"],
+    activite: ["Transmissions", "Vigilances traitées"],
+    pdf: "PDF joint, prêt à transmettre",
+    notif: { titre: "Lundi 8 h · Cockpit", sub: "Votre newsletter est arrivée" },
+  },
+  tableau: {
+    titre: "Tableau de bord",
+    exemple: "Exemple",
+    synthese: { label: "Créer une synthèse", filtres: ["6 derniers mois", "Tous les résidents", "Par critère HAS"] },
+    impactLabel: "Mesures d'impact",
+    courbes: [
+      { nom: "Bien-être", tendance: "En hausse", points: [30, 34, 33, 45, 55, 66] },
+      { nom: "Autonomie", tendance: "Maintenue", points: [48, 46, 50, 49, 52, 53] },
+    ],
+    hasLabel: "Réconciliation HAS",
+    criteres: [
+      { nom: "Accompagnement à l'autonomie", part: 82 },
+      { nom: "Expression et participation", part: 64 },
+      { nom: "Accompagnement à la santé", part: 71 },
+    ],
+    hasNote: "Transmissions et mesures rattachées",
+  },
 } as const;
 
 // ─── PREUVES (accueil) ───────────────────────────────────────

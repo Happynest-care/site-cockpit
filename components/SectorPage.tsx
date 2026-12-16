@@ -75,7 +75,7 @@ export default function SectorPage({ sector: s }: { sector: Sector }) {
       <Navbar />
 
       {/* ── Hero ── */}
-      <section className="relative overflow-hidden pb-20 pt-32 sm:pt-40 lg:pt-44">
+      <section className="relative overflow-hidden pb-20 pt-32 lg:pt-36">
         <div className="absolute inset-0 bg-hero-grid bg-grid [mask-image:linear-gradient(to_bottom,black,transparent)]" />
         <div className="absolute right-0 top-20 h-[460px] w-[520px] rounded-full bg-brand-100/60 blur-3xl" />
         <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">

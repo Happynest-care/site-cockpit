@@ -1,9 +1,10 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Icon, { type IconName } from "../ui/Icon";
 import VoiceWaveform from "../ui/VoiceWaveform";
-import { comment, reconciliation } from "@/lib/content";
+import { comment, pilotage, reconciliation } from "@/lib/content";
 import { useBoucle } from "../anim/useBoucle";
 import Dictee, { dureeDictee } from "../anim/Dictee";
 
@@ -157,40 +158,153 @@ function MiniBars({ values, strong }: { values: number[]; strong: number[] }) {
   );
 }
 
-export function SynthesisMock() {
+// Deux écrans en alternance : la newsletter de la direction, puis le tableau de bord.
+const DUREES_PILOTAGE = [5200, 6800] as const;
+
+function Courbe({ points, rejouer }: { points: readonly number[]; rejouer: number }) {
+  const d = points.map((v, i) => `${i === 0 ? "M" : "L"}${(i * 100) / (points.length - 1)} ${32 - (v - 28) * 0.75}`).join(" ");
+  // Révélée de gauche à droite (clip-path) : fiable avec un trait non déformé
   return (
-    <div className="relative mx-auto w-full max-w-md pt-6">
+    <motion.div
+      key={rejouer}
+      initial={{ clipPath: "inset(0 100% 0 0)" }}
+      animate={{ clipPath: "inset(0 0% 0 0)" }}
+      transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
+      className="mt-1"
+    >
+      <svg viewBox="0 0 100 34" preserveAspectRatio="none" className="h-12 w-full overflow-visible">
+        <path d={`${d} L100 34 L0 34 Z`} fill="#8DC63F" fillOpacity={0.15} />
+        <path
+          d={d}
+          fill="none"
+          stroke="#8DC63F"
+          strokeWidth={2.5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+    </motion.div>
+  );
+}
+
+export function SynthesisMock() {
+  const { ref, phase, tour } = useBoucle<HTMLDivElement>(DUREES_PILOTAGE);
+  const N = pilotage.newsletter;
+  const T = pilotage.tableau;
+  const ecran = (i: number) =>
+    `[grid-area:1/1] transition-opacity duration-500 ${phase === i ? "opacity-100" : "pointer-events-none opacity-0"}`;
+
+  return (
+    <div ref={ref} className="relative mx-auto w-full max-w-md pt-14" aria-hidden="true">
       <div className="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-xl shadow-gray-900/[0.06]">
-        <div className="border-b border-gray-100 bg-gray-50/80 px-5 py-3">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Hebdomadaire · au choix de l&apos;agence</p>
-          <p className="font-display text-base font-bold text-gray-900">Cockpit — synthèse de votre agence</p>
+        {/* Les deux écrans */}
+        <div className="flex gap-1 border-b border-gray-100 bg-gray-50/80 p-1.5">
+          {pilotage.onglets.map((o, i) => (
+            <span
+              key={o}
+              className={`flex-1 rounded-lg px-3 py-1.5 text-center text-[11px] font-semibold transition-colors duration-500 ${
+                phase === i ? "bg-white text-gray-900 shadow-sm" : "text-gray-400"
+              }`}
+            >
+              <Icon name={i === 0 ? "mail" : "chart"} className="mr-1 inline h-3.5 w-3.5 align-[-2px]" />
+              {o}
+            </span>
+          ))}
         </div>
-        <div className="p-5">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-brand-600">Points d&apos;attention</p>
-          <div className="mt-2 space-y-1.5">
-            {["2 points de vigilance ouverts depuis plus de 48 h", "1 personne accompagnée sans transmission depuis 5 jours"].map((t) => (
-              <div key={t} className="flex items-center gap-2 rounded-lg bg-brand-50 px-3 py-2 text-[11px] font-semibold text-gray-800">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-700" />
-                {t}
+
+        <div className="grid">
+          {/* Écran 1 : la newsletter */}
+          <div className={ecran(0)}>
+            <div className="p-5">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">{N.frequence}</p>
+              <p className="font-display text-base font-bold text-gray-900">{N.titre}</p>
+              <p className="mt-4 text-[10px] font-bold uppercase tracking-wider text-brand-600">{N.pointsLabel}</p>
+              <div className="mt-2 space-y-1.5">
+                {N.points.map((t) => (
+                  <div key={t} className="flex items-center gap-2 rounded-lg bg-brand-50 px-3 py-2 text-[11px] font-semibold text-gray-800">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-700" />
+                    {t}
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-          <div className="mt-3 grid grid-cols-2 gap-2">
-            <div className="rounded-xl border border-gray-100 p-3">
-              <p className="text-[10px] text-gray-500">Transmissions déposées</p>
-              <MiniBars values={[40, 48, 44, 72, 92, 66]} strong={[3, 4, 5]} />
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <div className="rounded-xl border border-gray-100 p-3">
+                  <p className="text-[10px] text-gray-500">{N.activite[0]}</p>
+                  <MiniBars values={[40, 48, 44, 72, 92, 66]} strong={[3, 4, 5]} />
+                </div>
+                <div className="rounded-xl border border-gray-100 p-3">
+                  <p className="text-[10px] text-gray-500">{N.activite[1]}</p>
+                  <MiniBars values={[88, 70, 95, 42, 55, 48]} strong={[0, 2]} />
+                </div>
+              </div>
+              <div className="mt-3 flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1.5 text-[10px] font-semibold text-brand-800">
+                <Icon name="doc" className="h-3.5 w-3.5" /> {N.pdf}
+              </div>
             </div>
-            <div className="rounded-xl border border-gray-100 p-3">
-              <p className="text-[10px] text-gray-500">Vigilances traitées</p>
-              <MiniBars values={[88, 70, 95, 42, 55, 48]} strong={[0, 2]} />
-            </div>
           </div>
-          <div className="mt-3 flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1.5 text-[10px] font-semibold text-brand-800">
-            <Icon name="doc" className="h-3.5 w-3.5" /> PDF joint, archivable et transmissible à un financeur
+
+          {/* Écran 2 : le tableau de bord */}
+          <div className={ecran(1)}>
+            <div className="p-5">
+              <div className="flex items-center justify-between">
+                <p className="font-display text-base font-bold text-gray-900">{T.titre}</p>
+                <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-gray-500">{T.exemple}</span>
+              </div>
+
+              {/* Synthèse personnalisée */}
+              <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                {T.synthese.filtres.map((f) => (
+                  <span key={f} className="rounded-full border border-gray-200 px-2 py-0.5 text-[10px] font-medium text-gray-600">
+                    {f}
+                  </span>
+                ))}
+                <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-night px-2.5 py-1 text-[10px] font-semibold text-white">
+                  <Icon name="sparkles" className="h-3 w-3 text-[#8DC63F]" />
+                  {T.synthese.label}
+                </span>
+              </div>
+
+              {/* Mesures d'impact */}
+              <p className="mt-4 text-[10px] font-bold uppercase tracking-wider text-brand-600">{T.impactLabel}</p>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                {T.courbes.map((c) => (
+                  <div key={c.nom} className="rounded-xl border border-gray-100 p-3">
+                    <div className="flex items-baseline justify-between gap-1">
+                      <p className="text-[11px] font-semibold text-gray-800">{c.nom}</p>
+                      <p className="text-[9px] font-semibold text-brand-700">{c.tendance}</p>
+                    </div>
+                    <Courbe points={c.points} rejouer={phase === 1 ? tour : -1} />
+                  </div>
+                ))}
+              </div>
+
+              {/* Réconciliation HAS */}
+              <p className="mt-4 text-[10px] font-bold uppercase tracking-wider text-brand-600">{T.hasLabel}</p>
+              <div className="mt-2 space-y-2">
+                {T.criteres.map((c, i) => (
+                  <div key={c.nom}>
+                    <div className="flex justify-between text-[10px] text-gray-600">
+                      <span>{c.nom}</span>
+                    </div>
+                    <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-gray-100">
+                      <motion.div
+                        key={phase === 1 ? tour : -1}
+                        className="h-full rounded-full bg-[#8DC63F]"
+                        initial={{ width: 0 }}
+                        animate={{ width: phase === 1 ? `${c.part}%` : 0 }}
+                        transition={{ duration: 0.9, delay: 0.5 + i * 0.15 }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-2 text-[10px] text-gray-400">{T.hasNote}</p>
+            </div>
           </div>
         </div>
       </div>
-      <Notif className="-right-3 -top-4 sm:-right-8" icon="chat" title="Lundi 8 h · Cockpit" sub="2 points d'attention cette semaine" />
+      <Notif className="-right-3 -top-4 sm:-right-8" icon="mail" title={N.notif.titre} sub={N.notif.sub} />
     </div>
   );
 }
@@ -284,7 +398,107 @@ export function ActionPlanMock() {
 
 // ─── Le vocal : carte partagée par les maquettes « cœur » et « DUI » ─────
 // Étapes : 0 QR code scanné · 1 dictée · 2 la transmission part · 3 tout est en place.
-export const DUREES_VOCAL = [2400, dureeDictee(comment.maquette.texte, 110) + 1200, 3200, 3400] as const;
+export const DUREES_VOCAL = [3400, dureeDictee(comment.maquette.texte, 110) + 1200, 3200, 3400] as const;
+
+// Motif de QR code (21 × 21) : trois repères d'angle et des modules fixes, pour l'illustration
+const QR_MODULES = (() => {
+  const n = 21;
+  const cases: [number, number][] = [];
+  const repere = (x: number, y: number) => x < 7 && y < 7 && (x === 0 || x === 6 || y === 0 || y === 6 || (x > 1 && x < 5 && y > 1 && y < 5));
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++) {
+      const dansRepere =
+        (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9);
+      if (dansRepere) {
+        if (repere(x, y) || repere(x - (n - 7), y) || repere(x, y - (n - 7))) cases.push([x, y]);
+      } else if ((x * 7 + y * 13 + x * y) % 5 < 2) cases.push([x, y]);
+    }
+  return cases;
+})();
+
+function QrCode({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 21 21" className={className} shapeRendering="crispEdges">
+      {QR_MODULES.map(([x, y]) => (
+        <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill="#0F1A14" />
+      ))}
+    </svg>
+  );
+}
+
+// Étape « Scanner » : le viseur du téléphone arrive sur le QR code du logement, le lit, puis le reconnaît.
+function ScenarioScan() {
+  const s = comment.maquette.scan;
+  const [reconnu, setReconnu] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setReconnu(true), 1700);
+    return () => clearTimeout(t);
+  }, []);
+
+  return (
+    <div className="absolute inset-0 z-10 flex items-center gap-5 rounded-2xl bg-night px-5">
+      <div className="relative shrink-0">
+        {/* L'autocollant QR code sur la porte du logement */}
+        <div className="rounded-lg bg-white p-1.5">
+          <QrCode className="h-[4.5rem] w-[4.5rem]" />
+        </div>
+        <p className="mt-1 text-center text-[10px] font-semibold text-white/60">{comment.maquette.vocal.ou}</p>
+        {/* Le viseur du téléphone */}
+        <motion.div
+          initial={{ opacity: 0, scale: 1.5, x: 40 }}
+          animate={{ opacity: 1, scale: 1, x: 0 }}
+          transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
+          className="absolute -left-2 -top-2 h-[6.25rem] w-[6.25rem]"
+        >
+          {["left-0 top-0 border-l-[3px] border-t-[3px] rounded-tl-lg", "right-0 top-0 border-r-[3px] border-t-[3px] rounded-tr-lg", "bottom-0 left-0 border-b-[3px] border-l-[3px] rounded-bl-lg", "bottom-0 right-0 border-b-[3px] border-r-[3px] rounded-br-lg"].map((c) => (
+            <span key={c} className={`absolute h-5 w-5 transition-colors duration-300 ${reconnu ? "border-[#8DC63F]" : "border-white"} ${c}`} />
+          ))}
+          {!reconnu && (
+            <motion.span
+              className="absolute inset-x-1.5 h-0.5 rounded-full bg-[#8DC63F] shadow-[0_0_8px_2px_rgba(141,198,63,0.7)]"
+              initial={{ top: "12%" }}
+              animate={{ top: ["12%", "82%", "12%"] }}
+              transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut", delay: 0.75 }}
+            />
+          )}
+          {reconnu && (
+            <motion.span
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#8DC63F] text-night shadow"
+            >
+              <Icon name="check" className="h-3.5 w-3.5" />
+            </motion.span>
+          )}
+        </motion.div>
+      </div>
+
+      <div className="min-w-0">
+        <p className="flex items-center gap-1.5 text-sm font-bold">
+          {reconnu ? (
+            <>
+              <Icon name="check" className="h-4 w-4 text-[#8DC63F]" />
+              {s.reconnu}
+            </>
+          ) : (
+            <>
+              <Icon name="qr" className="h-4 w-4 text-white/70" />
+              {s.enCours}
+            </>
+          )}
+        </p>
+        <motion.p
+          initial={false}
+          animate={{ opacity: reconnu ? 1 : 0 }}
+          className="mt-0.5 text-[13px] text-white/80"
+        >
+          {s.personne}
+        </motion.p>
+        <p className="mt-2 text-xs text-white/50">{s.note}</p>
+      </div>
+    </div>
+  );
+}
 
 function CarteVocale({ phase, pastille }: { phase: number; pastille: string }) {
   const m = comment.maquette;
@@ -292,6 +506,7 @@ function CarteVocale({ phase, pastille }: { phase: number; pastille: string }) {
   return (
     <>
       <div className="relative z-10 mx-4 rounded-2xl bg-night p-4 text-white shadow-xl sm:mx-10">
+        {phase === 0 && <ScenarioScan />}
         <div className="flex items-center gap-4">
           <span
             className={`relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full transition-colors duration-500 ${
@@ -304,7 +519,7 @@ function CarteVocale({ phase, pastille }: { phase: number; pastille: string }) {
           </span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-bold">
-              {phase === 0 ? `${m.scan} · ${m.vocal.ou}` : `${m.vocal.qui} · ${m.vocal.ou}`}
+              {m.vocal.qui} · {m.vocal.ou}
             </p>
             <div className="mt-1 h-[22px]">
               {phase === 1 ? (

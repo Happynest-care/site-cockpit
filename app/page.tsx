@@ -24,7 +24,7 @@ export default function Home() {
       {/* 3. Pour qui : lieux de vie d'abord, domicile en dernier */}
       <PourQui />
       {/* 4. Modules : connexion au DUI, famille, pilotage */}
-      <ModuleTabs only={["dui", "proches", "synthese"]} photos={{ proches: "module-famille" }} autoplay={{ dui: 11000, proches: 7000, synthese: 7000 }} />
+      <ModuleTabs only={["dui", "proches", "synthese"]} photos={{ proches: "module-famille" }} autoplay={{ dui: 11000, proches: 7000, synthese: 12000 }} />
       {/* 5. Preuves : témoignages (dès 3 validés) et chiffres sourcés */}
       <Preuves />
       {/* 6. Confiance : données et déploiement */}

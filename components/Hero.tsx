@@ -186,7 +186,7 @@ function CartesHero() {
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden pb-24 pt-32 sm:pt-40 lg:pb-28 lg:pt-44">
+    <section className="relative overflow-hidden pb-24 pt-32 lg:pb-28 lg:pt-36">
       <div className="absolute inset-0 bg-hero-grid bg-grid [mask-image:linear-gradient(to_bottom,black,transparent)]" />
       <div className="absolute -left-40 top-40 h-[400px] w-[400px] rounded-full bg-[#8DC63F]/10 blur-3xl" />
       <div className="absolute right-0 top-20 h-[460px] w-[520px] rounded-full bg-brand-100/60 blur-3xl" />
@@ -232,6 +232,14 @@ export default function Hero() {
                       className="h-3.5 w-3.5 text-gray-300 transition-all group-hover:translate-x-0.5 group-hover:text-[#8DC63F]"
                     />
                   </a>
+                </li>
+              ))}
+            </ul>
+            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium text-gray-500">
+              {hero.confiance.map((t) => (
+                <li key={t} className="flex items-center gap-1.5">
+                  <Icon name="check" className="h-3.5 w-3.5 text-[#8DC63F]" />
+                  {t}
                 </li>
               ))}
             </ul>
