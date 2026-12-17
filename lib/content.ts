@@ -94,7 +94,7 @@ export const hero = {
   headline: "Moins d'écran.",
   highlight: "Plus de présence.",
   subheadline:
-    "Un message vocal. Une transmission partagée avec l'équipe, les proches et votre logiciel métier.",
+    "Un message vocal devient une transmission partagée avec l'équipe, les proches et votre logiciel métier.",
   cta: { primary: "Demander une démo", secondary: "Être rappelé" },
   structuresLabel: "Pour les structures de l'accompagnement :",
   // Chaque puce ouvre l'onglet correspondant du bloc « Pour qui ». Lieux de vie d'abord.
