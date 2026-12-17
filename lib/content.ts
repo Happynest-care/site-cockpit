@@ -155,8 +155,8 @@ export const video = {
 export const pourQui = {
   id: "pour-qui",
   eyebrow: "POUR QUI",
-  headline: "Une transmission.",
-  highlight: "Tous vos lieux de vie.",
+  headline: "Une solution qui s'adapte",
+  highlight: "à tous les environnements.",
   // Lieux de vie d'abord ; le domicile en dernier
   tabs: [
     {
@@ -252,7 +252,7 @@ export const comment = {
   id: "comment-ca-marche",
   eyebrow: "LE CŒUR DE COCKPIT",
   headline: "Dites-le une fois.",
-  highlight: "Tout le monde est informé.",
+  highlight: "Toutes les infos sont centralisées, tracées et ventilées.",
   steps: [
     { n: "01", icon: "qr", title: "Scanner", desc: "Le QR code de la chambre ou du logement." },
     { n: "02", icon: "mic", title: "Parler", desc: "Moins d'une minute. Aucune application, aucun compte." },

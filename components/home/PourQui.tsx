@@ -62,7 +62,7 @@ export default function PourQui() {
   };
 
   return (
-    <section id={pourQui.id} className="scroll-mt-24 bg-white py-20 sm:py-24">
+    <section id={pourQui.id} className="scroll-mt-24 bg-brand-50/60 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={pourQui.eyebrow}

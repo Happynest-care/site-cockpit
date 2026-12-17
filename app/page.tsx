@@ -10,7 +10,7 @@ import Faq from "@/components/Faq";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 
-// Page d'accueil : 8 blocs. Lieux de vie en avant ; l'envoi vers le logiciel métier juste après le haut de page.
+// Page d'accueil : 8 blocs. D'abord ce que fait Cockpit (le cœur, les modules), puis pour qui.
 // Fonds alternés blanc / vert très clair ; la démo en vert nuit.
 export default function Home() {
   return (
@@ -21,10 +21,15 @@ export default function Home() {
       <TrustedBy />
       {/* 2. Le cœur : le vocal et l'interopérabilité */}
       <CommentCaMarche />
-      {/* 3. Pour qui : lieux de vie d'abord, domicile en dernier */}
+      {/* 3. Modules : connexion au DUI, famille, pilotage */}
+      <ModuleTabs
+        only={["dui", "proches", "synthese"]}
+        photos={{ proches: "module-famille" }}
+        autoplay={{ dui: 11000, proches: 7000, synthese: 12000 }}
+        bg="bg-white"
+      />
+      {/* 4. Pour qui : lieux de vie d'abord, domicile en dernier */}
       <PourQui />
-      {/* 4. Modules : connexion au DUI, famille, pilotage */}
-      <ModuleTabs only={["dui", "proches", "synthese"]} photos={{ proches: "module-famille" }} autoplay={{ dui: 11000, proches: 7000, synthese: 12000 }} />
       {/* 5. Preuves : témoignages (dès 3 validés) et chiffres sourcés */}
       <Preuves />
       {/* 6. Confiance : données et déploiement */}
