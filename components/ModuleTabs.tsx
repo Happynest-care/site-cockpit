@@ -6,9 +6,11 @@ import { modules } from "@/lib/content";
 import SectionHeading from "./ui/SectionHeading";
 import Icon, { type IconName } from "./ui/Icon";
 import { moduleMocks, Notif } from "./mocks/Mocks";
-import Photo from "./ui/Photo";
+import Photo, { usePrechargerPhotos } from "./ui/Photo";
 import type { ImageName } from "@/data/images";
 import { useMouvementReduit } from "./anim/useMouvementReduit";
+
+const TAILLES_PHOTO = "(min-width: 1024px) 384px, 100vw";
 
 export default function ModuleTabs({
   only,
@@ -45,6 +47,7 @@ export default function ModuleTabs({
 
   // Défilement automatique : seulement à l'écran, arrêté dès que le visiteur choisit un onglet
   const section = useRef<HTMLElement>(null);
+  usePrechargerPhotos(section, tabs.map((x) => photos?.[x.key]), TAILLES_PHOTO);
   const visible = useInView(section, { amount: 0.4 });
   const reduit = useMouvementReduit();
   const [manuel, setManuel] = useState(false);
@@ -127,7 +130,7 @@ export default function ModuleTabs({
             {photo ? (
               // Photo + notification en débord, pour ne masquer aucun visage
               <div className="relative mx-auto w-full max-w-sm pb-8">
-                <Photo name={photo} sizes="(min-width: 1024px) 384px, 100vw" />
+                <Photo name={photo} sizes={TAILLES_PHOTO} />
                 <Notif className="-left-2 bottom-0 sm:-left-8" icon="chat" title="11 h 15 · Cockpit" sub="Des nouvelles de Jeanne" />
               </div>
             ) : (

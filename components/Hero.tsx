@@ -12,18 +12,36 @@ import { useMouvementReduit } from "./anim/useMouvementReduit";
 
 /**
  * Vidéo du haut de page : muette, en boucle, lue seulement quand elle est visible.
- * Mouvement réduit demandé : elle reste sur son image d'attente.
+ * Elle n'est téléchargée qu'une fois la page chargée (3,5 Mo) : l'image d'attente s'affiche tout de suite
+ * et la vidéo ne ralentit ni le texte ni les photos.
+ * Mouvement réduit demandé ou mode économie de données : elle reste sur son image d'attente.
  * En cadre : ratio 3:2 déclaré, aucun saut de mise en page. En fond : couvre toute la section.
  */
 function VideoHero({ enFond = false }: { enFond?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const reduit = useMouvementReduit();
+  const [charger, setCharger] = useState(false);
+
+  useEffect(() => {
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (reduit || conn?.saveData) return;
+    let id: ReturnType<typeof setTimeout> | undefined;
+    const lancer = () => {
+      id = setTimeout(() => setCharger(true), 300);
+    };
+    if (document.readyState === "complete") lancer();
+    else window.addEventListener("load", lancer, { once: true });
+    return () => {
+      window.removeEventListener("load", lancer);
+      clearTimeout(id);
+    };
+  }, [reduit]);
 
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
     v.muted = true; // indispensable à la lecture automatique (attribut parfois absent du HTML serveur)
-    if (reduit) {
+    if (reduit || !charger) {
       v.pause();
       return;
     }
@@ -33,12 +51,12 @@ function VideoHero({ enFond = false }: { enFond?: boolean }) {
     });
     io.observe(v);
     return () => io.disconnect();
-  }, [reduit]);
+  }, [reduit, charger]);
 
   return (
     <video
       ref={ref}
-      src={hero.video.src}
+      src={charger ? hero.video.src : undefined}
       poster={hero.video.poster}
       width={1080}
       height={720}
@@ -46,7 +64,7 @@ function VideoHero({ enFond = false }: { enFond?: boolean }) {
       muted
       loop
       playsInline
-      preload="auto"
+      preload={charger ? "auto" : "none"}
       role="img"
       aria-label={hero.video.label}
       style={enFond ? undefined : { aspectRatio: "3 / 2" }}

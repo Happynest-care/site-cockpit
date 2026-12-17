@@ -7,18 +7,21 @@ import { pourQui } from "@/lib/content";
 import type { ImageName } from "@/data/images";
 import SectionHeading from "../ui/SectionHeading";
 import Icon, { type IconName } from "../ui/Icon";
-import Photo from "../ui/Photo";
+import Photo, { usePrechargerPhotos } from "../ui/Photo";
 import DemoButton from "../ui/DemoButton";
 import { VoiceNoteCard } from "../mocks/Mocks";
 
 const tabs = pourQui.tabs;
+const TAILLES_PHOTO = "(min-width: 1024px) 540px, 100vw";
 // Ancre principale de l'onglet, plus une éventuelle ancienne ancre (alias) qui l'ouvre aussi
 const ancres = (x: (typeof tabs)[number]): string[] => ("alias" in x && x.alias ? [x.id, x.alias] : [x.id]);
 
 export default function PourQui() {
   const [active, setActive] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const section = useRef<HTMLElement>(null);
   const t = tabs[active];
+  usePrechargerPhotos(section, tabs.map((x) => x.photo as ImageName), TAILLES_PHOTO);
 
   // L'onglet suit l'ancre #pour-qui-… :
   // - au chargement de la page ;
@@ -62,7 +65,7 @@ export default function PourQui() {
   };
 
   return (
-    <section id={pourQui.id} className="scroll-mt-24 bg-brand-50/60 py-20 sm:py-24">
+    <section ref={section} id={pourQui.id} className="scroll-mt-24 bg-brand-50/60 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={pourQui.eyebrow}
@@ -131,7 +134,7 @@ export default function PourQui() {
           >
             {/* Photo + carte d'exemple (au-dessus du texte sur mobile) */}
             <div className="lg:order-2">
-              <Photo name={t.photo as ImageName} sizes="(min-width: 1024px) 540px, 100vw" />
+              <Photo name={t.photo as ImageName} sizes={TAILLES_PHOTO} />
               <VoiceNoteCard
                 className="relative mx-3 -mt-10 sm:mx-8"
                 title={`Transmission vocale · ${t.card.author}`}

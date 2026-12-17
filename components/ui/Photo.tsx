@@ -1,4 +1,38 @@
+"use client";
+
+import { useEffect, type RefObject } from "react";
 import { DOSSIER_IMAGES, images, imagesDispo, ratioCss, type ImageName } from "@/data/images";
+
+/**
+ * Télécharge à l'avance les photos d'une section à onglets dès qu'elle approche de l'écran :
+ * au clic sur un onglet, la photo est déjà là. Le navigateur choisit la même taille (800 ou 1600)
+ * que celle qu'il affichera, grâce aux mêmes srcset et sizes. Rien n'est fait en mode économie de données.
+ */
+export function usePrechargerPhotos(ref: RefObject<HTMLElement>, noms: (ImageName | undefined)[], sizes: string) {
+  const cle = noms.filter(Boolean).join(",");
+  useEffect(() => {
+    const el = ref.current;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (!el || conn?.saveData) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        for (const nom of cle.split(",")) {
+          const dispo = imagesDispo[nom as ImageName];
+          if (!dispo) continue;
+          const img = new Image();
+          img.decoding = "async";
+          img.sizes = sizes;
+          img.srcset = `${DOSSIER_IMAGES}/${nom}-800.webp ${dispo.w800}w, ${DOSSIER_IMAGES}/${nom}-1600.webp ${dispo.w1600}w`;
+        }
+      },
+      { rootMargin: "800px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, cle, sizes]);
+}
 
 /**
  * Photo du site, servie en WebP 800 / 1600 px par srcset (voir scripts/images.mjs).
